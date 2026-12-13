@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+<data name="CurrentCulture" xml:space="preserve"><value>id-id</value></data>
+<data name="PluginName" xml:space="preserve"><value>Fisika</value></data>
+<data name="PluginCategory" xml:space="preserve"><value>Fisika</value></data>
+<data name="LabelFormat" xml:space="preserve"><value>{0} ({1})</value></data>
+<data name="Seconds" xml:space="preserve"><value>dtk</value></data>
+<data name="TimesPerSecond" xml:space="preserve"><value>kali/dtk</value></data>
+<data name="Times" xml:space="preserve"><value>kali</value></data>
+<data name="PhysicsArea" xml:space="preserve"><value>Area Fisika</value></data>
+<data name="PhysicsTrigger" xml:space="preserve"><value>Pemicu Fisika</value></data>
+<data name="TriggerReaction" xml:space="preserve"><value>Reaksi Pemicu</value></data>
+<data name="PhysicsJoint" xml:space="preserve"><value>Sambungan Fisika</value></data>
+<data name="World" xml:space="preserve"><value>Dunia</value></data>
+<data name="Kind" xml:space="preserve"><value>Jenis</value></data>
+<data name="Target" xml:space="preserve"><value>Target</value></data>
+<data name="ObjectName" xml:space="preserve"><value>Nama objek</value></data>
+<data name="TriggerName" xml:space="preserve"><value>Nama pemicu</value></data>
+<data name="Layer" xml:space="preserve"><value>Lapisan</value></data>
+<data name="ShowRange" xml:space="preserve"><value>Tampilkan area</value></data>
+<data name="ShowRangeDescription" xml:space="preserve"><value>Jika dimatikan, item ini sendiri tidak ditampilkan</value></data>
+<data name="Direction" xml:space="preserve"><value>Arah</value></data>
+<data name="DirectionDescription" xml:space="preserve"><value>0° ke kanan, 90° ke bawah, 180° ke kiri, 270° ke atas</value></data>
+<data name="Wind" xml:space="preserve"><value>Angin</value></data>
+<data name="WindDescription" xml:space="preserve"><value>Mendorong objek di dalam area searah aliran</value></data>
+<data name="Water" xml:space="preserve"><value>Air</value></data>
+<data name="WaterDescription" xml:space="preserve"><value>Objek di dalam area mendapat gaya apung dan hambatan air, lalu terbawa aliran</value></data>
+<data name="Trigger" xml:space="preserve"><value>Pemicu</value></data>
+<data name="TriggerDescription" xml:space="preserve"><value>Bekerja saat objek menyentuh area</value></data>
+<data name="Vanish" xml:space="preserve"><value>Menghilang</value></data>
+<data name="VanishDescription" xml:space="preserve"><value>Objek yang menyentuh menjadi tembus dan memudar</value></data>
+<data name="Stop" xml:space="preserve"><value>Berhenti</value></data>
+<data name="StopDescription" xml:space="preserve"><value>Objek yang menyentuh terkunci di tempatnya</value></data>
+<data name="Launch" xml:space="preserve"><value>Lontarkan</value></data>
+<data name="LaunchDescription" xml:space="preserve"><value>Melontarkan objek yang menyentuh dengan arah dan kecepatan yang ditentukan</value></data>
+<data name="Warp" xml:space="preserve"><value>Teleportasi</value></data>
+<data name="WarpDescription" xml:space="preserve"><value>Memindahkan objek yang menyentuh ke posisi yang ditentukan</value></data>
+<data name="AreaWorldDescription" xml:space="preserve"><value>Memengaruhi efek Fisika di dunia yang sama</value></data>
+<data name="AreaKindDescription" xml:space="preserve"><value>Menjadikan area item ini zona angin atau air</value></data>
+<data name="AreaTargetDescription" xml:space="preserve"><value>Nama objek yang dipengaruhi. Kosongkan untuk semua objek; nama yang diakhiri / seperti "Bentuk/" memengaruhi semua nama objek yang diawali "Bentuk/"</value></data>
+<data name="Flow" xml:space="preserve"><value>Aliran</value></data>
+<data name="Speed" xml:space="preserve"><value>Kecepatan</value></data>
+<data name="FlowSpeedDescription" xml:space="preserve"><value>Kecepatan aliran</value></data>
+<data name="WindStrength" xml:space="preserve"><value>Kekuatan angin</value></data>
+<data name="WindStrengthDescription" xml:space="preserve"><value>Seberapa cepat objek mencapai kecepatan angin</value></data>
+<data name="Turbulence" xml:space="preserve"><value>Turbulensi</value></data>
+<data name="TurbulenceDescription" xml:space="preserve"><value>Fluktuasi arah dan kekuatan angin</value></data>
+<data name="Buoyancy" xml:space="preserve"><value>Gaya apung</value></data>
+<data name="BuoyancyDescription" xml:space="preserve"><value>Gaya ke atas pada bagian yang tenggelam. 100% menyeimbangkan gravitasi</value></data>
+<data name="WaterResistance" xml:space="preserve"><value>Hambatan air</value></data>
+<data name="WaterResistanceDescription" xml:space="preserve"><value>Seberapa sulit bergerak di dalam air</value></data>
+<data name="TriggerWorldDescription" xml:space="preserve"><value>Bereaksi terhadap efek Fisika di dunia yang sama</value></data>
+<data name="TriggerNameDescription" xml:space="preserve"><value>Nama untuk memilih pemicu ini di efek Reaksi Pemicu</value></data>
+<data name="TriggerTargetDescription" xml:space="preserve"><value>Nama objek yang memicu reaksi. Kosongkan untuk semua objek; nama yang diakhiri / seperti "Bentuk/" bereaksi terhadap semua nama objek yang diawali "Bentuk/"</value></data>
+<data name="Action" xml:space="preserve"><value>Aksi</value></data>
+<data name="OnTouch" xml:space="preserve"><value>Saat disentuh</value></data>
+<data name="OnTouchDescription" xml:space="preserve"><value>Yang terjadi saat objek menyentuh area item ini</value></data>
+<data name="FadeTime" xml:space="preserve"><value>Waktu memudar</value></data>
+<data name="FadeTimeDescription" xml:space="preserve"><value>Waktu dari mulai memudar hingga tak terlihat</value></data>
+<data name="LaunchDirection" xml:space="preserve"><value>Arah lontaran</value></data>
+<data name="LaunchSpeed" xml:space="preserve"><value>Kecepatan lontaran</value></data>
+<data name="LaunchSpeedDescription" xml:space="preserve"><value>Kecepatan saat dilontarkan</value></data>
+<data name="WarpX" xml:space="preserve"><value>Tujuan teleportasi X</value></data>
+<data name="WarpY" xml:space="preserve"><value>Tujuan teleportasi Y</value></data>
+<data name="WarpPositionDescription" xml:space="preserve"><value>Posisi tujuan relatif terhadap pusat item ini</value></data>
+<data name="KeepVelocity" xml:space="preserve"><value>Pertahankan kecepatan</value></data>
+<data name="KeepVelocityDescription" xml:space="preserve"><value>Saat dilontarkan ditambahkan ke kecepatan saat ini, saat teleportasi tetap bergerak dengan kecepatan saat ini</value></data>
+<data name="Appear" xml:space="preserve"><value>Muncul</value></data>
+<data name="AppearDescription" xml:space="preserve"><value>Tersembunyi sampai pemicu aktif, lalu muncul</value></data>
+<data name="Disappear" xml:space="preserve"><value>Menghilang</value></data>
+<data name="DisappearDescription" xml:space="preserve"><value>Menghilang saat pemicu aktif</value></data>
+<data name="ReactionWorldDescription" xml:space="preserve"><value>Dunia tempat pemicu diletakkan</value></data>
+<data name="ReactionTriggerNameDescription" xml:space="preserve"><value>Nama pemicu pada efek Pemicu Fisika</value></data>
+<data name="Reaction" xml:space="preserve"><value>Reaksi</value></data>
+<data name="ReactionDescription" xml:space="preserve"><value>Perubahan item ini saat pemicu aktif</value></data>
+<data name="Delay" xml:space="preserve"><value>Jeda</value></data>
+<data name="DelayDescription" xml:space="preserve"><value>Waktu dari pemicu aktif hingga perubahan dimulai</value></data>
+<data name="Fade" xml:space="preserve"><value>Pudar</value></data>
+<data name="FadeDescription" xml:space="preserve"><value>Durasi perubahan</value></data>
+<data name="Dynamic" xml:space="preserve"><value>Dinamis</value></data>
+<data name="DynamicDescription" xml:space="preserve"><value>Dipengaruhi fisika; bergerak dan berputar karena gaya dan tabrakan</value></data>
+<data name="Static" xml:space="preserve"><value>Statis</value></data>
+<data name="StaticDescription" xml:space="preserve"><value>Tidak dipengaruhi fisika; posisi dan rotasi dapat dianimasikan</value></data>
+<data name="Liquid" xml:space="preserve"><value>Cairan</value></data>
+<data name="LiquidDescription" xml:space="preserve"><value>Bentuknya sendiri berubah, memipih dan mengalir</value></data>
+<data name="Rope" xml:space="preserve"><value>Tali</value></data>
+<data name="RopeDescription" xml:space="preserve"><value>Menjaga agar tidak menjauh melebihi panjangnya. Mendekat bebas</value></data>
+<data name="Rod" xml:space="preserve"><value>Batang</value></data>
+<data name="RodDescription" xml:space="preserve"><value>Menjaga jarak antar titik sambung tetap</value></data>
+<data name="Spring" xml:space="preserve"><value>Pegas</value></data>
+<data name="SpringDescription" xml:space="preserve"><value>Memanjang dan memendek sambil berusaha kembali ke panjangnya</value></data>
+<data name="Hinge" xml:space="preserve"><value>Engsel</value></data>
+<data name="HingeDescription" xml:space="preserve"><value>Menyatukan titik sambung dan memungkinkan berputar di sekitarnya</value></data>
+<data name="Weld" xml:space="preserve"><value>Kunci</value></data>
+<data name="WeldDescription" xml:space="preserve"><value>Menyatukan titik sambung dan juga mengunci arahnya</value></data>
+<data name="PointInAir" xml:space="preserve"><value>Titik di udara</value></data>
+<data name="PointInAirDescription" xml:space="preserve"><value>Menyambung ke titik tetap di udara, relatif terhadap posisi item ini diletakkan</value></data>
+<data name="ByLayer" xml:space="preserve"><value>Berdasarkan lapisan</value></data>
+<data name="ByLayerDescription" xml:space="preserve"><value>Menyambung ke item di lapisan yang ditentukan. Item tersebut juga memerlukan efek Fisika</value></data>
+<data name="ByObjectName" xml:space="preserve"><value>Berdasarkan nama objek</value></data>
+<data name="ByObjectNameDescription" xml:space="preserve"><value>Menyambung ke item yang nama objek efek Fisikanya cocok</value></data>
+<data name="PreviousItem" xml:space="preserve"><value>Karakter/item sebelumnya</value></data>
+<data name="PreviousItemDescription" xml:space="preserve"><value>Pada teks yang dipisah per karakter atau kontrol grup, menyambung ke karakter atau item sebelumnya seperti rantai</value></data>
+<data name="PreviousCharacter" xml:space="preserve"><value>Karakter sebelumnya</value></data>
+<data name="LayerNumber" xml:space="preserve"><value>Lapisan {0}</value></data>
+<data name="ObjectNameNotSet" xml:space="preserve"><value>Nama objek belum diatur</value></data>
+<data name="Once" xml:space="preserve"><value>Sekali saja</value></data>
+<data name="OnceDescription" xml:space="preserve"><value>Membuat bentuk tabrakan dari gambar pertama</value></data>
+<data name="EveryFrame" xml:space="preserve"><value>Setiap frame</value></data>
+<data name="EveryFrameDescription" xml:space="preserve"><value>Membaca gambar setiap frame dan membuat ulang bentuk tabrakan saat berubah</value></data>
+<data name="ConnectTo" xml:space="preserve"><value>Sambungkan ke</value></data>
+<data name="ConnectToDescription" xml:space="preserve"><value>Yang akan disambungkan. Tambahkan ke item yang sama dengan efek Fisika</value></data>
+<data name="JointLayerDescription" xml:space="preserve"><value>Nomor lapisan item yang disambungkan. Item tersebut juga memerlukan efek Fisika</value></data>
+<data name="JointObjectNameDescription" xml:space="preserve"><value>Nama objek efek Fisika yang akan disambungkan</value></data>
+<data name="Connection" xml:space="preserve"><value>Cara sambung</value></data>
+<data name="Length" xml:space="preserve"><value>Panjang</value></data>
+<data name="LengthDescription" xml:space="preserve"><value>Panjang tali, batang, atau pegas. 0 memakai jarak antar titik sambung saat diletakkan</value></data>
+<data name="SpringStiffness" xml:space="preserve"><value>Kekakuan pegas</value></data>
+<data name="SpringStiffnessDescription" xml:space="preserve"><value>Jumlah getaran per detik</value></data>
+<data name="SpringDamping" xml:space="preserve"><value>Redaman pegas</value></data>
+<data name="SpringDampingDescription" xml:space="preserve"><value>Seberapa cepat goyangan mereda. 1 berhenti tanpa bergoyang</value></data>
+<data name="CollideConnected" xml:space="preserve"><value>Tabrakan dengan pasangan</value></data>
+<data name="CollideConnectedDescription" xml:space="preserve"><value>Jika dimatikan, tidak bertabrakan dengan pasangan yang disambungkan</value></data>
+<data name="AnchorPosition" xml:space="preserve"><value>Posisi sambungan</value></data>
+<data name="SelfAnchorX" xml:space="preserve"><value>Sisi ini X</value></data>
+<data name="SelfAnchorY" xml:space="preserve"><value>Sisi ini Y</value></data>
+<data name="SelfAnchorDescription" xml:space="preserve"><value>Posisi sambungan relatif terhadap pusat item ini. Bisa juga diubah dengan menyeret pegangan bulat di pratinjau</value></data>
+<data name="OtherAnchorX" xml:space="preserve"><value>Sisi lain X</value></data>
+<data name="OtherAnchorY" xml:space="preserve"><value>Sisi lain Y</value></data>
+<data name="OtherAnchorDescription" xml:space="preserve"><value>Posisi relatif terhadap pusat item lain (untuk titik di udara, relatif terhadap posisi item ini diletakkan). Bisa juga diubah dengan menyeret pegangan persegi di pratinjau</value></data>
+<data name="Display" xml:space="preserve"><value>Tampilan</value></data>
+<data name="LineWidth" xml:space="preserve"><value>Ketebalan garis</value></data>
+<data name="LineWidthDescription" xml:space="preserve"><value>Ketebalan garis antar titik sambung. 0 menyembunyikan garis</value></data>
+<data name="LineColor" xml:space="preserve"><value>Warna garis</value></data>
+<data name="LineColorDescription" xml:space="preserve"><value>Warna garis antar titik sambung</value></data>
+<data name="SelectFromUsedNames" xml:space="preserve"><value>Pilih dari nama yang digunakan</value></data>
+<data name="OpenWorldSettings" xml:space="preserve"><value>Buka pengaturan dunia</value></data>
+<data name="NoTriggerNames" xml:space="preserve"><value>Tidak ada Pemicu Fisika yang memiliki nama</value></data>
+<data name="NoWorldNames" xml:space="preserve"><value>Tidak ada dunia yang memiliki nama</value></data>
+<data name="NoObjectNames" xml:space="preserve"><value>Tidak ada efek Fisika yang memiliki nama objek</value></data>
+<data name="StartsWithAll" xml:space="preserve"><value>Semua yang diawali "{0}"</value></data>
+<data name="PhysicsWorldDescription" xml:space="preserve"><value>Item di dunia yang sama disimulasikan bersama</value></data>
+<data name="PhysicsObjectNameDescription" xml:space="preserve"><value>Nama untuk memilih objek ini di Sambungan Fisika atau Area Fisika</value></data>
+<data name="BodyKindDescription" xml:space="preserve"><value>Jenis perilaku fisika</value></data>
+<data name="Mass" xml:space="preserve"><value>Massa</value></data>
+<data name="MassDescription" xml:space="preserve"><value>Objek berat lebih sulit didorong oleh objek ringan</value></data>
+<data name="Restitution" xml:space="preserve"><value>Koefisien pantul</value></data>
+<data name="RestitutionDescription" xml:space="preserve"><value>Seberapa memantul saat bertabrakan</value></data>
+<data name="Friction" xml:space="preserve"><value>Koefisien gesek</value></data>
+<data name="FrictionDescription" xml:space="preserve"><value>Seberapa tahan tergelincir saat bersentuhan</value></data>
+<data name="LinearDamping" xml:space="preserve"><value>Hambatan udara (gerak)</value></data>
+<data name="LinearDampingDescription" xml:space="preserve"><value>Laju penurunan kecepatan gerak secara alami</value></data>
+<data name="AngularDamping" xml:space="preserve"><value>Hambatan udara (rotasi)</value></data>
+<data name="AngularDampingDescription" xml:space="preserve"><value>Laju rotasi berhenti secara alami</value></data>
+<data name="Viscosity" xml:space="preserve"><value>Kekentalan</value></data>
+<data name="ViscosityDescription" xml:space="preserve"><value>Seberapa kental dan lambat mengalir</value></data>
+<data name="Cohesion" xml:space="preserve"><value>Kohesi</value></data>
+<data name="CohesionDescription" xml:space="preserve"><value>Kekuatan partikel saling menarik membentuk tetesan bulat</value></data>
+<data name="Smoothness" xml:space="preserve"><value>Kehalusan</value></data>
+<data name="SmoothnessDescription" xml:space="preserve"><value>Seberapa halus sambungan partikel terlihat</value></data>
+<data name="Gloss" xml:space="preserve"><value>Kilap</value></data>
+<data name="GlossDescription" xml:space="preserve"><value>Kekuatan cahaya yang terpantul di permukaan cairan</value></data>
+<data name="Drying" xml:space="preserve"><value>Pengeringan</value></data>
+<data name="DryingDescription" xml:space="preserve"><value>Seberapa cepat bagian tipis yang menyebar di tanah menghilang. 0% tidak menghilang</value></data>
+<data name="Resolution" xml:space="preserve"><value>Kerapatan</value></data>
+<data name="ResolutionDescription" xml:space="preserve"><value>Perkiraan jumlah partikel cairan. Semakin banyak semakin berat</value></data>
+<data name="Attraction" xml:space="preserve"><value>Tarikan</value></data>
+<data name="AttractionDescription" xml:space="preserve"><value>Jika dinyalakan, menarik atau menjauhkan item lain</value></data>
+<data name="AttractionStrength" xml:space="preserve"><value>Kekuatan tarikan</value></data>
+<data name="AttractionStrengthDescription" xml:space="preserve"><value>Kekuatan menarik item lain ke item ini. Negatif menjauhkan</value></data>
+<data name="AttractionRange" xml:space="preserve"><value>Jangkauan tarikan</value></data>
+<data name="AttractionRangeDescription" xml:space="preserve"><value>Jarak jangkauan tarikan. 0 memberi kekuatan tetap di jarak berapa pun</value></data>
+<data name="Collision" xml:space="preserve"><value>Tabrakan</value></data>
+<data name="Simplify" xml:space="preserve"><value>Penyederhanaan bentuk</value></data>
+<data name="SimplifyDescription" xml:space="preserve"><value>Seberapa banyak garis tepi disederhanakan. Lebih besar lebih ringan tetapi lebih kasar</value></data>
+<data name="Separate" xml:space="preserve"><value>Pisahkan</value></data>
+<data name="SeparateDescription" xml:space="preserve"><value>Menggerakkan bagian yang tidak tersambung sebagai objek terpisah</value></data>
+<data name="Margin" xml:space="preserve"><value>Margin</value></data>
+<data name="MarginDescription" xml:space="preserve"><value>Seberapa jauh bentuk tabrakan diperluas dari tampilan. Negatif mempersempit</value></data>
+<data name="ShapeUpdate" xml:space="preserve"><value>Pembaruan bentuk</value></data>
+<data name="ShapeUpdateDescription" xml:space="preserve"><value>Kapan bentuk tabrakan dibuat ulang</value></data>
+<data name="MotionBlur" xml:space="preserve"><value>Motion blur</value></data>
+<data name="MotionBlurDescription" xml:space="preserve"><value>Menambahkan bayangan sisa ke setiap bagian sesuai kecepatannya</value></data>
+<data name="ShutterAngle" xml:space="preserve"><value>Sudut rana</value></data>
+<data name="ShutterAngleDescription" xml:space="preserve"><value>Panjang bayangan sisa. 360° sama dengan satu frame; nilai lebih besar menjangkau frame sebelumnya</value></data>
+<data name="Samples" xml:space="preserve"><value>Jumlah sampel</value></data>
+<data name="SamplesDescription" xml:space="preserve"><value>Jumlah bayangan sisa yang ditumpuk. Semakin banyak semakin halus tetapi lebih berat</value></data>
+<data name="PartEffects" xml:space="preserve"><value>Efek per bagian</value></data>
+<data name="WorldSettings" xml:space="preserve"><value>Pengaturan Dunia</value></data>
+<data name="AddWorldTitle" xml:space="preserve"><value>Tambah Dunia</value></data>
+<data name="WorldName" xml:space="preserve"><value>Nama dunia</value></data>
+<data name="Add" xml:space="preserve"><value>Tambah</value></data>
+<data name="Cancel" xml:space="preserve"><value>Batal</value></data>
+<data name="ResetToDefault" xml:space="preserve"><value>Kembalikan ke default</value></data>
+<data name="Close" xml:space="preserve"><value>Tutup</value></data>
+<data name="AddWorld" xml:space="preserve"><value>Tambah dunia</value></data>
+<data name="Gravity" xml:space="preserve"><value>Gravitasi</value></data>
+<data name="Strength" xml:space="preserve"><value>Kekuatan</value></data>
+<data name="GravityStrengthDescription" xml:space="preserve"><value>9.8 sama dengan gravitasi Bumi</value></data>
+<data name="GravityDirectionDescription" xml:space="preserve"><value>0° ke bawah, 90° ke kiri, 180° ke atas</value></data>
+<data name="ScreenWalls" xml:space="preserve"><value>Dinding layar</value></data>
+<data name="WallDescription" xml:space="preserve"><value>Menempatkan dinding di tepi layar agar objek tidak keluar</value></data>
+<data name="Floor" xml:space="preserve"><value>Lantai</value></data>
+<data name="Ceiling" xml:space="preserve"><value>Langit-langit</value></data>
+<data name="LeftWall" xml:space="preserve"><value>Dinding kiri</value></data>
+<data name="RightWall" xml:space="preserve"><value>Dinding kanan</value></data>
+<data name="Precision" xml:space="preserve"><value>Presisi</value></data>
+<data name="Iterations" xml:space="preserve"><value>Iterasi</value></data>
+<data name="IterationsDescription" xml:space="preserve"><value>Nilai lebih tinggi mengurangi tumpang tindih antar objek tetapi lebih berat</value></data>
+<data name="Stabilization" xml:space="preserve"><value>Stabilisasi</value></data>
+<data name="MinBounceSpeed" xml:space="preserve"><value>Kecepatan tanpa pantulan</value></data>
+<data name="MinBounceSpeedDescription" xml:space="preserve"><value>Tabrakan yang lebih lambat dari ini tidak memantul</value></data>
+<data name="CorrectionPercent" xml:space="preserve"><value>Laju koreksi tumpang tindih</value></data>
+<data name="CorrectionPercentDescription" xml:space="preserve"><value>Porsi tumpang tindih yang diperbaiki per langkah. Nilai besar menyebabkan getaran</value></data>
+<data name="CorrectionSlop" xml:space="preserve"><value>Tumpang tindih yang diizinkan</value></data>
+<data name="CorrectionSlopDescription" xml:space="preserve"><value>Tumpang tindih yang lebih kecil dari ini tidak dikoreksi</value></data>
+<data name="ConfirmResetWorld" xml:space="preserve"><value>Kembalikan pengaturan dunia ini ke default?</value></data>
+</root>

@@ -16,11 +16,20 @@ namespace YMM4Physics2D.Core.World
         private const int NoFrame = int.MinValue;
 
         private const int RemovalEvidenceCount = 2;
+        private const int VisibilityPredictionSpan = 5;
 
         private const int ResolveIterationsPerSetting = 3;
 
         private const int MaxSubsteps = 8;
         private const int MaxFluidSubsteps = 3;
+        private const int PositionIterations = 2;
+        private const float RestingVelocityFactor = 2f;
+        private const float SpeculativeDistance = 2f;
+        private const float TouchDistance = 0.5f;
+
+        private const float SleepLinearTolerance = 4f;
+        private const float SleepAngularTolerance = 0.05f;
+        private const float TimeToSleep = 0.5f;
         private static readonly long RemovalEvidenceInterval = Stopwatch.Frequency / 4;
 
         private const int UpdateWaitMilliseconds = 10;
@@ -37,12 +46,22 @@ namespace YMM4Physics2D.Core.World
         private readonly List<RigidBody> wallBodies = [];
         private readonly List<RigidBody> activeBodies = [];
         private readonly List<Manifold> manifolds = [];
-        private readonly List<(Vector2 A, Vector2 B)> contactOrigins = [];
+        private ContactConstraint[] constraints = [];
+        private int constraintCount;
+        private Dictionary<ContactKey, CachedContact> contactCache = [];
+        private Dictionary<ContactKey, CachedContact> nextContactCache = [];
         private readonly List<(BodyTrack Owner, Vector2 Center, float Strength, float Range)> attractors = [];
         private readonly SortedList<int, WorldSnapshot> snapshots = [];
 
-        private int[] sweepOrder = [];
-        private float[] sweepKeys = [];
+        private int[] rigidOrder = [];
+        private float[] rigidKeys = [];
+        private int rigidCount;
+        private int[] particleOrder = [];
+        private float[] particleKeys = [];
+        private int particleCount;
+        private bool sweepValid;
+        private float sweepMargin;
+        private float substepDelta;
 
         private WorldParameters parameters;
         private bool hasParameters;
@@ -66,7 +85,7 @@ namespace YMM4Physics2D.Core.World
             {
                 if (hasParameters && parameters == newParameters) return;
 
-                bool wallsChanged = !hasParameters || parameters.EnableWalls != newParameters.EnableWalls || parameters.ScreenSize != newParameters.ScreenSize;
+                bool wallsChanged = !hasParameters || parameters.Walls != newParameters.Walls || parameters.ScreenSize != newParameters.ScreenSize;
                 parameters = newParameters;
                 hasParameters = true;
                 Volatile.Write(ref currentParameters, newParameters);
@@ -163,6 +182,51 @@ namespace YMM4Physics2D.Core.World
             }
         }
 
+        public bool IsLikelyVisible(TrackKey key, int frame)
+        {
+            lock (syncRoot)
+            {
+                if (trackMap.TryGetValue(key, out var track) && track.IsInitialized && !track.IsRemoved)
+                {
+                    int first = track.MinObservedLocal == int.MaxValue ? 0 : track.MinObservedLocal;
+                    return frame >= track.StartFrame + first && frame < track.EndFrame;
+                }
+
+                if (!trackMap.TryGetValue(new TrackKey(key.Owner, key.GroupIndex, key.InputIndex - 1), out var current) || !current.IsInitialized) return false;
+
+                int span = 0;
+                int baseStart = current.StartFrame;
+                for (int i = 2; i <= VisibilityPredictionSpan && key.InputIndex - i >= 0; i++)
+                {
+                    if (!trackMap.TryGetValue(new TrackKey(key.Owner, key.GroupIndex, key.InputIndex - i), out var earlier) || !earlier.IsInitialized) break;
+                    span = i - 1;
+                    baseStart = earlier.StartFrame;
+                }
+                if (span == 0) return false;
+
+                float predicted = current.StartFrame + (current.StartFrame - baseStart) / (float)span;
+                return predicted + 1f <= frame && frame < current.EndFrame;
+            }
+        }
+
+        internal bool IsInUse()
+        {
+            if (!Monitor.TryEnter(syncRoot)) return true;
+            try
+            {
+                DrainDetaches();
+                foreach (var track in tracks)
+                {
+                    if (track.AttachCount > 0) return true;
+                }
+                return false;
+            }
+            finally
+            {
+                Monitor.Exit(syncRoot);
+            }
+        }
+
         internal bool TryRetireIfIdle(long now, long lifetime)
         {
             if (!Monitor.TryEnter(syncRoot)) return false;
@@ -203,6 +267,9 @@ namespace YMM4Physics2D.Core.World
                 activeAreas.Clear();
                 attractors.Clear();
                 manifolds.Clear();
+                constraintCount = 0;
+                contactCache.Clear();
+                sweepValid = false;
                 fluidBodies.Clear();
                 fluidOwners.Clear();
                 Volatile.Write(ref bodyNames, []);
@@ -444,7 +511,24 @@ namespace YMM4Physics2D.Core.World
             }
         }
 
+        public int GetPoseHistory(BodyTrack track, int frame, int count, PartPose[]?[] output)
+        {
+            lock (syncRoot)
+            {
+                int local = frame - track.StartFrame;
+                int written = 0;
+                while (written < count)
+                {
+                    int index = local - written - 1;
+                    if (track.IsRemoved || index < 0 || index >= track.Results.Count || !track.Results[index].IsWritten) break;
+                    output[written++] = track.Results[index].Poses;
+                }
+                return written;
+            }
+        }
+
         private bool TryEnsureRecord(BodyTrack track, int frame, out int local)
+
         {
             PullSettings();
             int waits = 0;
@@ -549,11 +633,10 @@ namespace YMM4Physics2D.Core.World
             result.LocalCentroids.AddRange(record.Centroids);
             result.FluidShape = record.FluidShape;
             result.FluidPositions.Clear();
-            if (record.FluidPositions != null) result.FluidPositions.AddRange(record.FluidPositions);
             result.FluidVelocities.Clear();
-            if (record.FluidVelocities != null) result.FluidVelocities.AddRange(record.FluidVelocities);
             result.FluidPresences.Clear();
-            if (record.FluidPresences != null) result.FluidPresences.AddRange(record.FluidPresences);
+            record.Fluid?.CopyTo(result.FluidPositions, result.FluidVelocities, result.FluidPresences);
+
             result.JointLines.Clear();
             if (record.JointFrames != null)
             {
@@ -565,8 +648,6 @@ namespace YMM4Physics2D.Core.World
             return true;
         }
 
-        #region 削除判定
-
         private void CollectRemovalEvidence(BodyTrack updatedTrack, int frame)
         {
             long now = Stopwatch.GetTimestamp();
@@ -576,6 +657,7 @@ namespace YMM4Physics2D.Core.World
                 var track = tracks[i];
                 if (track == updatedTrack || track.AttachCount > 0 || !track.IsInitialized) continue;
                 if (frame < track.StartFrame || frame >= track.EndFrame) continue;
+                if (track.MinObservedLocal != int.MaxValue && frame - track.StartFrame < track.MinObservedLocal) continue;
 
                 if (track.SuspectCount == 0)
                 {
@@ -630,10 +712,6 @@ namespace YMM4Physics2D.Core.World
             track.Results.Clear();
             RefreshNames();
         }
-
-        #endregion
-
-        #region 計算
 
         private void Invalidate(int fromFrame)
         {
@@ -718,7 +796,6 @@ namespace YMM4Physics2D.Core.World
             }
 
             SortTracksIfNeeded();
-
             try
             {
                 for (int frame = restoreFrame + 1; frame <= target; frame++)
@@ -807,6 +884,10 @@ namespace YMM4Physics2D.Core.World
                     Reshape(track, shape, imageTransform, bodyParameters);
                 }
 
+                if (track.CurrentParameters != bodyParameters)
+                {
+                    foreach (var body in track.Bodies) body.Wake();
+                }
                 track.CurrentParameters = bodyParameters;
                 ApplyParameters(track, bodyParameters);
 
@@ -827,25 +908,84 @@ namespace YMM4Physics2D.Core.World
             for (int s = 0; s < substeps; s++)
             {
                 GatherFluid();
-                IntegrateBodies(subDelta);
+                IntegrateVelocities(subDelta);
                 ApplySprings(subDelta);
-                SolveFluids(subDelta);
 
+                substepDelta = subDelta;
                 DetectContacts();
+                PrepareContacts(subDelta);
                 for (int i = 0; i < resolveIterations; i++)
                 {
-                    ResolveContacts();
+                    SolveContactVelocities();
                     SolveJoints();
+                }
+                StoreContacts(subDelta);
+                if (PrepareRestitution(subDelta))
+                {
+                    for (int i = 0; i < parameters.Iterations; i++)
+                    {
+                        SolveContactVelocities();
+                        SolveJoints();
+                    }
+                }
+
+                IntegratePositions(subDelta);
+                SolveFluids(subDelta);
+
+                for (int i = 0; i < PositionIterations; i++)
+                {
+                    SolveContactPositions();
                 }
                 SolveJointPositions();
                 simulationTime += subDelta;
             }
 
+            UpdateSleep(deltaTime);
             foreach (var body in activeBodies) body.IsSpawning = false;
 
             if (activeAreas.Count > 0 || HasFadingBodies()) ProcessTriggers();
 
             RecordResults(frame);
+        }
+
+        private void UpdateSleep(float deltaTime)
+        {
+            bool allowSleep = activeAreas.Count == 0 && attractors.Count == 0;
+
+            for (int i = wallBodies.Count; i < activeBodies.Count; i++)
+            {
+                var body = activeBodies[i];
+                if (!allowSleep || body.IsParticle || body.InvMass == 0f || body.IsSpawning || !body.IsActive)
+                {
+                    body.Wake();
+                    continue;
+                }
+                if (body.IsSleeping) continue;
+
+                if (body.LinearVelocity.LengthSquared() < SleepLinearTolerance * SleepLinearTolerance &&
+                    MathF.Abs(body.AngularVelocity) < SleepAngularTolerance)
+                {
+                    body.SleepTime += deltaTime;
+                    if (body.SleepTime >= TimeToSleep) body.Sleep();
+                }
+                else
+                {
+                    body.SleepTime = 0f;
+                }
+            }
+
+            foreach (var joint in activeJoints)
+            {
+                joint.BodyA.Wake();
+                joint.BodyB?.Wake();
+            }
+        }
+
+        private static bool DisturbsSleep(RigidBody other)
+        {
+            return !other.IsSleeping &&
+                   (other.LinearVelocity.LengthSquared() > SleepLinearTolerance * SleepLinearTolerance ||
+                    MathF.Abs(other.AngularVelocity) > SleepAngularTolerance);
         }
 
         private bool HasFadingBodies()
@@ -994,7 +1134,7 @@ namespace YMM4Physics2D.Core.World
                 }
             }
 
-            return Math.Max(RequiredSteps(rigidTravel, rigidThickness, 0.5f, MaxSubsteps), RequiredSteps(fluidTravel, fluidThickness, 1.5f, MaxFluidSubsteps));
+            return Math.Max(RequiredSteps(rigidTravel, rigidThickness, 1f, MaxSubsteps), RequiredSteps(fluidTravel, fluidThickness, 1.5f, MaxFluidSubsteps));
         }
 
         private static int RequiredSteps(float travel, float thickness, float allowance, int maxSteps)
@@ -1008,15 +1148,26 @@ namespace YMM4Physics2D.Core.World
             SortTracksIfNeeded();
 
             activeBodies.Clear();
-            activeBodies.AddRange(wallBodies);
+            for (int i = 0; i < wallBodies.Count; i++)
+            {
+                wallBodies[i].Index = i;
+                activeBodies.Add(wallBodies[i]);
+            }
             foreach (var track in tracks)
             {
                 if (!track.IsSpawned) continue;
 
-                foreach (var body in track.Bodies) body.Owner = track;
+                for (int i = 0; i < track.Bodies.Count; i++)
+                {
+                    var body = track.Bodies[i];
+                    body.Owner = track;
+                    body.OwnerId = track.Sequence;
+                    body.Index = i;
+                }
                 activeBodies.AddRange(track.Bodies);
             }
             bodiesDirty = false;
+            sweepValid = false;
         }
 
         private void SortTracksIfNeeded()
@@ -1037,7 +1188,7 @@ namespace YMM4Physics2D.Core.World
         }
 
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        private void IntegrateBodies(float deltaTime)
+        private void IntegrateVelocities(float deltaTime)
         {
             foreach (var wall in wallBodies)
             {
@@ -1052,9 +1203,32 @@ namespace YMM4Physics2D.Core.World
 
                 foreach (var body in track.Bodies)
                 {
-                    IntegrateBody(track, body, deltaTime);
+                    IntegrateVelocity(track, body, deltaTime);
                 }
             }
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+        private void IntegratePositions(float deltaTime)
+        {
+            foreach (var track in tracks)
+            {
+                if (!track.IsSpawned) continue;
+
+                foreach (var body in track.Bodies)
+                {
+                    if (IsMoving(body))
+                    {
+                        body.Position += body.LinearVelocity * deltaTime;
+                        body.Rotation += body.AngularVelocity * deltaTime;
+                    }
+                }
+            }
+        }
+
+        private static bool IsMoving(RigidBody body)
+        {
+            return body.Type != BodyType.Static && !body.IsSleeping && !body.IsSpawning && body.Presence > 0f && !(body.IsGhost && body.Opacity <= 0f);
         }
 
         private void CollectAttractors()
@@ -1099,17 +1273,27 @@ namespace YMM4Physics2D.Core.World
             return acceleration;
         }
 
-        private void IntegrateBody(BodyTrack track, RigidBody body, float deltaTime)
+        private void IntegrateVelocity(BodyTrack track, RigidBody body, float deltaTime)
         {
-            if (body.Type != BodyType.Static && !body.IsSpawning && body.Presence > 0f && !(body.IsGhost && body.Opacity <= 0f))
+            body.StartVelocity = body.LinearVelocity;
+            body.StartAngularVelocity = body.AngularVelocity;
+
+            if (body.IsSleeping)
+            {
+                if (!body.IsSleepDisturbed)
+                {
+                    body.ClearForces();
+                    return;
+                }
+                body.Wake();
+            }
+
+            if (IsMoving(body))
             {
                 Vector2 acceleration = (body.Force * body.InvMass) + parameters.Gravity;
                 if (attractors.Count > 0) acceleration += GetAttraction(track, body.Position);
                 body.LinearVelocity += acceleration * deltaTime;
                 if (activeAreas.Count > 0) ApplyAreaForces(track, body, deltaTime);
-
-                body.Position += body.LinearVelocity * deltaTime;
-                body.Rotation += body.AngularVelocity * deltaTime;
 
                 body.LinearVelocity *= MathF.Exp(-body.LinearDamping * deltaTime);
                 body.AngularVelocity *= MathF.Exp(-body.AngularDamping * deltaTime);
@@ -1121,78 +1305,213 @@ namespace YMM4Physics2D.Core.World
 
                 body.ClearForces();
             }
-
-            body.UpdateWorldAABB();
         }
 
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         private void DetectContacts()
         {
             manifolds.Clear();
-            contactOrigins.Clear();
 
             int count = activeBodies.Count;
             for (int i = 0; i < count; i++)
             {
-                if (activeBodies[i].IsParticle) activeBodies[i].TouchingSolid = false;
+                var body = activeBodies[i];
+                if (body.IsParticle) body.TouchingSolid = false;
+                if (!body.IsSleeping) body.UpdateWorldAABB();
             }
-            if (sweepOrder.Length < count)
-            {
-                sweepOrder = new int[count];
-                sweepKeys = new float[count];
-            }
+
+            sweepMargin = SpeculativeDistance;
             for (int i = 0; i < count; i++)
             {
-                sweepOrder[i] = i;
-                sweepKeys[i] = activeBodies[i].WorldAABB.Min.X;
+                sweepMargin = MathF.Max(sweepMargin, SpeculativeMargin(activeBodies[i]) * 2f + SpeculativeDistance);
             }
-            Array.Sort(sweepKeys, sweepOrder, 0, count);
 
-            for (int a = 0; a < count; a++)
+            if (!sweepValid) BuildSweepLists();
+            RefreshSweep(rigidOrder, rigidKeys, rigidCount);
+            RefreshSweep(particleOrder, particleKeys, particleCount);
+
+            for (int a = 0; a < rigidCount; a++)
             {
-                RigidBody bodyA = activeBodies[sweepOrder[a]];
+                RigidBody bodyA = activeBodies[rigidOrder[a]];
                 if (!bodyA.IsActive) continue;
 
-                bool isParticleA = bodyA.IsParticle;
-                float maxX = bodyA.WorldAABB.Max.X;
-
-                for (int b = a + 1; b < count; b++)
+                float maxX = bodyA.WorldAABB.Max.X + sweepMargin;
+                for (int b = a + 1; b < rigidCount && rigidKeys[b] <= maxX; b++)
                 {
-                    RigidBody bodyB = activeBodies[sweepOrder[b]];
+                    TryCollide(bodyA, activeBodies[rigidOrder[b]]);
+                }
 
-                    if (bodyB.WorldAABB.Min.X > maxX) break;
-                    if (isParticleA && bodyB.IsParticle) continue;
-                    if (!bodyB.IsActive) continue;
-                    if (IsCollisionDisabled(bodyA, bodyB)) continue;
-                    if (bodyA.InvMass == 0f && bodyB.InvMass == 0f) continue;
-                    if (!bodyA.WorldAABB.Overlaps(bodyB.WorldAABB)) continue;
+                for (int p = LowerBound(particleKeys, particleCount, rigidKeys[a]); p < particleCount && particleKeys[p] <= maxX; p++)
+                {
+                    TryCollide(bodyA, activeBodies[particleOrder[p]]);
+                }
+            }
 
-                    int first = manifolds.Count;
-                    CollisionDetection.Detect(bodyA, bodyB, manifolds);
-                    for (int i = first; i < manifolds.Count; i++)
-                    {
-                        contactOrigins.Add((bodyA.Position, bodyB.Position));
-                    }
-                    if (manifolds.Count > first && isParticleA != bodyB.IsParticle)
-                    {
-                        (isParticleA ? bodyA : bodyB).TouchingSolid = true;
-                    }
+            for (int p = 0; p < particleCount; p++)
+            {
+                RigidBody particle = activeBodies[particleOrder[p]];
+                if (!particle.IsActive) continue;
+
+                float maxX = particle.WorldAABB.Max.X + sweepMargin;
+                for (int r = UpperBound(rigidKeys, rigidCount, particleKeys[p]); r < rigidCount && rigidKeys[r] <= maxX; r++)
+                {
+                    TryCollide(particle, activeBodies[rigidOrder[r]]);
                 }
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        private void ResolveContacts()
+        private void TryCollide(RigidBody bodyA, RigidBody bodyB)
         {
-            for (int i = 0; i < manifolds.Count; i++)
+            if (!bodyB.IsActive) return;
+            if (bodyA.IsResting && bodyB.IsResting && !bodyA.IsSleeping && !bodyB.IsSleeping) return;
+            if (!bodyA.WorldAABB.Overlaps(bodyB.WorldAABB, SpeculativeMargin(bodyA) + SpeculativeMargin(bodyB) + SpeculativeDistance)) return;
+            if (IsCollisionDisabled(bodyA, bodyB)) return;
+
+            if (bodyA.IsSleeping && DisturbsSleep(bodyB)) bodyA.Wake();
+            if (bodyB.IsSleeping && DisturbsSleep(bodyA)) bodyB.Wake();
+            if (bodyA.IsResting && bodyB.IsResting) return;
+
+            int first = manifolds.Count;
+            CollisionDetection.Detect(bodyA, bodyB, manifolds, SpeculativeMargin(bodyA) + SpeculativeMargin(bodyB) + SpeculativeDistance);
+            if (bodyA.IsParticle != bodyB.IsParticle)
             {
-                var m = manifolds[i];
-                var (originA, originB) = contactOrigins[i];
+                for (int i = first; i < manifolds.Count; i++)
+                {
+                    if (manifolds[i].MinSeparation > TouchDistance) continue;
+                    (bodyA.IsParticle ? bodyA : bodyB).TouchingSolid = true;
+                    break;
+                }
+            }
+        }
 
-                float separated = Vector2.Dot((m.BodyB.Position - originB) - (m.BodyA.Position - originA), m.Normal);
-                float depth = m.Depth - separated;
+        private float SpeculativeMargin(RigidBody body)
+        {
+            if (body.SolverInvMass == 0f && body.LinearVelocity == Vector2.Zero && body.AngularVelocity == 0f) return 0f;
 
-                CollisionResolver.Resolve(m, depth, parameters.MinVelocityForRestitution, parameters.PositionCorrectionPercent, parameters.PositionCorrectionSlop);
+            var bounds = body.WorldAABB;
+            float extent = (bounds.Max - bounds.Min).Length() * 0.5f;
+            return (body.LinearVelocity.Length() + MathF.Abs(body.AngularVelocity) * extent) * substepDelta;
+        }
+
+        private void BuildSweepLists()
+        {
+            int count = activeBodies.Count;
+            if (rigidOrder.Length < count)
+            {
+                rigidOrder = new int[count];
+                rigidKeys = new float[count];
+                particleOrder = new int[count];
+                particleKeys = new float[count];
+            }
+
+            rigidCount = 0;
+            particleCount = 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (activeBodies[i].IsParticle) particleOrder[particleCount++] = i;
+                else rigidOrder[rigidCount++] = i;
+            }
+            sweepValid = true;
+        }
+
+        private void RefreshSweep(int[] order, float[] keys, int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                keys[i] = activeBodies[order[i]].WorldAABB.Min.X;
+            }
+
+            for (int i = 1; i < count; i++)
+            {
+                float key = keys[i];
+                int index = order[i];
+                int j = i - 1;
+                while (j >= 0 && (keys[j] > key || (keys[j] == key && order[j] > index)))
+                {
+                    keys[j + 1] = keys[j];
+                    order[j + 1] = order[j];
+                    j--;
+                }
+                keys[j + 1] = key;
+                order[j + 1] = index;
+            }
+        }
+
+        private static int LowerBound(float[] keys, int count, float value)
+        {
+            int low = 0, high = count;
+            while (low < high)
+            {
+                int mid = (low + high) >>> 1;
+                if (keys[mid] < value) low = mid + 1;
+                else high = mid;
+            }
+            return low;
+        }
+
+        private static int UpperBound(float[] keys, int count, float value)
+        {
+            int low = 0, high = count;
+            while (low < high)
+            {
+                int mid = (low + high) >>> 1;
+                if (keys[mid] <= value) low = mid + 1;
+                else high = mid;
+            }
+            return low;
+        }
+
+        private void PrepareContacts(float deltaTime)
+        {
+            if (constraints.Length < manifolds.Count) constraints = new ContactConstraint[Math.Max(manifolds.Count, constraints.Length * 2)];
+
+            constraintCount = 0;
+            foreach (var manifold in manifolds)
+            {
+                ref var constraint = ref constraints[constraintCount];
+                if (!ContactSolver.Prepare(manifold, deltaTime, out constraint)) continue;
+
+                if (contactCache.TryGetValue(constraint.Key, out var cached)) ContactSolver.WarmStart(ref constraint, cached, deltaTime);
+                constraintCount++;
+            }
+        }
+
+        private bool PrepareRestitution(float deltaTime)
+        {
+            float threshold = MathF.Max(parameters.MinVelocityForRestitution, parameters.Gravity.Length() * deltaTime * RestingVelocityFactor);
+            bool bounced = false;
+            for (int i = 0; i < constraintCount; i++)
+            {
+                bounced |= ContactSolver.PrepareRestitution(ref constraints[i], threshold);
+            }
+            return bounced;
+        }
+
+        private void StoreContacts(float deltaTime)
+        {
+            nextContactCache.Clear();
+            for (int i = 0; i < constraintCount; i++)
+            {
+                nextContactCache[constraints[i].Key] = ContactSolver.ToCache(constraints[i], deltaTime);
+            }
+
+            (contactCache, nextContactCache) = (nextContactCache, contactCache);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+        private void SolveContactVelocities()
+        {
+            for (int i = 0; i < constraintCount; i++)
+            {
+                ContactSolver.SolveVelocity(ref constraints[i]);
+            }
+        }
+
+        private void SolveContactPositions()
+        {
+            for (int i = 0; i < constraintCount; i++)
+            {
+                ContactSolver.SolvePosition(constraints[i], parameters.PositionCorrectionPercent, parameters.PositionCorrectionSlop);
             }
         }
 
@@ -1235,22 +1554,9 @@ namespace YMM4Physics2D.Core.World
                 else if (track.IsSpawned)
                 {
                     record.FluidShape = null;
-                    record.FluidPositions = null;
-                    record.FluidVelocities = null;
-                    record.FluidPresences = null;
-                    int count = track.Bodies.Count;
-                    if (record.Poses == null || record.Poses.Length != count)
-                    {
-                        record.Poses = new PartPose[count];
-                        record.Centroids = new Vector2[count];
-                    }
-
-                    for (int i = 0; i < count; i++)
-                    {
-                        var body = track.Bodies[i];
-                        record.Poses[i] = new PartPose(body.Position, body.Rotation, body.Opacity);
-                        record.Centroids[i] = body.LocalCentroid;
-                    }
+                    record.Fluid = null;
+                    record.Poses = CapturePoses(track, local);
+                    record.Centroids = track.GetCentroids();
 
                     record.JointFrames = CollectJointFrames(track, record.JointFrames);
                     record.Shape = track.SpawnedShape;
@@ -1264,9 +1570,7 @@ namespace YMM4Physics2D.Core.World
                     record.Centroids = [];
                     record.JointFrames = [];
                     record.FluidShape = null;
-                    record.FluidPositions = null;
-                    record.FluidVelocities = null;
-                    record.FluidPresences = null;
+                    record.Fluid = null;
                 }
 
                 track.Results[local] = record;
@@ -1281,6 +1585,34 @@ namespace YMM4Physics2D.Core.World
             }
         }
 
+        private static PartPose[] CapturePoses(BodyTrack track, int local)
+        {
+            var bodies = track.Bodies;
+            int count = bodies.Count;
+
+            if (local > 0 && local - 1 < track.Results.Count && track.Results[local - 1] is { IsWritten: true, Poses: { } previous } && previous.Length == count)
+            {
+                bool same = true;
+                for (int i = 0; i < count && same; i++)
+                {
+                    same = previous[i] == CreatePose(bodies[i]);
+                }
+                if (same) return previous;
+            }
+
+            var poses = new PartPose[count];
+            for (int i = 0; i < count; i++)
+            {
+                poses[i] = CreatePose(bodies[i]);
+            }
+            return poses;
+        }
+
+        private static PartPose CreatePose(RigidBody body)
+        {
+            return new PartPose(body.Position, body.Rotation, body.Opacity, body.LinearVelocity, body.AngularVelocity);
+        }
+
         private static int FindFirstTrigger(BodyTrack track, int from)
         {
             for (int local = from; local < track.Results.Count; local++)
@@ -1290,10 +1622,6 @@ namespace YMM4Physics2D.Core.World
             }
             return int.MaxValue;
         }
-
-        #endregion
-
-        #region 状態の保存と復元
 
         private WorldSnapshot Capture(int frame, WorldSnapshot? reuse = null)
         {
@@ -1326,6 +1654,10 @@ namespace YMM4Physics2D.Core.World
                 state.Transform = track.SpawnedTransform;
                 state.FluidShape = track.IsFluid ? track.FluidShape : null;
             }
+
+            snapshot.Contacts.Clear();
+            snapshot.Contacts.EnsureCapacity(contactCache.Count);
+            foreach (var (key, value) in contactCache) snapshot.Contacts.Add(key, value);
             return snapshot;
         }
 
@@ -1365,6 +1697,8 @@ namespace YMM4Physics2D.Core.World
                 }
             }
 
+            contactCache.Clear();
+            foreach (var (key, value) in snapshot.Contacts) contactCache[key] = value;
             liveFrame = snapshot.Frame;
         }
 
@@ -1374,19 +1708,17 @@ namespace YMM4Physics2D.Core.World
             {
                 Despawn(track);
             }
+            contactCache.Clear();
             liveFrame = frame;
         }
-
-        #endregion
-
-        #region 壁
 
         private void RebuildWalls()
         {
             wallBodies.Clear();
             bodiesDirty = true;
 
-            if (!parameters.EnableWalls) return;
+            var walls = parameters.Walls;
+            if (walls == WallSides.None) return;
 
             Size screen = parameters.ScreenSize;
             if (screen.Width <= 0 || screen.Height <= 0) return;
@@ -1396,10 +1728,10 @@ namespace YMM4Physics2D.Core.World
 
             float thickness = MathF.Max(width, height);
 
-            CreateWall(new Vector2(0, -(height + thickness) / 2), width + thickness * 2, thickness);
-            CreateWall(new Vector2(0, (height + thickness) / 2), width + thickness * 2, thickness);
-            CreateWall(new Vector2(-(width + thickness) / 2, 0), thickness, height);
-            CreateWall(new Vector2((width + thickness) / 2, 0), thickness, height);
+            if (walls.HasFlag(WallSides.Top)) CreateWall(new Vector2(0, -(height + thickness) / 2), width + thickness * 2, thickness);
+            if (walls.HasFlag(WallSides.Bottom)) CreateWall(new Vector2(0, (height + thickness) / 2), width + thickness * 2, thickness);
+            if (walls.HasFlag(WallSides.Left)) CreateWall(new Vector2(-(width + thickness) / 2, 0), thickness, height);
+            if (walls.HasFlag(WallSides.Right)) CreateWall(new Vector2((width + thickness) / 2, 0), thickness, height);
         }
 
         private void CreateWall(Vector2 position, float width, float height)
@@ -1409,7 +1741,5 @@ namespace YMM4Physics2D.Core.World
             wall.UpdateWorldAABB();
             wallBodies.Add(wall);
         }
-
-        #endregion
     }
 }

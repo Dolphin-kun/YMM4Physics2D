@@ -10,6 +10,7 @@ namespace YMM4Physics2D.Shared
     {
         Body,
         Trigger,
+        World,
     }
 
     internal interface ISceneAware
@@ -30,20 +31,24 @@ namespace YMM4Physics2D.Shared
         {
             var editor = (NameEditor)control;
             var binding = ItemPropertiesBinding.Create2(itemProperties);
-            binding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
+            binding.UpdateSourceTrigger = kind == NameKind.World ? UpdateSourceTrigger.Explicit : UpdateSourceTrigger.PropertyChanged;
             editor.TextEditor.SetBinding(TextEditor.TextProperty, binding);
             editor.SceneIdProvider = () => itemProperties
                 .Select(p => p.PropertyOwner)
                 .OfType<ISceneAware>()
                 .Select(owner => owner.SceneId)
                 .FirstOrDefault(id => id != null);
+            editor.SettingsHandler = CreateSettingsHandler(control, itemProperties);
         }
+
+        protected virtual Action<string>? CreateSettingsHandler(FrameworkElement control, ItemProperty[] itemProperties) => null;
 
         public override void ClearBindings(FrameworkElement control)
         {
             var editor = (NameEditor)control;
             BindingOperations.ClearBinding(editor.TextEditor, TextEditor.TextProperty);
             editor.SceneIdProvider = null;
+            editor.SettingsHandler = null;
         }
     }
 }

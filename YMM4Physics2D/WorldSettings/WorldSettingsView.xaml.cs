@@ -10,19 +10,25 @@ namespace YMM4Physics2D.WorldSettings
             InitializeComponent();
         }
 
+        private void AddWorldButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is not WorldSettingsViewModel viewModel) return;
+
+            var dialog = new WorldNameWindow { Owner = Window.GetWindow(this) };
+            if (dialog.ShowDialog() == true) viewModel.AddWorld(dialog.WorldName);
+        }
+
         private void ResetButton_Click(object sender, RoutedEventArgs e)
         {
-            var settings = WorldSettings.Default;
-            var result = MessageBox.Show(
-                Window.GetWindow(this),
-                $"ワールドID {settings.WorldId} の設定を既定値に戻しますか?",
-                "ワールド設定",
-                MessageBoxButton.OKCancel);
+            if (DataContext is not WorldSettingsViewModel viewModel) return;
 
-            if (result == MessageBoxResult.OK)
-            {
-                settings.ResetCurrentWorld();
-            }
+            var result = MessageBox.Show(Window.GetWindow(this), Texts.ConfirmResetWorld, Texts.WorldSettings, MessageBoxButton.OKCancel);
+            if (result == MessageBoxResult.OK) viewModel.Reset();
+        }
+
+        private void WorldComboBox_DropDownOpened(object? sender, EventArgs e)
+        {
+            (DataContext as WorldSettingsViewModel)?.RefreshWorlds();
         }
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)

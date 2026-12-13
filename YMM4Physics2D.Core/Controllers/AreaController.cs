@@ -6,7 +6,7 @@ namespace YMM4Physics2D.Core.Controllers
     public sealed class AreaInput
     {
         public Guid SceneId { get; init; }
-        public int WorldId { get; init; }
+        public string World { get; init; } = string.Empty;
         public int TimelineFrame { get; init; }
         public int LocalFrame { get; init; }
         public int Length { get; init; }
@@ -27,7 +27,7 @@ namespace YMM4Physics2D.Core.Controllers
 
         private PhysicsWorld? world;
         private BodyTrack? track;
-        private (Guid SceneId, int WorldId) worldKey;
+        private (Guid SceneId, string World) worldKey;
         private (int GroupIndex, int InputIndex) trackIndex;
         private bool disposed;
 
@@ -35,13 +35,13 @@ namespace YMM4Physics2D.Core.Controllers
         {
             if (disposed || PhysicsManager.IsUiThread) return;
 
-            var newWorldKey = (data.SceneId, data.WorldId);
+            var newWorldKey = (data.SceneId, data.World);
             var newTrackIndex = (data.GroupIndex, data.InputIndex);
             if (world == null || track == null || worldKey != newWorldKey || trackIndex != newTrackIndex)
             {
                 if (world != null && track != null) world.Detach(track, this, remove: worldKey != newWorldKey);
 
-                (world, track) = PhysicsManager.Attach(data.SceneId, data.WorldId, new TrackKey(owner, data.GroupIndex, data.InputIndex), this);
+                (world, track) = PhysicsManager.Attach(data.SceneId, data.World, new TrackKey(owner, data.GroupIndex, data.InputIndex), this);
                 worldKey = newWorldKey;
                 trackIndex = newTrackIndex;
             }

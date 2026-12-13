@@ -1,12 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+		<TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<UseWPF>true</UseWPF>
 
-		<Version>2.0.0</Version>
+		<Version>2.1.0</Version>
 
 		<RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\'))</RepoRoot>
 		<PathMap>$(RepoRoot)=.</PathMap>
@@ -14,8 +14,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\YMM4Physics2D.Core\YMM4Physics2D.Core.csproj" />
-		<ProjectReference Include="..\YMM4Physics2D.Joints\YMM4Physics2D.Joints.csproj" ReferenceOutputAssembly="false" />
-		<ProjectReference Include="..\YMM4Physics2D.Areas\YMM4Physics2D.Areas.csproj" ReferenceOutputAssembly="false" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -48,7 +46,22 @@
 		</Reference>
 	</ItemGroup>
 
+	<ItemGroup>
+		<Compile Include="..\YMM4Physics2D.Shared\*.cs" Link="Shared\%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+		<AdditionalFiles Include="**\*.csv" />
+	</ItemGroup>
+
+	<Import Project="..\YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator.targets" />
+
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(SkipDeploy)' != 'true'">
 		<Exec Command="mkdir &quot;$(YMM4DirPath)user\plugin\YMM4Physics2D&quot; &gt; NUL 2&gt;&amp;1&#xD;&#xA;copy &quot;$(TargetPath)&quot; &quot;$(YMM4DirPath)user\plugin\YMM4Physics2D\&quot;" />
+		<ItemGroup>
+			<SatelliteAssemblyOutput Include="$(TargetDir)**\$(TargetName).resources.dll" />
+		</ItemGroup>
+		<Copy SourceFiles="@(SatelliteAssemblyOutput)" DestinationFiles="@(SatelliteAssemblyOutput->'$(YMM4DirPath)user\plugin\YMM4Physics2D\%(RecursiveDir)%(Filename)%(Extension)')" ContinueOnError="WarnAndContinue" />
 	</Target>
 </Project>

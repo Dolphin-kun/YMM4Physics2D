@@ -1,41 +1,38 @@
-﻿using System.Runtime.InteropServices;
-using System.Windows;
-using System.Windows.Interop;
-using System.Windows.Media;
+﻿using System.Windows;
 
 namespace YMM4Physics2D.WorldSettings
 {
     public partial class WorldSettingsWindow : Window
     {
-        private const int DwmwaBorderColor = 34;
-        private const int DwmwaCaptionColor = 35;
-        private const int DwmwaTextColor = 36;
+        private static WorldSettingsWindow? openWindow;
 
-        [DllImport("dwmapi.dll")]
-        private static extern int DwmSetWindowAttribute(nint hwnd, int attribute, ref int value, int size);
+        internal WorldSettingsViewModel ViewModel { get; } = new();
 
         public WorldSettingsWindow()
         {
             InitializeComponent();
-            SourceInitialized += (_, _) => ApplyTitleBarColor();
+            DataContext = ViewModel;
+            Activated += (_, _) => ViewModel.RefreshWorlds();
         }
 
-        private void ApplyTitleBarColor()
+        public static void Open(string world)
         {
-            if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000)) return;
-            if (TryFindResource(SystemColors.ControlBrushKey) is not SolidColorBrush background) return;
-            if (background.Color == SystemColors.ControlColor) return;
+            if (openWindow != null)
+            {
+                openWindow.ViewModel.World = world;
+                if (openWindow.WindowState == WindowState.Minimized) openWindow.WindowState = WindowState.Normal;
+                openWindow.Activate();
+                return;
+            }
 
-            var foreground = TryFindResource(SystemColors.ControlTextBrushKey) as SolidColorBrush;
-
-            nint handle = new WindowInteropHelper(this).Handle;
-            int caption = ToColorRef(background.Color);
-            int text = ToColorRef(foreground?.Color ?? Colors.White);
-            DwmSetWindowAttribute(handle, DwmwaCaptionColor, ref caption, sizeof(int));
-            DwmSetWindowAttribute(handle, DwmwaBorderColor, ref caption, sizeof(int));
-            DwmSetWindowAttribute(handle, DwmwaTextColor, ref text, sizeof(int));
+            openWindow = new WorldSettingsWindow
+            {
+                Owner = Application.Current.MainWindow
+            };
+            openWindow.ViewModel.World = world;
+            openWindow.ViewModel.RefreshWorlds();
+            openWindow.Closed += (_, _) => openWindow = null;
+            openWindow.Show();
         }
-
-        private static int ToColorRef(Color color) => color.R | (color.G << 8) | (color.B << 16);
     }
 }

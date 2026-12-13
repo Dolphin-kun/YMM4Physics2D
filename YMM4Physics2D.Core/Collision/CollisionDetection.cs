@@ -8,13 +8,13 @@ namespace YMM4Physics2D.Core.Collision
     public static class CollisionDetection
     {
         [ThreadStatic]
-        private static List<Collider>? candidatesA;
+        private static List<int>? candidatesA;
 
         [ThreadStatic]
-        private static List<Collider>? candidatesB;
+        private static List<int>? candidatesB;
 
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public static void Detect(RigidBody bodyA, RigidBody bodyB, List<Manifold> manifolds)
+        public static void Detect(RigidBody bodyA, RigidBody bodyB, List<Manifold> manifolds, float margin)
         {
             var listA = candidatesA ??= [];
             var listB = candidatesB ??= [];
@@ -23,39 +23,48 @@ namespace YMM4Physics2D.Core.Collision
 
             AABB boundsA = bodyA.WorldAABB;
             AABB boundsB = bodyB.WorldAABB;
-            foreach (var collider in bodyA.Colliders)
+            var collidersA = bodyA.Colliders;
+            var collidersB = bodyB.Colliders;
+            for (int i = 0; i < collidersA.Count; i++)
             {
-                if (collider.WorldAABB.Overlaps(boundsB)) listA.Add(collider);
+                if (collidersA[i].WorldAABB.Overlaps(boundsB, margin)) listA.Add(i);
             }
             if (listA.Count == 0) return;
 
-            foreach (var collider in bodyB.Colliders)
+            for (int i = 0; i < collidersB.Count; i++)
             {
-                if (collider.WorldAABB.Overlaps(boundsA)) listB.Add(collider);
+                if (collidersB[i].WorldAABB.Overlaps(boundsA, margin)) listB.Add(i);
             }
 
-            foreach (var colA in listA)
+            foreach (int indexA in listA)
             {
-                foreach (var colB in listB)
+                var colA = collidersA[indexA];
+                foreach (int indexB in listB)
                 {
-                    if (!colA.WorldAABB.Overlaps(colB.WorldAABB)) continue;
+                    var colB = collidersB[indexB];
+                    if (!colA.WorldAABB.Overlaps(colB.WorldAABB, margin)) continue;
 
-                    var manifold = new Manifold(bodyA, bodyB);
+                    var manifold = new Manifold(bodyA, bodyB)
+                    {
+                        ColliderA = indexA,
+                        ColliderB = indexB,
+                    };
+
                     bool hasCollision;
 
                     if (colA is CircleCollider circleA)
                     {
                         hasCollision = colB is CircleCollider circleB
-                            ? DetectCircleCircle(circleA, circleB, ref manifold)
-                            : DetectPolygonCircle(colB, circleA, ref manifold, flipOwner: true);
+                            ? DetectCircleCircle(circleA, circleB, ref manifold, margin)
+                            : DetectPolygonCircle(colB, circleA, ref manifold, flipOwner: true, margin);
                     }
                     else if (colB is CircleCollider circleB)
                     {
-                        hasCollision = DetectPolygonCircle(colA, circleB, ref manifold, flipOwner: false);
+                        hasCollision = DetectPolygonCircle(colA, circleB, ref manifold, flipOwner: false, margin);
                     }
                     else
                     {
-                        hasCollision = DetectConvex(colA, colB, ref manifold);
+                        hasCollision = DetectConvex(colA, colB, ref manifold, margin);
                     }
 
                     if (hasCollision)
@@ -86,16 +95,16 @@ namespace YMM4Physics2D.Core.Collision
         }
 
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        private static bool DetectConvex(Collider colA, Collider colB, ref Manifold manifold)
+        private static bool DetectConvex(Collider colA, Collider colB, ref Manifold manifold, float margin)
         {
             if (!TryGetConvex(colA, out var verticesA, out var normalsA)) return false;
             if (!TryGetConvex(colB, out var verticesB, out var normalsB)) return false;
 
             float separationA = FindMaxSeparation(verticesA, normalsA, verticesB, out int edgeA);
-            if (separationA > 0f) return false;
+            if (separationA > margin) return false;
 
             float separationB = FindMaxSeparation(verticesB, normalsB, verticesA, out int edgeB);
-            if (separationB > 0f) return false;
+            if (separationB > margin) return false;
 
             Vector2[] referenceVertices, incidentVertices, incidentNormals;
             Vector2 referenceNormal;
@@ -153,9 +162,9 @@ namespace YMM4Physics2D.Core.Collision
             for (int i = 0; i < 2; i++)
             {
                 float separation = Vector2.Dot(referenceNormal, clipped2[i]) - referenceOffset;
-                if (separation <= 0f)
+                if (separation <= margin)
                 {
-                    manifold.AddContact(clipped2[i]);
+                    manifold.AddContact(clipped2[i], separation);
                     maxDepth = MathF.Max(maxDepth, -separation);
                 }
             }
@@ -220,7 +229,7 @@ namespace YMM4Physics2D.Core.Collision
         }
 
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        private static bool DetectPolygonCircle(Collider polyCol, CircleCollider circleCol, ref Manifold manifold, bool flipOwner)
+        private static bool DetectPolygonCircle(Collider polyCol, CircleCollider circleCol, ref Manifold manifold, bool flipOwner, float margin)
         {
             if (!TryGetConvex(polyCol, out var vertices, out var normals)) return false;
 
@@ -232,7 +241,7 @@ namespace YMM4Physics2D.Core.Collision
             for (int i = 0; i < vertices.Length; i++)
             {
                 float s = Vector2.Dot(normals[i], center - vertices[i]);
-                if (s > radius) return false;
+                if (s > radius + margin) return false;
                 if (s > separation)
                 {
                     separation = s;
@@ -265,7 +274,7 @@ namespace YMM4Physics2D.Core.Collision
 
                 Vector2 delta = center - closest;
                 float distanceSquared = delta.LengthSquared();
-                if (distanceSquared > radius * radius) return false;
+                if (distanceSquared > (radius + margin) * (radius + margin)) return false;
 
                 float distance = MathF.Sqrt(distanceSquared);
                 normal = distance > 1e-6f ? delta / distance : normals[edge];
@@ -274,18 +283,18 @@ namespace YMM4Physics2D.Core.Collision
             }
 
             manifold.Normal = flipOwner ? -normal : normal;
-            manifold.Depth = depth;
-            manifold.AddContact(contact);
+            manifold.Depth = MathF.Max(depth, 0f);
+            manifold.AddContact(contact, -depth);
             return true;
         }
 
-        private static bool DetectCircleCircle(CircleCollider a, CircleCollider b, ref Manifold manifold)
+        private static bool DetectCircleCircle(CircleCollider a, CircleCollider b, ref Manifold manifold, float margin)
         {
             Vector2 delta = b.WorldCenter - a.WorldCenter;
             float distSq = delta.LengthSquared();
             float radiusSum = a.Radius + b.Radius;
 
-            if (distSq > radiusSum * radiusSum) return false;
+            if (distSq > (radiusSum + margin) * (radiusSum + margin)) return false;
 
             float distance = MathF.Sqrt(distSq);
 
@@ -293,14 +302,15 @@ namespace YMM4Physics2D.Core.Collision
             {
                 manifold.Depth = radiusSum;
                 manifold.Normal = Vector2.UnitX;
-                manifold.AddContact(a.WorldCenter);
+                manifold.AddContact(a.WorldCenter, -radiusSum);
             }
             else
             {
-                manifold.Depth = radiusSum - distance;
+                manifold.Depth = MathF.Max(radiusSum - distance, 0f);
                 manifold.Normal = delta / distance;
-                manifold.AddContact(a.WorldCenter + manifold.Normal * a.Radius);
+                manifold.AddContact(a.WorldCenter + manifold.Normal * a.Radius, distance - radiusSum);
             }
+
             return true;
         }
     }

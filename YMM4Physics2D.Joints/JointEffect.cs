@@ -1,7 +1,5 @@
-﻿using System.Collections.Concurrent;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.Numerics;
-using System.Reflection;
 using System.Windows.Media;
 using YMM4Physics2D.Core.World;
 using YMM4Physics2D.Shared;
@@ -14,98 +12,129 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace YMM4Physics2D.Joints
 {
-    [VideoEffect("物理ジョイント", ["物理"], ["Physics", "Joint", "ジョイント", "ひも", "ばね", "つなぐ"], IsAviUtlSupported = false, IsEffectItemSupported = false)]
+    internal enum JointType
+    {
+        [Display(Name = nameof(Texts.Rope), Description = nameof(Texts.RopeDescription), ResourceType = typeof(Texts))]
+        Rope = 1,
+
+        [Display(Name = nameof(Texts.Rod), Description = nameof(Texts.RodDescription), ResourceType = typeof(Texts))]
+        Distance = 2,
+
+        [Display(Name = nameof(Texts.Spring), Description = nameof(Texts.SpringDescription), ResourceType = typeof(Texts))]
+        Spring = 4,
+
+        [Display(Name = nameof(Texts.Hinge), Description = nameof(Texts.HingeDescription), ResourceType = typeof(Texts))]
+        Hinge = 8,
+
+        [Display(Name = nameof(Texts.Weld), Description = nameof(Texts.WeldDescription), ResourceType = typeof(Texts))]
+        Weld = 16,
+    }
+
+    internal enum JointTargetMode
+    {
+        [Display(Name = nameof(Texts.PointInAir), Description = nameof(Texts.PointInAirDescription), ResourceType = typeof(Texts))]
+        FixedPoint = 1,
+
+        [Display(Name = nameof(Texts.ByLayer), Description = nameof(Texts.ByLayerDescription), ResourceType = typeof(Texts))]
+        Layer = 2,
+
+        [Display(Name = nameof(Texts.ByObjectName), Description = nameof(Texts.ByObjectNameDescription), ResourceType = typeof(Texts))]
+        Name = 4,
+
+        [Display(Name = nameof(Texts.PreviousItem), Description = nameof(Texts.PreviousItemDescription), ResourceType = typeof(Texts))]
+        Previous = 8,
+    }
+
+    [VideoEffect(nameof(Texts.PhysicsJoint), [nameof(Texts.PluginCategory)], ["物理", "ジョイント", "ひも", "棒", "ばね", "ヒンジ", "固定", "つなぐ", "連結", "Physics", "Joint", "Rope", "Spring", "Hinge"], ResourceType = typeof(Texts))]
     internal class JointEffect : VideoEffectBase, ISceneAware
     {
-        private static readonly ConcurrentDictionary<JointType, string> displayNames = new();
-
-        public override string Label => $"物理ジョイント({GetDisplayName(JointType)} → {TargetDescription})";
+        public override string Label => string.Format(Texts.LabelFormat, Texts.PhysicsJoint, $"{GetDisplayName(JointType)} → {TargetDescription}");
 
         private string TargetDescription => TargetMode switch
         {
-            JointTargetMode.Layer => $"レイヤー{(int)TargetLayer}",
-            JointTargetMode.Name => string.IsNullOrEmpty(TargetName) ? "名前未設定" : TargetName,
-            JointTargetMode.Previous => "前の文字",
-            _ => "空中の点",
+            JointTargetMode.Layer => string.Format(Texts.LayerNumber, (int)TargetLayer),
+            JointTargetMode.Name => string.IsNullOrEmpty(TargetName) ? Texts.ObjectNameNotSet : TargetName,
+            JointTargetMode.Previous => Texts.PreviousCharacter,
+            _ => Texts.PointInAir,
         };
 
-        [Display(GroupName = "接続先", Name = "接続先", Description = "つなぐ相手\n物理演算エフェクトと同じアイテムに付けてください")]
+        [Display(GroupName = nameof(Texts.PhysicsJoint), Name = nameof(Texts.ConnectTo), Description = nameof(Texts.ConnectToDescription), ResourceType = typeof(Texts))]
         [EnumComboBox]
         public JointTargetMode TargetMode { get => targetMode; set => Set(ref targetMode, value, nameof(TargetMode), nameof(Label)); }
         JointTargetMode targetMode = JointTargetMode.FixedPoint;
 
         [ShowPropertyEditorWhen(nameof(TargetMode), JointTargetMode.Layer)]
-        [Display(GroupName = "接続先", Name = "レイヤー", Description = "つなぐアイテムのレイヤー番号\n相手のアイテムにも物理演算エフェクトが必要です")]
+        [Display(GroupName = nameof(Texts.PhysicsJoint), Name = nameof(Texts.Layer), Description = nameof(Texts.JointLayerDescription), ResourceType = typeof(Texts))]
         [TextBoxSlider("F0", "", 1, 20)]
         [Range(1, 1000)]
         public double TargetLayer { get => targetLayer; set => Set(ref targetLayer, value, nameof(TargetLayer), nameof(Label)); }
         double targetLayer = 1;
 
         [ShowPropertyEditorWhen(nameof(TargetMode), JointTargetMode.Name)]
-        [Display(GroupName = "接続先", Name = "名前", Description = "つなぐ相手の物理演算エフェクトの「名前」")]
+        [Display(GroupName = nameof(Texts.PhysicsJoint), Name = nameof(Texts.ObjectName), Description = nameof(Texts.JointObjectNameDescription), ResourceType = typeof(Texts))]
         [NameEditor]
         public string TargetName { get => targetName; set => Set(ref targetName, value ?? string.Empty, nameof(TargetName), nameof(Label)); }
         string targetName = string.Empty;
 
-        [Display(GroupName = "つなぎ方", Name = "種類", Description = "つなぎ方")]
+        [Display(GroupName = nameof(Texts.Connection), Name = nameof(Texts.Kind), Description = nameof(Texts.Connection), ResourceType = typeof(Texts))]
         [EnumComboBox]
         public JointType JointType { get => jointType; set => Set(ref jointType, value, nameof(JointType), nameof(Label)); }
         JointType jointType = JointType.Rope;
 
         [ShowPropertyEditorWhen(nameof(JointType), JointType.Rope | JointType.Distance | JointType.Spring)]
-        [Display(GroupName = "つなぎ方", Name = "長さ", Description = "ひも・棒・ばねの長さ\n0にすると、置いたときの接続点どうしの距離になります")]
+        [Display(GroupName = nameof(Texts.Connection), Name = nameof(Texts.Length), Description = nameof(Texts.LengthDescription), ResourceType = typeof(Texts))]
         [TextBoxSlider("F0", "px", 0, 1000)]
         [Range(0, 100000)]
         public double Length { get => length; set => Set(ref length, value); }
         double length;
 
         [ShowPropertyEditorWhen(nameof(JointType), JointType.Spring)]
-        [Display(GroupName = "つなぎ方", Name = "ばねの固さ", Description = "1秒間に振動する回数\n大きいほど固いばねになります")]
-        [TextBoxSlider("F1", "回/秒", 0.1, 10)]
+        [Display(GroupName = nameof(Texts.Connection), Name = nameof(Texts.SpringStiffness), Description = nameof(Texts.SpringStiffnessDescription), ResourceType = typeof(Texts))]
+        [TextBoxSlider("F1", nameof(Texts.TimesPerSecond), 0.1, 10, ResourceType = typeof(Texts))]
         [Range(0.01, 100)]
         public double Frequency { get => frequency; set => Set(ref frequency, value); }
         double frequency = 2.0;
 
         [ShowPropertyEditorWhen(nameof(JointType), JointType.Spring)]
-        [Display(GroupName = "つなぎ方", Name = "ばねの減衰", Description = "揺れの収まりやすさ\n1で揺れずに止まります")]
+        [Display(GroupName = nameof(Texts.Connection), Name = nameof(Texts.SpringDamping), Description = nameof(Texts.SpringDampingDescription), ResourceType = typeof(Texts))]
         [TextBoxSlider("F2", "", 0, 2)]
         [Range(0, 100)]
         public double DampingRatio { get => dampingRatio; set => Set(ref dampingRatio, value); }
         double dampingRatio = 0.3;
 
         [ShowPropertyEditorWhen(nameof(TargetMode), JointTargetMode.Layer | JointTargetMode.Name | JointTargetMode.Previous)]
-        [Display(GroupName = "つなぎ方", Name = "相手との衝突", Description = "オフにすると、つないだ相手とはぶつからなくなります")]
+        [Display(GroupName = nameof(Texts.Connection), Name = nameof(Texts.CollideConnected), Description = nameof(Texts.CollideConnectedDescription), ResourceType = typeof(Texts))]
         [ToggleSlider]
         public bool CollideConnected { get => collideConnected; set => Set(ref collideConnected, value); }
         bool collideConnected = false;
 
-        [Display(GroupName = "接続位置", Name = "自分側 X", Description = "このアイテムの中心から見た接続位置\nプレビューの丸い操作点をドラッグしても変えられます")]
+        [Display(GroupName = nameof(Texts.AnchorPosition), Name = nameof(Texts.SelfAnchorX), Description = nameof(Texts.SelfAnchorDescription), ResourceType = typeof(Texts))]
         [TextBoxSlider("F0", "px", -500, 500)]
         public double AnchorX { get => anchorX; set => Set(ref anchorX, value); }
         double anchorX;
 
-        [Display(GroupName = "接続位置", Name = "自分側 Y", Description = "このアイテムの中心から見た接続位置\nプレビューの丸い操作点をドラッグしても変えられます")]
+        [Display(GroupName = nameof(Texts.AnchorPosition), Name = nameof(Texts.SelfAnchorY), Description = nameof(Texts.SelfAnchorDescription), ResourceType = typeof(Texts))]
         [TextBoxSlider("F0", "px", -500, 500)]
         public double AnchorY { get => anchorY; set => Set(ref anchorY, value); }
         double anchorY;
 
-        [Display(GroupName = "接続位置", Name = "相手側 X", Description = "空中の点: このアイテムを置いた位置から見た位置\nそれ以外: 相手のアイテムの中心から見た位置\nプレビューの四角い操作点をドラッグしても変えられます")]
+        [Display(GroupName = nameof(Texts.AnchorPosition), Name = nameof(Texts.OtherAnchorX), Description = nameof(Texts.OtherAnchorDescription), ResourceType = typeof(Texts))]
         [TextBoxSlider("F0", "px", -500, 500)]
         public double TargetAnchorX { get => targetAnchorX; set => Set(ref targetAnchorX, value); }
         double targetAnchorX;
 
-        [Display(GroupName = "接続位置", Name = "相手側 Y", Description = "空中の点: このアイテムを置いた位置から見た位置\nそれ以外: 相手のアイテムの中心から見た位置\nプレビューの四角い操作点をドラッグしても変えられます")]
+        [Display(GroupName = nameof(Texts.AnchorPosition), Name = nameof(Texts.OtherAnchorY), Description = nameof(Texts.OtherAnchorDescription), ResourceType = typeof(Texts))]
         [TextBoxSlider("F0", "px", -500, 500)]
         public double TargetAnchorY { get => targetAnchorY; set => Set(ref targetAnchorY, value); }
         double targetAnchorY = -200;
 
-        [Display(GroupName = "表示", Name = "線の太さ", Description = "接続点どうしを結ぶ線の太さ\n0で線を表示しません")]
+        [Display(GroupName = nameof(Texts.Display), Name = nameof(Texts.LineWidth), Description = nameof(Texts.LineWidthDescription), ResourceType = typeof(Texts))]
         [TextBoxSlider("F1", "px", 0, 20)]
         [Range(0, 1000)]
         public double LineWidth { get => lineWidth; set => Set(ref lineWidth, value); }
         double lineWidth = 3;
 
-        [Display(GroupName = "表示", Name = "線の色", Description = "接続点どうしを結ぶ線の色")]
+        [Display(GroupName = nameof(Texts.Display), Name = nameof(Texts.LineColor), Description = nameof(Texts.LineColorDescription), ResourceType = typeof(Texts))]
         [ColorPicker]
         public Color LineColor { get => lineColor; set => Set(ref lineColor, value); }
         Color lineColor = Colors.White;
@@ -117,8 +146,8 @@ namespace YMM4Physics2D.Joints
         internal JointDefinition CreateDefinition()
         {
             return new JointDefinition(
-                JointType,
-                TargetMode,
+                (Core.World.JointType)JointType,
+                (Core.World.JointTargetMode)TargetMode,
                 TargetName,
                 (int)TargetLayer,
                 new Vector2((float)AnchorX, (float)AnchorY),
@@ -131,11 +160,15 @@ namespace YMM4Physics2D.Joints
                 (uint)(LineColor.A << 24 | LineColor.R << 16 | LineColor.G << 8 | LineColor.B));
         }
 
-        private static string GetDisplayName(JointType value)
+        private static string GetDisplayName(JointType value) => value switch
         {
-            return displayNames.GetOrAdd(value, static v =>
-                typeof(JointType).GetField(v.ToString())?.GetCustomAttribute<DisplayAttribute>()?.Name ?? v.ToString());
-        }
+            JointType.Rope => Texts.Rope,
+            JointType.Distance => Texts.Rod,
+            JointType.Spring => Texts.Spring,
+            JointType.Hinge => Texts.Hinge,
+            JointType.Weld => Texts.Weld,
+            _ => value.ToString(),
+        };
 
         public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription)
         {

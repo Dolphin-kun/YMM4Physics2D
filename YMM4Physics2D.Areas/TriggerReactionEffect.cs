@@ -12,49 +12,66 @@ namespace YMM4Physics2D.Areas
 {
     public enum TriggerReaction
     {
-        [Display(Name = "現れる", Description = "トリガーが反応するまで隠れていて、反応したら現れます")]
+        [Display(Name = nameof(Texts.Appear), Description = nameof(Texts.AppearDescription), ResourceType = typeof(Texts))]
         Appear,
 
-        [Display(Name = "消える", Description = "トリガーが反応したら消えます")]
+        [Display(Name = nameof(Texts.Disappear), Description = nameof(Texts.DisappearDescription), ResourceType = typeof(Texts))]
         Disappear,
     }
 
-    [VideoEffect("トリガー連動", ["物理"], ["Physics", "Trigger", "トリガー", "連動"], IsAviUtlSupported = false, IsEffectItemSupported = false)]
+    [VideoEffect(nameof(Texts.TriggerReaction), [nameof(Texts.PluginCategory)], ["物理", "トリガー", "連動", "出現", "消える", "Physics", "Trigger"], ResourceType = typeof(Texts))]
     internal class TriggerReactionEffect : VideoEffectBase, ISceneAware
     {
         internal Guid? SceneId { get; set; }
 
         Guid? ISceneAware.SceneId => SceneId;
 
-        public override string Label => string.IsNullOrEmpty(TriggerName) ? "トリガー連動" : $"トリガー連動({TriggerName})";
+        public override string Label => string.IsNullOrEmpty(TriggerName) ? Texts.TriggerReaction : string.Format(Texts.LabelFormat, Texts.TriggerReaction, TriggerName);
 
-        [Display(GroupName = "トリガー連動", Name = "ワールドID", Description = "トリガーを置いたワールドのID")]
-        [TextBoxSlider("F0", "", 0, 10)]
-        [Range(0, 100)]
-        public double WorldId { get => worldId; set => Set(ref worldId, value); }
-        double worldId;
+        [Display(GroupName = nameof(Texts.TriggerReaction), Name = nameof(Texts.World), Description = nameof(Texts.ReactionWorldDescription), ResourceType = typeof(Texts))]
+        [NameEditor(NameKind.World)]
+        public string World
+        {
+            get => world;
+            set
+            {
+                if (Set(ref world, value ?? string.Empty)) worldId = 0;
+            }
+        }
+        string world = string.Empty;
 
-        [Display(GroupName = "トリガー連動", Name = "トリガーの名前", Description = "物理トリガーエフェクトの「名前」")]
+        [Display(GroupName = nameof(Texts.TriggerReaction), Name = nameof(Texts.TriggerName), Description = nameof(Texts.ReactionTriggerNameDescription), ResourceType = typeof(Texts))]
         [NameEditor(NameKind.Trigger)]
         public string TriggerName { get => triggerName; set => Set(ref triggerName, value ?? string.Empty, nameof(TriggerName), nameof(Label)); }
         string triggerName = string.Empty;
 
-        [Display(GroupName = "トリガー連動", Name = "反応", Description = "トリガーが反応したときの、このアイテムの変化")]
+        [Display(GroupName = nameof(Texts.TriggerReaction), Name = nameof(Texts.Reaction), Description = nameof(Texts.ReactionDescription), ResourceType = typeof(Texts))]
         [EnumComboBox]
         public TriggerReaction Reaction { get => reaction; set => Set(ref reaction, value); }
         TriggerReaction reaction = TriggerReaction.Appear;
 
-        [Display(GroupName = "トリガー連動", Name = "遅れ", Description = "トリガーが反応してから変化し始めるまでの時間")]
-        [TextBoxSlider("F2", "秒", 0, 3)]
+        [Display(GroupName = nameof(Texts.TriggerReaction), Name = nameof(Texts.Delay), Description = nameof(Texts.DelayDescription), ResourceType = typeof(Texts))]
+        [TextBoxSlider("F2", nameof(Texts.Seconds), 0, 3, ResourceType = typeof(Texts))]
         [Range(0, 1000)]
         public double Delay { get => delay; set => Set(ref delay, value); }
         double delay;
 
-        [Display(GroupName = "トリガー連動", Name = "フェード", Description = "変化にかける時間")]
-        [TextBoxSlider("F2", "秒", 0, 3)]
+        [Display(GroupName = nameof(Texts.TriggerReaction), Name = nameof(Texts.Fade), Description = nameof(Texts.FadeDescription), ResourceType = typeof(Texts))]
+        [TextBoxSlider("F2", nameof(Texts.Seconds), 0, 3, ResourceType = typeof(Texts))]
         [Range(0, 1000)]
         public double FadeSeconds { get => fadeSeconds; set => Set(ref fadeSeconds, value); }
         double fadeSeconds = 0.3;
+
+        public double WorldId
+        {
+            get => worldId;
+            set
+            {
+                worldId = value;
+                if (value != 0 && world.Length == 0) world = ((int)value).ToString();
+            }
+        }
+        double worldId;
 
         public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription)
         {
@@ -72,9 +89,8 @@ namespace YMM4Physics2D.Areas
     internal sealed class TriggerReactionProcessor(TriggerReactionEffect item) : IVideoEffectProcessor
     {
         private ID2D1Image? input;
-        private bool errorLogged;
 
-        public ID2D1Image Output => input ?? throw new InvalidOperationException("入力画像が設定されていません");
+        public ID2D1Image Output => input!;
 
         public DrawDescription Update(EffectDescription effectDescription)
         {
@@ -84,7 +100,7 @@ namespace YMM4Physics2D.Areas
             {
                 int frame = effectDescription.TimelinePosition.Frame;
                 item.SceneId = effectDescription.SceneId;
-                if (PhysicsManager.TryGetTriggerFrame(effectDescription.SceneId, (int)item.WorldId, item.TriggerName, frame, out int fireFrame))
+                if (PhysicsManager.TryGetTriggerFrame(effectDescription.SceneId, item.World, item.TriggerName, frame, out int fireFrame))
                 {
                     double elapsed = (double)(frame - fireFrame) / effectDescription.FPS - item.Delay;
                     progress = elapsed < 0 ? 0 : item.FadeSeconds <= 0 ? 1 : Math.Clamp(elapsed / item.FadeSeconds, 0, 1);
@@ -92,11 +108,6 @@ namespace YMM4Physics2D.Areas
             }
             catch (Exception exception) when (exception is not OutOfMemoryException)
             {
-                if (!errorLogged)
-                {
-                    errorLogged = true;
-                    Log.Default.Write("トリガー連動の処理中にエラーが発生しました", exception);
-                }
             }
 
             double visibility = item.Reaction == TriggerReaction.Appear ? progress : 1 - progress;
