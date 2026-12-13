@@ -3,6 +3,7 @@ using System.Numerics;
 using Vortice.Direct2D1;
 using YMM4Physics2D.Core.Controllers;
 using YMM4Physics2D.Core.World;
+using YMM4Physics2D.WorldSettings;
 using YukkuriMovieMaker.Commons;
 using YukkuriMovieMaker.Player.Video;
 
@@ -15,15 +16,16 @@ namespace YMM4Physics2D
         private readonly RigidBodyController controller;
         private readonly BodyParameterProvider parameterProvider;
         private readonly Func<TrackSettings> settingsProvider;
+        private readonly PartEffectChain partEffects;
 
         private ID2D1Image? input;
         private WorldConfig? worldConfig;
         private int worldConfigVersion = -1;
-        private int worldConfigId = -1;
+        private string? worldConfigName;
+        private WorldConfig? ownConfig;
         private bool isPhysicsOutput;
-        private bool errorLogged;
 
-        public ID2D1Image Output => (isPhysicsOutput ? controller.Output : null) ?? input ?? throw new InvalidOperationException("入力画像が設定されていません");
+        public ID2D1Image Output => (isPhysicsOutput ? controller.Output : null) ?? input!;
 
         public PhysicsEffectProcessor(IGraphicsDevicesAndContext devices, PhysicsEffect item)
         {
@@ -31,8 +33,9 @@ namespace YMM4Physics2D
             this.item = item;
 
             controller = new RigidBodyController(item);
+            partEffects = new PartEffectChain(devices, item);
             parameterProvider = GetParameters;
-            settingsProvider = () => new TrackSettings(item.BodyType, item.IsSeparate, item.BodyName, null, (int)item.FluidResolution, (float)item.CollisionMargin);
+            settingsProvider = () => new TrackSettings((Core.Bodies.BodyType)item.BodyType, item.IsSeparate, item.BodyName, null, (int)item.FluidResolution, (float)item.CollisionMargin);
 
             item.PropertyChanged += Item_PropertyChanged;
         }
@@ -46,11 +49,6 @@ namespace YMM4Physics2D
             catch (Exception exception) when (exception is not OutOfMemoryException)
             {
                 isPhysicsOutput = false;
-                if (!errorLogged)
-                {
-                    errorLogged = true;
-                    Log.Default.Write("物理演算エフェクトの処理中にエラーが発生しました", exception);
-                }
                 return effectDescription.DrawDescription;
             }
         }
@@ -75,21 +73,24 @@ namespace YMM4Physics2D
             int itemFrame = effectDescription.ItemPosition.Frame;
             int length = effectDescription.ItemDuration.Frame;
             int fps = effectDescription.FPS;
-            int worldId = (int)item.WorldId;
+            string world = item.World;
+            item.SceneId = effectDescription.SceneId;
+            partEffects.SetDescription(effectDescription);
+            bool blur = item.IsMotionBlurEnabled && fps > 0;
 
-            var settings = WorldSettings.WorldSettings.Default;
-            int settingsVersion = settings.Version;
-            if (settingsVersion != worldConfigVersion || worldId != worldConfigId)
+            int registryVersion = WorldRegistry.Version;
+            if (registryVersion != worldConfigVersion || world != worldConfigName || !ReferenceEquals(ownConfig, item.WorldConfig))
             {
-                worldConfig = settings.GetConfigSnapshot(worldId);
-                worldConfigVersion = settingsVersion;
-                worldConfigId = worldId;
+                worldConfig = WorldRegistry.Resolve(world);
+                worldConfigVersion = registryVersion;
+                worldConfigName = world;
+                ownConfig = item.WorldConfig;
             }
 
             var data = new ControllerInput
             {
                 SceneId = effectDescription.SceneId,
-                WorldId = worldId,
+                World = world,
                 WorldParameters = WorldParameters.Create(worldConfig, effectDescription.ScreenSize, fps),
                 TimelineFrame = effectDescription.TimelinePosition.Frame,
                 LocalFrame = itemFrame,
@@ -99,13 +100,13 @@ namespace YMM4Physics2D
                 InputIndex = effectDescription.InputIndex,
                 InputCount = effectDescription.InputCount,
                 IsPaused = effectDescription.Usage == TimelineSourceUsage.Paused,
-                BodyType = item.BodyType,
+                BodyType = (Core.Bodies.BodyType)item.BodyType,
                 IsSeparate = item.IsSeparate,
                 CollisionMargin = (float)item.CollisionMargin,
                 FluidResolution = (int)item.FluidResolution,
                 FluidSmoothness = (float)item.FluidSmoothness.GetValue(itemFrame, length, fps) / 100f,
                 FluidGloss = (float)item.FluidGloss.GetValue(itemFrame, length, fps) / 100f,
-                ShapeUpdateMode = item.ShapeUpdateMode,
+                ShapeUpdateMode = (Core.World.ShapeUpdateMode)item.ShapeUpdateMode,
                 SimplifyTolerance = (float)item.SimplifyTolerance.GetValue(itemFrame, length, fps),
                 Observation = new TrackObservation(
                     new Vector2(drawDesc.Draw.X, drawDesc.Draw.Y),
@@ -118,6 +119,9 @@ namespace YMM4Physics2D
                 SettingsProvider = settingsProvider,
                 InterpolationMode = drawDesc.ZoomInterpolationMode,
                 Name = item.BodyName,
+                PartEffects = partEffects,
+                MotionBlurDuration = blur ? (float)item.ShutterAngle.GetValue(itemFrame, length, fps) / 360f / fps : 0f,
+                MotionBlurSamples = blur ? (int)item.MotionBlurSamples : 1,
             };
 
             isPhysicsOutput = controller.Update(devices.DeviceContext, input, data);
@@ -150,7 +154,14 @@ namespace YMM4Physics2D
 
         private void Item_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(PhysicsEffect.IsOpen)) return;
+            if (e.PropertyName is nameof(PhysicsEffect.WorldConfig)
+                or nameof(PhysicsEffect.PartEffects)
+                or nameof(PhysicsEffect.IsMotionBlurEnabled)
+                or nameof(PhysicsEffect.MotionBlurSamples))
+            {
+                return;
+            }
+
             controller.NotifySettingsChanged();
         }
 
@@ -168,6 +179,8 @@ namespace YMM4Physics2D
         {
             item.PropertyChanged -= Item_PropertyChanged;
             controller.Dispose();
+            partEffects.Dispose();
+
         }
     }
 }

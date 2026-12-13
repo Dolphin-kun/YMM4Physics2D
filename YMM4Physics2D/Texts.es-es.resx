@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+<data name="CurrentCulture" xml:space="preserve"><value>es-es</value></data>
+<data name="PluginName" xml:space="preserve"><value>Física</value></data>
+<data name="PluginCategory" xml:space="preserve"><value>Física</value></data>
+<data name="LabelFormat" xml:space="preserve"><value>{0} ({1})</value></data>
+<data name="Seconds" xml:space="preserve"><value>s</value></data>
+<data name="TimesPerSecond" xml:space="preserve"><value>veces/s</value></data>
+<data name="Times" xml:space="preserve"><value>veces</value></data>
+<data name="PhysicsArea" xml:space="preserve"><value>Área física</value></data>
+<data name="PhysicsTrigger" xml:space="preserve"><value>Disparador físico</value></data>
+<data name="TriggerReaction" xml:space="preserve"><value>Reacción al disparador</value></data>
+<data name="PhysicsJoint" xml:space="preserve"><value>Articulación física</value></data>
+<data name="World" xml:space="preserve"><value>Mundo</value></data>
+<data name="Kind" xml:space="preserve"><value>Tipo</value></data>
+<data name="Target" xml:space="preserve"><value>Objetivo</value></data>
+<data name="ObjectName" xml:space="preserve"><value>Nombre del objeto</value></data>
+<data name="TriggerName" xml:space="preserve"><value>Nombre del disparador</value></data>
+<data name="Layer" xml:space="preserve"><value>Capa</value></data>
+<data name="ShowRange" xml:space="preserve"><value>Mostrar área</value></data>
+<data name="ShowRangeDescription" xml:space="preserve"><value>Si se desactiva, este elemento no se muestra</value></data>
+<data name="Direction" xml:space="preserve"><value>Dirección</value></data>
+<data name="DirectionDescription" xml:space="preserve"><value>0° es derecha, 90° abajo, 180° izquierda, 270° arriba</value></data>
+<data name="Wind" xml:space="preserve"><value>Viento</value></data>
+<data name="WindDescription" xml:space="preserve"><value>Empuja los objetos del área en la dirección del flujo</value></data>
+<data name="Water" xml:space="preserve"><value>Agua</value></data>
+<data name="WaterDescription" xml:space="preserve"><value>Los objetos del área reciben flotación y resistencia del agua, y el flujo los arrastra</value></data>
+<data name="Trigger" xml:space="preserve"><value>Disparador</value></data>
+<data name="TriggerDescription" xml:space="preserve"><value>Actúa cuando un objeto toca el área</value></data>
+<data name="Vanish" xml:space="preserve"><value>Desaparecer</value></data>
+<data name="VanishDescription" xml:space="preserve"><value>El objeto que toca deja de colisionar y se desvanece</value></data>
+<data name="Stop" xml:space="preserve"><value>Detener</value></data>
+<data name="StopDescription" xml:space="preserve"><value>El objeto que toca queda fijo en su sitio</value></data>
+<data name="Launch" xml:space="preserve"><value>Lanzar</value></data>
+<data name="LaunchDescription" xml:space="preserve"><value>Lanza el objeto que toca con la dirección y velocidad indicadas</value></data>
+<data name="Warp" xml:space="preserve"><value>Teletransportar</value></data>
+<data name="WarpDescription" xml:space="preserve"><value>Mueve el objeto que toca a la posición indicada</value></data>
+<data name="AreaWorldDescription" xml:space="preserve"><value>Afecta a los efectos de física del mismo mundo</value></data>
+<data name="AreaKindDescription" xml:space="preserve"><value>Convierte el área de este elemento en una zona de viento o agua</value></data>
+<data name="AreaTargetDescription" xml:space="preserve"><value>Nombre de objeto de los objetos afectados. Vacío para todos; un nombre que termina en / como "Forma/" afecta a todos los nombres que empiezan por "Forma/"</value></data>
+<data name="Flow" xml:space="preserve"><value>Flujo</value></data>
+<data name="Speed" xml:space="preserve"><value>Velocidad</value></data>
+<data name="FlowSpeedDescription" xml:space="preserve"><value>Velocidad del flujo</value></data>
+<data name="WindStrength" xml:space="preserve"><value>Fuerza del viento</value></data>
+<data name="WindStrengthDescription" xml:space="preserve"><value>Rapidez con la que los objetos alcanzan la velocidad del viento</value></data>
+<data name="Turbulence" xml:space="preserve"><value>Turbulencia</value></data>
+<data name="TurbulenceDescription" xml:space="preserve"><value>Variación de la dirección y fuerza del viento</value></data>
+<data name="Buoyancy" xml:space="preserve"><value>Flotabilidad</value></data>
+<data name="BuoyancyDescription" xml:space="preserve"><value>Fuerza hacia arriba sobre la parte sumergida. 100% equilibra la gravedad</value></data>
+<data name="WaterResistance" xml:space="preserve"><value>Resistencia del agua</value></data>
+<data name="WaterResistanceDescription" xml:space="preserve"><value>Dificultad para moverse en el agua</value></data>
+<data name="TriggerWorldDescription" xml:space="preserve"><value>Reacciona a los efectos de física del mismo mundo</value></data>
+<data name="TriggerNameDescription" xml:space="preserve"><value>Nombre para elegir este disparador en el efecto Reacción al disparador</value></data>
+<data name="TriggerTargetDescription" xml:space="preserve"><value>Nombre de objeto de los objetos a los que reacciona. Vacío para todos; un nombre que termina en / como "Forma/" reacciona a todos los nombres que empiezan por "Forma/"</value></data>
+<data name="Action" xml:space="preserve"><value>Acción</value></data>
+<data name="OnTouch" xml:space="preserve"><value>Al tocar</value></data>
+<data name="OnTouchDescription" xml:space="preserve"><value>Qué ocurre cuando un objeto toca el área de este elemento</value></data>
+<data name="FadeTime" xml:space="preserve"><value>Tiempo de desvanecimiento</value></data>
+<data name="FadeTimeDescription" xml:space="preserve"><value>Tiempo desde que empieza a desvanecerse hasta que es invisible</value></data>
+<data name="LaunchDirection" xml:space="preserve"><value>Dirección de lanzamiento</value></data>
+<data name="LaunchSpeed" xml:space="preserve"><value>Velocidad de lanzamiento</value></data>
+<data name="LaunchSpeedDescription" xml:space="preserve"><value>Velocidad con la que se lanza</value></data>
+<data name="WarpX" xml:space="preserve"><value>Destino X</value></data>
+<data name="WarpY" xml:space="preserve"><value>Destino Y</value></data>
+<data name="WarpPositionDescription" xml:space="preserve"><value>Destino relativo al centro de este elemento</value></data>
+<data name="KeepVelocity" xml:space="preserve"><value>Mantener velocidad</value></data>
+<data name="KeepVelocityDescription" xml:space="preserve"><value>Al lanzar se suma a la velocidad actual y al teletransportar se conserva</value></data>
+<data name="Appear" xml:space="preserve"><value>Aparecer</value></data>
+<data name="AppearDescription" xml:space="preserve"><value>Oculto hasta que se activa el disparador y luego aparece</value></data>
+<data name="Disappear" xml:space="preserve"><value>Desaparecer</value></data>
+<data name="DisappearDescription" xml:space="preserve"><value>Desaparece cuando se activa el disparador</value></data>
+<data name="ReactionWorldDescription" xml:space="preserve"><value>Mundo donde está el disparador</value></data>
+<data name="ReactionTriggerNameDescription" xml:space="preserve"><value>Nombre del disparador del efecto Disparador físico</value></data>
+<data name="Reaction" xml:space="preserve"><value>Reacción</value></data>
+<data name="ReactionDescription" xml:space="preserve"><value>Cómo cambia este elemento cuando se activa el disparador</value></data>
+<data name="Delay" xml:space="preserve"><value>Retraso</value></data>
+<data name="DelayDescription" xml:space="preserve"><value>Tiempo desde que se activa el disparador hasta que empieza el cambio</value></data>
+<data name="Fade" xml:space="preserve"><value>Fundido</value></data>
+<data name="FadeDescription" xml:space="preserve"><value>Duración del cambio</value></data>
+<data name="Dynamic" xml:space="preserve"><value>Dinámico</value></data>
+<data name="DynamicDescription" xml:space="preserve"><value>Afectado por la física; se mueve y gira por fuerzas y colisiones</value></data>
+<data name="Static" xml:space="preserve"><value>Estático</value></data>
+<data name="StaticDescription" xml:space="preserve"><value>No le afecta la física; la posición y la rotación se pueden animar</value></data>
+<data name="Liquid" xml:space="preserve"><value>Líquido</value></data>
+<data name="LiquidDescription" xml:space="preserve"><value>La forma misma se deforma, aplastándose y fluyendo</value></data>
+<data name="Rope" xml:space="preserve"><value>Cuerda</value></data>
+<data name="RopeDescription" xml:space="preserve"><value>Impide que se separen más que la longitud. Acercarse es libre</value></data>
+<data name="Rod" xml:space="preserve"><value>Barra</value></data>
+<data name="RodDescription" xml:space="preserve"><value>Mantiene constante la distancia entre los anclajes</value></data>
+<data name="Spring" xml:space="preserve"><value>Resorte</value></data>
+<data name="SpringDescription" xml:space="preserve"><value>Se estira y comprime intentando volver a su longitud</value></data>
+<data name="Hinge" xml:space="preserve"><value>Bisagra</value></data>
+<data name="HingeDescription" xml:space="preserve"><value>Une los anclajes en un punto y permite girar alrededor de él</value></data>
+<data name="Weld" xml:space="preserve"><value>Soldadura</value></data>
+<data name="WeldDescription" xml:space="preserve"><value>Une los anclajes en un punto y también fija la orientación</value></data>
+<data name="PointInAir" xml:space="preserve"><value>Punto en el aire</value></data>
+<data name="PointInAirDescription" xml:space="preserve"><value>Se une a un punto fijo en el aire, relativo a donde se colocó este elemento</value></data>
+<data name="ByLayer" xml:space="preserve"><value>Por capa</value></data>
+<data name="ByLayerDescription" xml:space="preserve"><value>Se une al elemento de la capa indicada. Ese elemento también necesita un efecto de física</value></data>
+<data name="ByObjectName" xml:space="preserve"><value>Por nombre de objeto</value></data>
+<data name="ByObjectNameDescription" xml:space="preserve"><value>Se une al elemento cuyo efecto de física tiene el mismo nombre de objeto</value></data>
+<data name="PreviousItem" xml:space="preserve"><value>Carácter/elemento anterior</value></data>
+<data name="PreviousItemDescription" xml:space="preserve"><value>En texto dividido por caracteres o control de grupo, se une al carácter o elemento anterior como una cadena</value></data>
+<data name="PreviousCharacter" xml:space="preserve"><value>Carácter anterior</value></data>
+<data name="LayerNumber" xml:space="preserve"><value>Capa {0}</value></data>
+<data name="ObjectNameNotSet" xml:space="preserve"><value>Sin nombre de objeto</value></data>
+<data name="Once" xml:space="preserve"><value>Solo una vez</value></data>
+<data name="OnceDescription" xml:space="preserve"><value>Crea la forma de colisión a partir de la primera imagen</value></data>
+<data name="EveryFrame" xml:space="preserve"><value>Cada fotograma</value></data>
+<data name="EveryFrameDescription" xml:space="preserve"><value>Lee la imagen en cada fotograma y rehace la forma de colisión cuando cambia</value></data>
+<data name="ConnectTo" xml:space="preserve"><value>Unir a</value></data>
+<data name="ConnectToDescription" xml:space="preserve"><value>A qué unir. Añádelo al mismo elemento que el efecto de física</value></data>
+<data name="JointLayerDescription" xml:space="preserve"><value>Número de capa del elemento a unir. Ese elemento también necesita un efecto de física</value></data>
+<data name="JointObjectNameDescription" xml:space="preserve"><value>Nombre de objeto del efecto de física al que unir</value></data>
+<data name="Connection" xml:space="preserve"><value>Unión</value></data>
+<data name="Length" xml:space="preserve"><value>Longitud</value></data>
+<data name="LengthDescription" xml:space="preserve"><value>Longitud de la cuerda, barra o resorte. Con 0 se usa la distancia entre anclajes al colocarlos</value></data>
+<data name="SpringStiffness" xml:space="preserve"><value>Rigidez del resorte</value></data>
+<data name="SpringStiffnessDescription" xml:space="preserve"><value>Oscilaciones por segundo</value></data>
+<data name="SpringDamping" xml:space="preserve"><value>Amortiguación del resorte</value></data>
+<data name="SpringDampingDescription" xml:space="preserve"><value>Rapidez con la que se calma la oscilación. Con 1 se detiene sin oscilar</value></data>
+<data name="CollideConnected" xml:space="preserve"><value>Colisionar con el unido</value></data>
+<data name="CollideConnectedDescription" xml:space="preserve"><value>Si se desactiva, no colisiona con aquello a lo que está unido</value></data>
+<data name="AnchorPosition" xml:space="preserve"><value>Posición del anclaje</value></data>
+<data name="SelfAnchorX" xml:space="preserve"><value>Este lado X</value></data>
+<data name="SelfAnchorY" xml:space="preserve"><value>Este lado Y</value></data>
+<data name="SelfAnchorDescription" xml:space="preserve"><value>Posición del anclaje relativa al centro de este elemento. También se puede arrastrar el punto redondo de la vista previa</value></data>
+<data name="OtherAnchorX" xml:space="preserve"><value>Otro lado X</value></data>
+<data name="OtherAnchorY" xml:space="preserve"><value>Otro lado Y</value></data>
+<data name="OtherAnchorDescription" xml:space="preserve"><value>Posición relativa al centro del otro elemento (para un punto en el aire, relativa a donde se colocó este elemento). También se puede arrastrar el punto cuadrado de la vista previa</value></data>
+<data name="Display" xml:space="preserve"><value>Visualización</value></data>
+<data name="LineWidth" xml:space="preserve"><value>Grosor de línea</value></data>
+<data name="LineWidthDescription" xml:space="preserve"><value>Grosor de la línea entre los anclajes. Con 0 no se muestra</value></data>
+<data name="LineColor" xml:space="preserve"><value>Color de línea</value></data>
+<data name="LineColorDescription" xml:space="preserve"><value>Color de la línea entre los anclajes</value></data>
+<data name="SelectFromUsedNames" xml:space="preserve"><value>Elegir entre los nombres en uso</value></data>
+<data name="OpenWorldSettings" xml:space="preserve"><value>Abrir ajustes del mundo</value></data>
+<data name="NoTriggerNames" xml:space="preserve"><value>Ningún Disparador físico tiene nombre</value></data>
+<data name="NoWorldNames" xml:space="preserve"><value>Ningún mundo tiene nombre</value></data>
+<data name="NoObjectNames" xml:space="preserve"><value>Ningún efecto de física tiene nombre de objeto</value></data>
+<data name="StartsWithAll" xml:space="preserve"><value>Todo lo que empieza por «{0}»</value></data>
+<data name="PhysicsWorldDescription" xml:space="preserve"><value>Los elementos del mismo mundo se simulan juntos</value></data>
+<data name="PhysicsObjectNameDescription" xml:space="preserve"><value>Nombre para elegir este objeto en Articulación física o Área física</value></data>
+<data name="BodyKindDescription" xml:space="preserve"><value>Tipo de comportamiento físico</value></data>
+<data name="Mass" xml:space="preserve"><value>Masa</value></data>
+<data name="MassDescription" xml:space="preserve"><value>Los objetos pesados son más difíciles de empujar por los ligeros</value></data>
+<data name="Restitution" xml:space="preserve"><value>Restitución</value></data>
+<data name="RestitutionDescription" xml:space="preserve"><value>Cuánto rebota al chocar</value></data>
+<data name="Friction" xml:space="preserve"><value>Fricción</value></data>
+<data name="FrictionDescription" xml:space="preserve"><value>Cuánto resiste a deslizarse al tocar</value></data>
+<data name="LinearDamping" xml:space="preserve"><value>Resistencia del aire (movimiento)</value></data>
+<data name="LinearDampingDescription" xml:space="preserve"><value>Ritmo al que la velocidad de movimiento disminuye sola</value></data>
+<data name="AngularDamping" xml:space="preserve"><value>Resistencia del aire (rotación)</value></data>
+<data name="AngularDampingDescription" xml:space="preserve"><value>Ritmo al que la rotación se detiene sola</value></data>
+<data name="Viscosity" xml:space="preserve"><value>Viscosidad</value></data>
+<data name="ViscosityDescription" xml:space="preserve"><value>Cuán espeso y lento fluye</value></data>
+<data name="Cohesion" xml:space="preserve"><value>Cohesión</value></data>
+<data name="CohesionDescription" xml:space="preserve"><value>Fuerza con la que las partículas se atraen formando gotas redondas</value></data>
+<data name="Smoothness" xml:space="preserve"><value>Suavidad</value></data>
+<data name="SmoothnessDescription" xml:space="preserve"><value>Cuán suave se ve la unión de las partículas</value></data>
+<data name="Gloss" xml:space="preserve"><value>Brillo</value></data>
+<data name="GlossDescription" xml:space="preserve"><value>Intensidad de la luz reflejada en la superficie del líquido</value></data>
+<data name="Drying" xml:space="preserve"><value>Secado</value></data>
+<data name="DryingDescription" xml:space="preserve"><value>Rapidez con que desaparecen las partes finas extendidas en el suelo. Con 0% no desaparecen</value></data>
+<data name="Resolution" xml:space="preserve"><value>Detalle</value></data>
+<data name="ResolutionDescription" xml:space="preserve"><value>Número aproximado de partículas del líquido. Más es más lento</value></data>
+<data name="Attraction" xml:space="preserve"><value>Atracción</value></data>
+<data name="AttractionDescription" xml:space="preserve"><value>Si se activa, atrae o aleja a otros elementos</value></data>
+<data name="AttractionStrength" xml:space="preserve"><value>Fuerza de atracción</value></data>
+<data name="AttractionStrengthDescription" xml:space="preserve"><value>Fuerza con la que se atrae a otros elementos hacia este. Negativo los aleja</value></data>
+<data name="AttractionRange" xml:space="preserve"><value>Alcance de atracción</value></data>
+<data name="AttractionRangeDescription" xml:space="preserve"><value>Distancia que alcanza la atracción. Con 0 la fuerza es constante a cualquier distancia</value></data>
+<data name="Collision" xml:space="preserve"><value>Colisión</value></data>
+<data name="Simplify" xml:space="preserve"><value>Simplificación de la forma</value></data>
+<data name="SimplifyDescription" xml:space="preserve"><value>Cuánto se simplifica el contorno. Más es más rápido pero más tosco</value></data>
+<data name="Separate" xml:space="preserve"><value>Separar</value></data>
+<data name="SeparateDescription" xml:space="preserve"><value>Mueve las partes no conectadas como objetos separados</value></data>
+<data name="Margin" xml:space="preserve"><value>Margen</value></data>
+<data name="MarginDescription" xml:space="preserve"><value>Cuánto se amplía la colisión respecto a lo visible. Negativo la reduce</value></data>
+<data name="ShapeUpdate" xml:space="preserve"><value>Actualización de la forma</value></data>
+<data name="ShapeUpdateDescription" xml:space="preserve"><value>Cuándo se rehace la forma de colisión</value></data>
+<data name="MotionBlur" xml:space="preserve"><value>Desenfoque de movimiento</value></data>
+<data name="MotionBlurDescription" xml:space="preserve"><value>Añade estelas a cada parte según su velocidad</value></data>
+<data name="ShutterAngle" xml:space="preserve"><value>Ángulo de obturación</value></data>
+<data name="ShutterAngleDescription" xml:space="preserve"><value>Longitud de la estela. 360° es un fotograma; valores mayores llegan a fotogramas anteriores</value></data>
+<data name="Samples" xml:space="preserve"><value>Muestras</value></data>
+<data name="SamplesDescription" xml:space="preserve"><value>Número de estelas superpuestas. Más es más suave pero más lento</value></data>
+<data name="PartEffects" xml:space="preserve"><value>Efectos por parte</value></data>
+<data name="WorldSettings" xml:space="preserve"><value>Ajustes del mundo</value></data>
+<data name="AddWorldTitle" xml:space="preserve"><value>Añadir mundo</value></data>
+<data name="WorldName" xml:space="preserve"><value>Nombre del mundo</value></data>
+<data name="Add" xml:space="preserve"><value>Añadir</value></data>
+<data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+<data name="ResetToDefault" xml:space="preserve"><value>Restablecer valores</value></data>
+<data name="Close" xml:space="preserve"><value>Cerrar</value></data>
+<data name="AddWorld" xml:space="preserve"><value>Añadir mundo</value></data>
+<data name="Gravity" xml:space="preserve"><value>Gravedad</value></data>
+<data name="Strength" xml:space="preserve"><value>Fuerza</value></data>
+<data name="GravityStrengthDescription" xml:space="preserve"><value>9,8 equivale a la gravedad de la Tierra</value></data>
+<data name="GravityDirectionDescription" xml:space="preserve"><value>0° es hacia abajo, 90° izquierda, 180° arriba</value></data>
+<data name="ScreenWalls" xml:space="preserve"><value>Paredes de la pantalla</value></data>
+<data name="WallDescription" xml:space="preserve"><value>Coloca una pared en el borde de la pantalla para que los objetos no salgan</value></data>
+<data name="Floor" xml:space="preserve"><value>Suelo</value></data>
+<data name="Ceiling" xml:space="preserve"><value>Techo</value></data>
+<data name="LeftWall" xml:space="preserve"><value>Pared izquierda</value></data>
+<data name="RightWall" xml:space="preserve"><value>Pared derecha</value></data>
+<data name="Precision" xml:space="preserve"><value>Precisión</value></data>
+<data name="Iterations" xml:space="preserve"><value>Iteraciones</value></data>
+<data name="IterationsDescription" xml:space="preserve"><value>Valores más altos reducen el solapamiento pero son más lentos</value></data>
+<data name="Stabilization" xml:space="preserve"><value>Estabilización</value></data>
+<data name="MinBounceSpeed" xml:space="preserve"><value>Velocidad sin rebote</value></data>
+<data name="MinBounceSpeedDescription" xml:space="preserve"><value>Los choques más lentos que esto no rebotan</value></data>
+<data name="CorrectionPercent" xml:space="preserve"><value>Tasa de corrección de solapamiento</value></data>
+<data name="CorrectionPercentDescription" xml:space="preserve"><value>Proporción del solapamiento corregida por paso. Valores altos causan temblores</value></data>
+<data name="CorrectionSlop" xml:space="preserve"><value>Solapamiento permitido</value></data>
+<data name="CorrectionSlopDescription" xml:space="preserve"><value>No se corrige un solapamiento menor que este</value></data>
+<data name="ConfirmResetWorld" xml:space="preserve"><value>¿Restablecer los ajustes de este mundo?</value></data>
+</root>

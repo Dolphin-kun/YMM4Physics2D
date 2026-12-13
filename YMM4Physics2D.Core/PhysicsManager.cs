@@ -6,7 +6,7 @@ namespace YMM4Physics2D.Core
 {
     public static class PhysicsManager
     {
-        private static readonly ConcurrentDictionary<(Guid SceneId, int WorldId), PhysicsWorld> worlds = new();
+        private static readonly ConcurrentDictionary<(Guid SceneId, string World), PhysicsWorld> worlds = new();
         private static readonly Lock registryLock = new();
         private static readonly long SweepInterval = Stopwatch.Frequency * 5;
         private static readonly long IdleLifetime = Stopwatch.Frequency * 60;
@@ -28,28 +28,28 @@ namespace YMM4Physics2D.Core
 
         public static bool IsUiThread => System.Windows.Application.Current is { } application && application.Dispatcher.CheckAccess();
 
-        public static bool TryGetTriggerFrame(Guid sceneId, int worldId, string name, int frame, out int fireFrame)
+        public static bool TryGetTriggerFrame(Guid sceneId, string worldName, string name, int frame, out int fireFrame)
         {
             fireFrame = 0;
-            if (!worlds.TryGetValue((sceneId, worldId), out var world)) return false;
+            if (!worlds.TryGetValue((sceneId, worldName), out var world)) return false;
             return world.TryGetTriggerFrame(name, frame, !IsUiThread, out fireFrame);
         }
 
-        public static (PhysicsWorld World, BodyTrack Track) Attach(Guid sceneId, int worldId, TrackKey key, object writer)
+        public static (PhysicsWorld World, BodyTrack Track) Attach(Guid sceneId, string worldName, TrackKey key, object writer)
         {
             lock (registryLock)
             {
-                var world = GetWorld(sceneId, worldId);
+                var world = GetWorld(sceneId, worldName);
                 return (world, world.Attach(key, writer));
             }
         }
 
-        public static (PhysicsWorld World, BodyTrack Track)? TryAttachObserver(Guid sceneId, int worldId, TrackKey key, object observer)
+        public static (PhysicsWorld World, BodyTrack Track)? TryAttachObserver(Guid sceneId, string worldName, TrackKey key, object observer)
         {
             if (!registryLock.TryEnter()) return null;
             try
             {
-                var world = GetWorld(sceneId, worldId);
+                var world = GetWorld(sceneId, worldName);
                 return world.TryAttachObserver(key, observer) is { } track ? (world, track) : null;
             }
             finally
@@ -77,12 +77,24 @@ namespace YMM4Physics2D.Core
             }
         }
 
-        private static PhysicsWorld GetWorld(Guid sceneId, int worldId)
+        private static PhysicsWorld GetWorld(Guid sceneId, string worldName)
         {
-            return worlds.GetOrAdd((sceneId, worldId), static _ => new PhysicsWorld());
+            return worlds.GetOrAdd((sceneId, worldName), static _ => new PhysicsWorld());
+        }
+
+        public static IReadOnlyList<string> GetWorldNames(Guid? sceneId)
+        {
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var ((worldSceneId, name), world) in worlds)
+            {
+                if (name.Length == 0 || (sceneId is Guid id && worldSceneId != id) || !world.IsInUse()) continue;
+                names.Add(name);
+            }
+            return names.Order(StringComparer.CurrentCulture).ToList();
         }
 
         public static IReadOnlyList<string> GetBodyNames(Guid? sceneId)
+
         {
             return CollectNames(sceneId, static (world, names) => world.CollectBodyNames(names));
         }

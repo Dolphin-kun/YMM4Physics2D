@@ -35,6 +35,9 @@ namespace YMM4Physics2D.Core.Bodies
 
         public Vector2 LinearVelocity;
         public float AngularVelocity;
+        public Vector2 StartVelocity;
+        public float StartAngularVelocity;
+
 
         public Vector2 Force;
 
@@ -82,12 +85,19 @@ namespace YMM4Physics2D.Core.Bodies
 
         public int Version { get; private set; }
 
+        private Matrix3x2 transform;
+        private int transformVersion = -1;
+
         public Matrix3x2 Transform
         {
             get
             {
-                var transform = Matrix3x2.CreateRotation(rotation);
-                transform.Translation = position;
+                if (transformVersion != Version)
+                {
+                    transform = Matrix3x2.CreateRotation(rotation);
+                    transform.Translation = position;
+                    transformVersion = Version;
+                }
                 return transform;
             }
         }
@@ -111,8 +121,12 @@ namespace YMM4Physics2D.Core.Bodies
 
         public object? Owner { get; set; }
 
-        public bool IsSpawning { get; set; }
+        public long OwnerId { get; set; } = -1;
 
+        public int Index { get; set; }
+
+
+        public bool IsSpawning { get; set; }
 
         public float Opacity { get; set; } = 1f;
         public float FadeRate { get; set; }
@@ -123,6 +137,34 @@ namespace YMM4Physics2D.Core.Bodies
         public List<long> InsideTriggers { get; } = [];
 
         public bool IsActive => !IsSpawning && !IsGhost && Presence > 0f;
+
+        public bool IsSleeping { get; private set; }
+        public float SleepTime { get; set; }
+        private Vector2 sleepPosition;
+        private float sleepRotation;
+
+        public float SolverInvMass => IsSleeping ? 0f : InvMass;
+        public float SolverInvInertia => IsSleeping ? 0f : InvInertia;
+        public bool IsResting => IsSleeping || InvMass == 0f;
+
+        public bool IsSleepDisturbed => LinearVelocity != Vector2.Zero || AngularVelocity != 0f || position != sleepPosition || rotation != sleepRotation;
+
+        public void Sleep()
+        {
+            IsSleeping = true;
+            LinearVelocity = Vector2.Zero;
+            AngularVelocity = 0f;
+            sleepPosition = position;
+            sleepRotation = rotation;
+            UpdateWorldAABB();
+        }
+
+
+        public void Wake()
+        {
+            IsSleeping = false;
+            SleepTime = 0f;
+        }
 
         public bool IsParticle { get; init; }
 

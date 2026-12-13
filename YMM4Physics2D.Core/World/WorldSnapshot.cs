@@ -1,5 +1,7 @@
 ﻿using System.Numerics;
 using YMM4Physics2D.Core.Bodies;
+using YMM4Physics2D.Core.Collision;
+
 using YMM4Physics2D.Core.Shapes;
 
 namespace YMM4Physics2D.Core.World
@@ -15,6 +17,8 @@ namespace YMM4Physics2D.Core.World
         public float FadeRate = body.FadeRate;
         public bool IsGhost = body.IsGhost;
         public bool IsFrozen = body.IsFrozen;
+        public bool IsSleeping = body.IsSleeping;
+        public float SleepTime = body.SleepTime;
         public long[] InsideTriggers = body.InsideTriggers.Count == 0 ? [] : [.. body.InsideTriggers];
 
         public readonly void ApplyTo(RigidBody body)
@@ -31,6 +35,10 @@ namespace YMM4Physics2D.Core.World
             body.InsideTriggers.Clear();
             body.InsideTriggers.AddRange(InsideTriggers);
             body.ClearForces();
+            body.Wake();
+            body.SleepTime = SleepTime;
+            if (IsSleeping) body.Sleep();
+
         }
     }
 
@@ -46,5 +54,6 @@ namespace YMM4Physics2D.Core.World
     {
         public int Frame { get; set; }
         public Dictionary<BodyTrack, TrackState> Tracks { get; } = [];
+        public Dictionary<ContactKey, CachedContact> Contacts { get; } = [];
     }
 }

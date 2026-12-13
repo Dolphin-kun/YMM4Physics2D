@@ -1,18 +1,16 @@
 ﻿<Window x:Class="YMM4Physics2D.WorldSettings.WorldSettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:plugin="clr-namespace:YMM4Physics2D"
         xmlns:local="clr-namespace:YMM4Physics2D.WorldSettings"
-        mc:Ignorable="d"
-        Title="ワールド設定"
-        Width="580" MinWidth="460"
-        Height="640" MinHeight="320"
+        Title="{x:Static plugin:Texts.WorldSettings}"
+        Width="420" MinWidth="320"
+        Height="460" MinHeight="240"
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False"
-        ResizeMode="CanResizeWithGrip"
-        UseLayoutRounding="True"
-        Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
-        Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}">
+        UseLayoutRounding="True">
+    <Window.Style>
+        <Style TargetType="{x:Type Window}" BasedOn="{StaticResource {x:Type Window}}" />
+    </Window.Style>
     <local:WorldSettingsView/>
 </Window>

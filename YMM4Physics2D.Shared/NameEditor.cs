@@ -15,6 +15,8 @@ namespace YMM4Physics2D.Shared
         private const char PathSeparator = '/';
 
         private readonly Button menuButton;
+        private readonly Button settingsButton;
+        private Action<string>? settingsHandler;
         private ContextMenu? openMenu;
 
         public TextEditor TextEditor { get; }
@@ -24,6 +26,16 @@ namespace YMM4Physics2D.Shared
         public NameKind Kind { get; set; }
 
         public bool AllowsGroup { get; set; }
+
+        public Action<string>? SettingsHandler
+        {
+            get => settingsHandler;
+            set
+            {
+                settingsHandler = value;
+                settingsButton.Visibility = value == null ? Visibility.Collapsed : Visibility.Visible;
+            }
+        }
 
         public event EventHandler? BeginEdit;
         public event EventHandler? EndEdit;
@@ -43,7 +55,7 @@ namespace YMM4Physics2D.Shared
                 Width = 26,
                 Height = 26,
                 VerticalAlignment = VerticalAlignment.Top,
-                ToolTip = "使われている名前から選ぶ",
+                ToolTip = Texts.SelectFromUsedNames,
                 Content = new Path
                 {
                     Data = Geometry.Parse("M0,0 L8,0 L4,5 Z"),
@@ -56,12 +68,36 @@ namespace YMM4Physics2D.Shared
             menuButton.PreviewMouseLeftButtonDown += MenuButton_PreviewMouseLeftButtonDown;
             menuButton.PreviewMouseLeftButtonUp += (_, e) => e.Handled = true;
 
+            settingsButton = new Button
+            {
+                Width = 26,
+                Height = 26,
+                VerticalAlignment = VerticalAlignment.Top,
+                Visibility = Visibility.Collapsed,
+                ToolTip = Texts.OpenWorldSettings,
+                Content = new TextBlock
+                {
+                    Text = "\uE713",
+                    FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                },
+            };
+            settingsButton.Click += (_, e) =>
+            {
+                e.Handled = true;
+                settingsHandler?.Invoke(TextEditor.Text ?? string.Empty);
+            };
+
             var grid = new Grid();
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             Grid.SetColumn(menuButton, 1);
+            Grid.SetColumn(settingsButton, 2);
             grid.Children.Add(TextEditor);
             grid.Children.Add(menuButton);
+            grid.Children.Add(settingsButton);
             Content = grid;
         }
 
@@ -92,11 +128,23 @@ namespace YMM4Physics2D.Shared
             };
 
             Guid? sceneId = SceneIdProvider?.Invoke();
-            var names = Kind == NameKind.Trigger ? PhysicsManager.GetTriggerNames(sceneId) : PhysicsManager.GetBodyNames(sceneId);
+            var names = Kind switch
+            {
+                NameKind.Trigger => PhysicsManager.GetTriggerNames(sceneId),
+                NameKind.World => PhysicsManager.GetWorldNames(sceneId),
+                _ => PhysicsManager.GetBodyNames(sceneId),
+            };
             if (names.Count == 0)
             {
-                menu.Items.Add(new MenuItem { Header = CreateHeader(Kind == NameKind.Trigger ? "名前の付いた物理トリガーがありません" : "名前の付いた物理演算エフェクトがありません"), IsEnabled = false });
+                string empty = Kind switch
+                {
+                    NameKind.Trigger => Texts.NoTriggerNames,
+                    NameKind.World => Texts.NoWorldNames,
+                    _ => Texts.NoObjectNames,
+                };
+                menu.Items.Add(new MenuItem { Header = CreateHeader(empty), IsEnabled = false });
             }
+
             else
             {
                 var root = new NameNode(string.Empty);
@@ -117,7 +165,7 @@ namespace YMM4Physics2D.Shared
             bool hasHeader = false;
             if (AllowsGroup && prefix.Length > 0)
             {
-                items.Add(CreateSelectItem($"「{prefix}」で始まるすべて", prefix));
+                items.Add(CreateSelectItem(string.Format(Texts.StartsWithAll, prefix), prefix));
                 hasHeader = true;
             }
             if (node.FullName != null)
@@ -161,6 +209,7 @@ namespace YMM4Physics2D.Shared
         {
             BeginEdit?.Invoke(this, EventArgs.Empty);
             TextEditor.Text = name;
+            TextEditor.GetBindingExpression(TextEditor.TextProperty)?.UpdateSource();
             EndEdit?.Invoke(this, EventArgs.Empty);
         }
 

@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+<data name="CurrentCulture" xml:space="preserve"><value>en-us</value></data>
+<data name="PluginName" xml:space="preserve"><value>Physics</value></data>
+<data name="PluginCategory" xml:space="preserve"><value>Physics</value></data>
+<data name="LabelFormat" xml:space="preserve"><value>{0} ({1})</value></data>
+<data name="Seconds" xml:space="preserve"><value>s</value></data>
+<data name="TimesPerSecond" xml:space="preserve"><value>times/s</value></data>
+<data name="Times" xml:space="preserve"><value>times</value></data>
+<data name="PhysicsArea" xml:space="preserve"><value>Physics Area</value></data>
+<data name="PhysicsTrigger" xml:space="preserve"><value>Physics Trigger</value></data>
+<data name="TriggerReaction" xml:space="preserve"><value>Trigger Reaction</value></data>
+<data name="PhysicsJoint" xml:space="preserve"><value>Physics Joint</value></data>
+<data name="World" xml:space="preserve"><value>World</value></data>
+<data name="Kind" xml:space="preserve"><value>Type</value></data>
+<data name="Target" xml:space="preserve"><value>Target</value></data>
+<data name="ObjectName" xml:space="preserve"><value>Object name</value></data>
+<data name="TriggerName" xml:space="preserve"><value>Trigger name</value></data>
+<data name="Layer" xml:space="preserve"><value>Layer</value></data>
+<data name="ShowRange" xml:space="preserve"><value>Show area</value></data>
+<data name="ShowRangeDescription" xml:space="preserve"><value>When off, this item itself is not drawn</value></data>
+<data name="Direction" xml:space="preserve"><value>Direction</value></data>
+<data name="DirectionDescription" xml:space="preserve"><value>0° is right, 90° down, 180° left, 270° up</value></data>
+<data name="Wind" xml:space="preserve"><value>Wind</value></data>
+<data name="WindDescription" xml:space="preserve"><value>Pushes objects in the area along the flow direction</value></data>
+<data name="Water" xml:space="preserve"><value>Water</value></data>
+<data name="WaterDescription" xml:space="preserve"><value>Objects in the area get buoyancy and water drag, and are carried by the flow</value></data>
+<data name="Trigger" xml:space="preserve"><value>Trigger</value></data>
+<data name="TriggerDescription" xml:space="preserve"><value>Acts when an object touches the area</value></data>
+<data name="Vanish" xml:space="preserve"><value>Vanish</value></data>
+<data name="VanishDescription" xml:space="preserve"><value>The touching object stops colliding and fades out</value></data>
+<data name="Stop" xml:space="preserve"><value>Stop</value></data>
+<data name="StopDescription" xml:space="preserve"><value>The touching object is fixed in place</value></data>
+<data name="Launch" xml:space="preserve"><value>Launch</value></data>
+<data name="LaunchDescription" xml:space="preserve"><value>Launches the touching object in the given direction and speed</value></data>
+<data name="Warp" xml:space="preserve"><value>Warp</value></data>
+<data name="WarpDescription" xml:space="preserve"><value>Moves the touching object to the given position</value></data>
+<data name="AreaWorldDescription" xml:space="preserve"><value>Affects Physics effects in the same world</value></data>
+<data name="AreaKindDescription" xml:space="preserve"><value>Makes this item's area a wind or water zone</value></data>
+<data name="AreaTargetDescription" xml:space="preserve"><value>Object name of the objects to affect. Leave empty for all objects; a name ending in / such as "Shape/" affects every object name starting with "Shape/"</value></data>
+<data name="Flow" xml:space="preserve"><value>Flow</value></data>
+<data name="Speed" xml:space="preserve"><value>Speed</value></data>
+<data name="FlowSpeedDescription" xml:space="preserve"><value>Speed of the flow</value></data>
+<data name="WindStrength" xml:space="preserve"><value>Wind strength</value></data>
+<data name="WindStrengthDescription" xml:space="preserve"><value>How quickly objects reach the wind speed</value></data>
+<data name="Turbulence" xml:space="preserve"><value>Turbulence</value></data>
+<data name="TurbulenceDescription" xml:space="preserve"><value>Fluctuation of wind direction and strength</value></data>
+<data name="Buoyancy" xml:space="preserve"><value>Buoyancy</value></data>
+<data name="BuoyancyDescription" xml:space="preserve"><value>Upward force on the submerged part. 100% balances gravity</value></data>
+<data name="WaterResistance" xml:space="preserve"><value>Water drag</value></data>
+<data name="WaterResistanceDescription" xml:space="preserve"><value>How hard it is to move in water</value></data>
+<data name="TriggerWorldDescription" xml:space="preserve"><value>Reacts to Physics effects in the same world</value></data>
+<data name="TriggerNameDescription" xml:space="preserve"><value>Name used to pick this trigger in the Trigger Reaction effect</value></data>
+<data name="TriggerTargetDescription" xml:space="preserve"><value>Object name of the objects to react to. Leave empty for all objects; a name ending in / such as "Shape/" reacts to every object name starting with "Shape/"</value></data>
+<data name="Action" xml:space="preserve"><value>Action</value></data>
+<data name="OnTouch" xml:space="preserve"><value>On touch</value></data>
+<data name="OnTouchDescription" xml:space="preserve"><value>What happens when an object touches this item's area</value></data>
+<data name="FadeTime" xml:space="preserve"><value>Fade time</value></data>
+<data name="FadeTimeDescription" xml:space="preserve"><value>Time from starting to fade until invisible</value></data>
+<data name="LaunchDirection" xml:space="preserve"><value>Launch direction</value></data>
+<data name="LaunchSpeed" xml:space="preserve"><value>Launch speed</value></data>
+<data name="LaunchSpeedDescription" xml:space="preserve"><value>Speed of the launch</value></data>
+<data name="WarpX" xml:space="preserve"><value>Warp to X</value></data>
+<data name="WarpY" xml:space="preserve"><value>Warp to Y</value></data>
+<data name="WarpPositionDescription" xml:space="preserve"><value>Warp destination, relative to this item's center</value></data>
+<data name="KeepVelocity" xml:space="preserve"><value>Keep velocity</value></data>
+<data name="KeepVelocityDescription" xml:space="preserve"><value>Launch adds to the current velocity, and warp keeps the current velocity</value></data>
+<data name="Appear" xml:space="preserve"><value>Appear</value></data>
+<data name="AppearDescription" xml:space="preserve"><value>Hidden until the trigger fires, then appears</value></data>
+<data name="Disappear" xml:space="preserve"><value>Disappear</value></data>
+<data name="DisappearDescription" xml:space="preserve"><value>Disappears when the trigger fires</value></data>
+<data name="ReactionWorldDescription" xml:space="preserve"><value>World where the trigger is placed</value></data>
+<data name="ReactionTriggerNameDescription" xml:space="preserve"><value>Trigger name of the Physics Trigger effect</value></data>
+<data name="Reaction" xml:space="preserve"><value>Reaction</value></data>
+<data name="ReactionDescription" xml:space="preserve"><value>How this item changes when the trigger fires</value></data>
+<data name="Delay" xml:space="preserve"><value>Delay</value></data>
+<data name="DelayDescription" xml:space="preserve"><value>Time from the trigger firing until the change starts</value></data>
+<data name="Fade" xml:space="preserve"><value>Fade</value></data>
+<data name="FadeDescription" xml:space="preserve"><value>Duration of the change</value></data>
+<data name="Dynamic" xml:space="preserve"><value>Dynamic</value></data>
+<data name="DynamicDescription" xml:space="preserve"><value>Affected by physics; moves and rotates from forces and collisions</value></data>
+<data name="Static" xml:space="preserve"><value>Static</value></data>
+<data name="StaticDescription" xml:space="preserve"><value>Not affected by physics; position and rotation can be animated</value></data>
+<data name="Liquid" xml:space="preserve"><value>Liquid</value></data>
+<data name="LiquidDescription" xml:space="preserve"><value>The shape itself deforms, squashing and flowing</value></data>
+<data name="Rope" xml:space="preserve"><value>Rope</value></data>
+<data name="RopeDescription" xml:space="preserve"><value>Keeps them from moving farther apart than the length. Moving closer is free</value></data>
+<data name="Rod" xml:space="preserve"><value>Rod</value></data>
+<data name="RodDescription" xml:space="preserve"><value>Keeps the distance between the anchors constant</value></data>
+<data name="Spring" xml:space="preserve"><value>Spring</value></data>
+<data name="SpringDescription" xml:space="preserve"><value>Stretches and compresses while trying to return to its length</value></data>
+<data name="Hinge" xml:space="preserve"><value>Hinge</value></data>
+<data name="HingeDescription" xml:space="preserve"><value>Joins the anchors at one point and allows rotation around it</value></data>
+<data name="Weld" xml:space="preserve"><value>Weld</value></data>
+<data name="WeldDescription" xml:space="preserve"><value>Joins the anchors at one point and also locks the orientation</value></data>
+<data name="PointInAir" xml:space="preserve"><value>Point in air</value></data>
+<data name="PointInAirDescription" xml:space="preserve"><value>Connects to a fixed point in the air, relative to where this item was placed</value></data>
+<data name="ByLayer" xml:space="preserve"><value>By layer</value></data>
+<data name="ByLayerDescription" xml:space="preserve"><value>Connects to the item on the given layer. That item also needs a Physics effect</value></data>
+<data name="ByObjectName" xml:space="preserve"><value>By object name</value></data>
+<data name="ByObjectNameDescription" xml:space="preserve"><value>Connects to the item whose Physics effect has the matching object name</value></data>
+<data name="PreviousItem" xml:space="preserve"><value>Previous character/item</value></data>
+<data name="PreviousItemDescription" xml:space="preserve"><value>In text split per character or group control, links to the previous character or item like a chain</value></data>
+<data name="PreviousCharacter" xml:space="preserve"><value>Previous character</value></data>
+<data name="LayerNumber" xml:space="preserve"><value>Layer {0}</value></data>
+<data name="ObjectNameNotSet" xml:space="preserve"><value>No object name</value></data>
+<data name="Once" xml:space="preserve"><value>Once</value></data>
+<data name="OnceDescription" xml:space="preserve"><value>Builds the collision shape from the first image</value></data>
+<data name="EveryFrame" xml:space="preserve"><value>Every frame</value></data>
+<data name="EveryFrameDescription" xml:space="preserve"><value>Reads the image every frame and rebuilds the collision shape when it changes</value></data>
+<data name="ConnectTo" xml:space="preserve"><value>Connect to</value></data>
+<data name="ConnectToDescription" xml:space="preserve"><value>What to connect to. Add this to the same item as the Physics effect</value></data>
+<data name="JointLayerDescription" xml:space="preserve"><value>Layer number of the item to connect. That item also needs a Physics effect</value></data>
+<data name="JointObjectNameDescription" xml:space="preserve"><value>Object name of the Physics effect to connect to</value></data>
+<data name="Connection" xml:space="preserve"><value>Connection</value></data>
+<data name="Length" xml:space="preserve"><value>Length</value></data>
+<data name="LengthDescription" xml:space="preserve"><value>Length of the rope, rod or spring. 0 uses the anchor distance at placement</value></data>
+<data name="SpringStiffness" xml:space="preserve"><value>Spring stiffness</value></data>
+<data name="SpringStiffnessDescription" xml:space="preserve"><value>Oscillations per second</value></data>
+<data name="SpringDamping" xml:space="preserve"><value>Spring damping</value></data>
+<data name="SpringDampingDescription" xml:space="preserve"><value>How quickly the swinging settles. 1 stops without swinging</value></data>
+<data name="CollideConnected" xml:space="preserve"><value>Collide with connected</value></data>
+<data name="CollideConnectedDescription" xml:space="preserve"><value>When off, it does not collide with what it is connected to</value></data>
+<data name="AnchorPosition" xml:space="preserve"><value>Anchor position</value></data>
+<data name="SelfAnchorX" xml:space="preserve"><value>This side X</value></data>
+<data name="SelfAnchorY" xml:space="preserve"><value>This side Y</value></data>
+<data name="SelfAnchorDescription" xml:space="preserve"><value>Anchor position relative to this item's center. You can also drag the round handle in the preview</value></data>
+<data name="OtherAnchorX" xml:space="preserve"><value>Other side X</value></data>
+<data name="OtherAnchorY" xml:space="preserve"><value>Other side Y</value></data>
+<data name="OtherAnchorDescription" xml:space="preserve"><value>Position relative to the other item's center (for a point in air, relative to where this item was placed). You can also drag the square handle in the preview</value></data>
+<data name="Display" xml:space="preserve"><value>Display</value></data>
+<data name="LineWidth" xml:space="preserve"><value>Line width</value></data>
+<data name="LineWidthDescription" xml:space="preserve"><value>Width of the line between the anchors. 0 hides the line</value></data>
+<data name="LineColor" xml:space="preserve"><value>Line color</value></data>
+<data name="LineColorDescription" xml:space="preserve"><value>Color of the line between the anchors</value></data>
+<data name="SelectFromUsedNames" xml:space="preserve"><value>Choose from names in use</value></data>
+<data name="OpenWorldSettings" xml:space="preserve"><value>Open world settings</value></data>
+<data name="NoTriggerNames" xml:space="preserve"><value>No Physics Trigger has a trigger name</value></data>
+<data name="NoWorldNames" xml:space="preserve"><value>No world has a name</value></data>
+<data name="NoObjectNames" xml:space="preserve"><value>No Physics effect has an object name</value></data>
+<data name="StartsWithAll" xml:space="preserve"><value>Everything starting with "{0}"</value></data>
+<data name="PhysicsWorldDescription" xml:space="preserve"><value>Items in the same world are simulated together</value></data>
+<data name="PhysicsObjectNameDescription" xml:space="preserve"><value>Name used to pick this object in Physics Joint or Physics Area</value></data>
+<data name="BodyKindDescription" xml:space="preserve"><value>Kind of physical behavior</value></data>
+<data name="Mass" xml:space="preserve"><value>Mass</value></data>
+<data name="MassDescription" xml:space="preserve"><value>Heavy objects are harder for light objects to push</value></data>
+<data name="Restitution" xml:space="preserve"><value>Restitution</value></data>
+<data name="RestitutionDescription" xml:space="preserve"><value>How bouncy it is on impact</value></data>
+<data name="Friction" xml:space="preserve"><value>Friction</value></data>
+<data name="FrictionDescription" xml:space="preserve"><value>How much it resists sliding on contact</value></data>
+<data name="LinearDamping" xml:space="preserve"><value>Air drag (movement)</value></data>
+<data name="LinearDampingDescription" xml:space="preserve"><value>Rate at which movement speed naturally decreases</value></data>
+<data name="AngularDamping" xml:space="preserve"><value>Air drag (rotation)</value></data>
+<data name="AngularDampingDescription" xml:space="preserve"><value>Rate at which rotation naturally stops</value></data>
+<data name="Viscosity" xml:space="preserve"><value>Viscosity</value></data>
+<data name="ViscosityDescription" xml:space="preserve"><value>How thick and slow-flowing it is</value></data>
+<data name="Cohesion" xml:space="preserve"><value>Cohesion</value></data>
+<data name="CohesionDescription" xml:space="preserve"><value>How strongly particles pull together into round drops</value></data>
+<data name="Smoothness" xml:space="preserve"><value>Smoothness</value></data>
+<data name="SmoothnessDescription" xml:space="preserve"><value>How smoothly the connected particles are drawn</value></data>
+<data name="Gloss" xml:space="preserve"><value>Gloss</value></data>
+<data name="GlossDescription" xml:space="preserve"><value>Strength of light reflected on the liquid surface</value></data>
+<data name="Drying" xml:space="preserve"><value>Drying</value></data>
+<data name="DryingDescription" xml:space="preserve"><value>How fast thin spread-out parts on the ground fade. 0% never fades</value></data>
+<data name="Resolution" xml:space="preserve"><value>Detail</value></data>
+<data name="ResolutionDescription" xml:space="preserve"><value>Approximate number of particles in the liquid. More is slower</value></data>
+<data name="Attraction" xml:space="preserve"><value>Attraction</value></data>
+<data name="AttractionDescription" xml:space="preserve"><value>When on, pulls other items closer or pushes them away</value></data>
+<data name="AttractionStrength" xml:space="preserve"><value>Attraction strength</value></data>
+<data name="AttractionStrengthDescription" xml:space="preserve"><value>How strongly other items are pulled toward this item. Negative pushes them away</value></data>
+<data name="AttractionRange" xml:space="preserve"><value>Attraction range</value></data>
+<data name="AttractionRangeDescription" xml:space="preserve"><value>Distance the attraction reaches. 0 gives constant strength at any distance</value></data>
+<data name="Collision" xml:space="preserve"><value>Collision</value></data>
+<data name="Simplify" xml:space="preserve"><value>Shape simplification</value></data>
+<data name="SimplifyDescription" xml:space="preserve"><value>How much the outline is simplified. Larger is faster but rougher</value></data>
+<data name="Separate" xml:space="preserve"><value>Separate</value></data>
+<data name="SeparateDescription" xml:space="preserve"><value>Moves unconnected parts as separate objects</value></data>
+<data name="Margin" xml:space="preserve"><value>Margin</value></data>
+<data name="MarginDescription" xml:space="preserve"><value>How far the collision shape extends beyond the visuals. Negative shrinks it</value></data>
+<data name="ShapeUpdate" xml:space="preserve"><value>Shape update</value></data>
+<data name="ShapeUpdateDescription" xml:space="preserve"><value>When the collision shape is rebuilt</value></data>
+<data name="MotionBlur" xml:space="preserve"><value>Motion blur</value></data>
+<data name="MotionBlurDescription" xml:space="preserve"><value>Adds afterimages to each part according to its speed</value></data>
+<data name="ShutterAngle" xml:space="preserve"><value>Shutter angle</value></data>
+<data name="ShutterAngleDescription" xml:space="preserve"><value>Length of the afterimage. 360° is one frame; larger values reach back into earlier frames</value></data>
+<data name="Samples" xml:space="preserve"><value>Samples</value></data>
+<data name="SamplesDescription" xml:space="preserve"><value>Number of afterimages layered. More is smoother but slower</value></data>
+<data name="PartEffects" xml:space="preserve"><value>Per-part effects</value></data>
+<data name="WorldSettings" xml:space="preserve"><value>World Settings</value></data>
+<data name="AddWorldTitle" xml:space="preserve"><value>Add World</value></data>
+<data name="WorldName" xml:space="preserve"><value>World name</value></data>
+<data name="Add" xml:space="preserve"><value>Add</value></data>
+<data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+<data name="ResetToDefault" xml:space="preserve"><value>Reset to default</value></data>
+<data name="Close" xml:space="preserve"><value>Close</value></data>
+<data name="AddWorld" xml:space="preserve"><value>Add world</value></data>
+<data name="Gravity" xml:space="preserve"><value>Gravity</value></data>
+<data name="Strength" xml:space="preserve"><value>Strength</value></data>
+<data name="GravityStrengthDescription" xml:space="preserve"><value>9.8 equals Earth's gravity</value></data>
+<data name="GravityDirectionDescription" xml:space="preserve"><value>0° is down, 90° left, 180° up</value></data>
+<data name="ScreenWalls" xml:space="preserve"><value>Screen walls</value></data>
+<data name="WallDescription" xml:space="preserve"><value>Places a wall at the screen edge so objects stay inside</value></data>
+<data name="Floor" xml:space="preserve"><value>Floor</value></data>
+<data name="Ceiling" xml:space="preserve"><value>Ceiling</value></data>
+<data name="LeftWall" xml:space="preserve"><value>Left wall</value></data>
+<data name="RightWall" xml:space="preserve"><value>Right wall</value></data>
+<data name="Precision" xml:space="preserve"><value>Precision</value></data>
+<data name="Iterations" xml:space="preserve"><value>Iterations</value></data>
+<data name="IterationsDescription" xml:space="preserve"><value>Higher values reduce overlap between objects but are slower</value></data>
+<data name="Stabilization" xml:space="preserve"><value>Stabilization</value></data>
+<data name="MinBounceSpeed" xml:space="preserve"><value>No-bounce speed</value></data>
+<data name="MinBounceSpeedDescription" xml:space="preserve"><value>Impacts slower than this do not bounce</value></data>
+<data name="CorrectionPercent" xml:space="preserve"><value>Overlap correction rate</value></data>
+<data name="CorrectionPercentDescription" xml:space="preserve"><value>Share of overlap fixed per step. Large values cause jitter</value></data>
+<data name="CorrectionSlop" xml:space="preserve"><value>Allowed overlap</value></data>
+<data name="CorrectionSlopDescription" xml:space="preserve"><value>Overlap smaller than this is not corrected</value></data>
+<data name="ConfirmResetWorld" xml:space="preserve"><value>Reset this world's settings to default?</value></data>
+</root>

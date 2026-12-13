@@ -508,9 +508,7 @@ namespace YMM4Physics2D.Core.World
                 record.Poses = [];
                 record.Centroids = [];
                 record.FluidShape = null;
-                record.FluidPositions = null;
-                record.FluidVelocities = null;
-                record.FluidPresences = null;
+                record.Fluid = null;
                 return;
             }
 
@@ -518,14 +516,8 @@ namespace YMM4Physics2D.Core.World
             Vector2 restCenter = Vector2.Zero;
             float opacity = 0f;
             int present = 0;
-            var positions = new Vector2[bodies.Count];
-            var velocities = new Vector2[bodies.Count];
-            var presences = new float[bodies.Count];
             for (int i = 0; i < bodies.Count; i++)
             {
-                positions[i] = bodies[i].Position;
-                velocities[i] = bodies[i].LinearVelocity;
-                presences[i] = bodies[i].Presence;
                 center += bodies[i].Position;
                 restCenter += fluid.RestLocal[i];
                 if (bodies[i].Presence > 0f)
@@ -538,17 +530,11 @@ namespace YMM4Physics2D.Core.World
             restCenter /= bodies.Count;
             opacity = present > 0 ? opacity / present : 0f;
 
-            if (record.Poses == null || record.Poses.Length != 1)
-            {
-                record.Poses = new PartPose[1];
-                record.Centroids = new Vector2[1];
-            }
-            record.Poses[0] = new PartPose(center, 0f, opacity);
-            record.Centroids[0] = restCenter;
+            record.Poses = [new PartPose(center, 0f, opacity)];
+            record.Centroids = [restCenter];
             record.FluidShape = fluid;
-            record.FluidPositions = positions;
-            record.FluidVelocities = velocities;
-            record.FluidPresences = presences;
+            record.Fluid = new FluidFrame(bodies);
+
         }
 
         private bool FireFluidTrigger(ActiveArea area, BodyTrack track)

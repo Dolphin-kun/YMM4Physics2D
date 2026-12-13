@@ -1,9 +1,7 @@
-﻿using System.Collections.Immutable;
-using System.Numerics;
+﻿using System.Numerics;
 using Vortice.Direct2D1;
 using YMM4Physics2D.Core;
 using YMM4Physics2D.Core.World;
-using YukkuriMovieMaker.Commons;
 using YukkuriMovieMaker.Player.Video;
 
 namespace YMM4Physics2D.Joints
@@ -13,7 +11,6 @@ namespace YMM4Physics2D.Joints
         private readonly JointEffect item;
         private readonly Func<JointDefinition> definitionProvider;
         private ID2D1Image? input;
-        private bool errorLogged;
 
         public JointEffectProcessor(JointEffect item)
         {
@@ -27,7 +24,7 @@ namespace YMM4Physics2D.Joints
             PhysicsManager.NotifySettingsChanged();
         }
 
-        public ID2D1Image Output => input ?? throw new InvalidOperationException("入力画像が設定されていません");
+        public ID2D1Image Output => input!;
 
         public DrawDescription Update(EffectDescription effectDescription)
         {
@@ -37,11 +34,6 @@ namespace YMM4Physics2D.Joints
             }
             catch (Exception exception) when (exception is not OutOfMemoryException)
             {
-                if (!errorLogged)
-                {
-                    errorLogged = true;
-                    Log.Default.Write("物理ジョイントの処理中にエラーが発生しました", exception);
-                }
                 return effectDescription.DrawDescription;
             }
         }

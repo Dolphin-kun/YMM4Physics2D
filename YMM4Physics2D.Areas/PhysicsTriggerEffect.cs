@@ -11,7 +11,22 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace YMM4Physics2D.Areas
 {
-    [VideoEffect("物理トリガー", ["物理"], ["Physics", "Trigger", "トリガー", "当たり", "判定"], IsAviUtlSupported = false, IsEffectItemSupported = false)]
+    internal enum TriggerAction
+    {
+        [Display(Name = nameof(Texts.Vanish), Description = nameof(Texts.VanishDescription), ResourceType = typeof(Texts))]
+        Vanish = 1,
+
+        [Display(Name = nameof(Texts.Stop), Description = nameof(Texts.StopDescription), ResourceType = typeof(Texts))]
+        Freeze = 2,
+
+        [Display(Name = nameof(Texts.Launch), Description = nameof(Texts.LaunchDescription), ResourceType = typeof(Texts))]
+        Launch = 4,
+
+        [Display(Name = nameof(Texts.Warp), Description = nameof(Texts.WarpDescription), ResourceType = typeof(Texts))]
+        Warp = 8,
+    }
+
+    [VideoEffect(nameof(Texts.PhysicsTrigger), [nameof(Texts.PluginCategory)], ["物理", "トリガー", "当たり判定", "接触", "ワープ", "弾く", "Physics", "Trigger", "Warp"], ResourceType = typeof(Texts))]
     internal class PhysicsTriggerEffect : VideoEffectBase, IAreaEffect, ISceneAware
     {
         private Guid? sceneId;
@@ -20,70 +35,87 @@ namespace YMM4Physics2D.Areas
 
         Guid? ISceneAware.SceneId => sceneId;
 
-        public override string Label => string.IsNullOrEmpty(TriggerName) ? "物理トリガー" : $"物理トリガー({TriggerName})";
+        public override string Label => string.IsNullOrEmpty(TriggerName) ? Texts.PhysicsTrigger : string.Format(Texts.LabelFormat, Texts.PhysicsTrigger, TriggerName);
 
-        [Display(GroupName = "トリガー", Name = "ワールドID", Description = "同じワールドIDの物理演算エフェクトに反応します")]
-        [TextBoxSlider("F0", "", 0, 10)]
-        [Range(0, 100)]
-        public double WorldId { get => worldId; set => Set(ref worldId, value); }
-        double worldId;
+        [Display(GroupName = nameof(Texts.PhysicsTrigger), Name = nameof(Texts.World), Description = nameof(Texts.TriggerWorldDescription), ResourceType = typeof(Texts))]
+        [NameEditor(NameKind.World)]
+        public string World
+        {
+            get => world;
+            set
+            {
+                if (Set(ref world, value ?? string.Empty)) worldId = 0;
+            }
+        }
+        string world = string.Empty;
 
-        [Display(GroupName = "トリガー", Name = "名前", Description = "トリガー連動エフェクトで、このトリガーを指定するときの名前")]
+        [Display(GroupName = nameof(Texts.PhysicsTrigger), Name = nameof(Texts.TriggerName), Description = nameof(Texts.TriggerNameDescription), ResourceType = typeof(Texts))]
         [TextEditor(AcceptsReturn = false)]
         public string TriggerName { get => triggerName; set => Set(ref triggerName, value ?? string.Empty, nameof(TriggerName), nameof(Label)); }
         string triggerName = string.Empty;
 
-        [Display(GroupName = "トリガー", Name = "対象", Description = "反応する物理演算エフェクトの「名前」\n空欄ですべての物体に反応します\n「図形/」のように/で終わると、「図形/」から始まる名前すべてに反応します")]
+        [Display(GroupName = nameof(Texts.PhysicsTrigger), Name = nameof(Texts.Target), Description = nameof(Texts.TriggerTargetDescription), ResourceType = typeof(Texts))]
         [NameEditor(NameKind.Body, true)]
         public string TargetName { get => targetName; set => Set(ref targetName, value ?? string.Empty); }
         string targetName = string.Empty;
 
-        [Display(GroupName = "トリガー", Name = "範囲を表示", Description = "オフにすると、このアイテム自体は表示されなくなります")]
+        [Display(GroupName = nameof(Texts.PhysicsTrigger), Name = nameof(Texts.ShowRange), Description = nameof(Texts.ShowRangeDescription), ResourceType = typeof(Texts))]
         [ToggleSlider]
         public bool ShowArea { get => showArea; set => Set(ref showArea, value); }
         bool showArea = true;
 
-        [Display(GroupName = "動作", Name = "触れたとき", Description = "物体がこのアイテムの範囲に触れたときの動作")]
+        [Display(GroupName = nameof(Texts.Action), Name = nameof(Texts.OnTouch), Description = nameof(Texts.OnTouchDescription), ResourceType = typeof(Texts))]
         [EnumComboBox]
         public TriggerAction Action { get => action; set => Set(ref action, value); }
         TriggerAction action = TriggerAction.Vanish;
 
-        [Display(GroupName = "動作", Name = "消える時間", Description = "消え始めてから見えなくなるまでの時間")]
-        [AnimationSlider("F2", "秒", 0, 3)]
+        [Display(GroupName = nameof(Texts.Action), Name = nameof(Texts.FadeTime), Description = nameof(Texts.FadeTimeDescription), ResourceType = typeof(Texts))]
+        [AnimationSlider("F2", nameof(Texts.Seconds), 0, 3, ResourceType = typeof(Texts))]
         [ShowPropertyEditorWhen(nameof(Action), TriggerAction.Vanish)]
         public Animation FadeSeconds { get; } = new Animation(0.3, 0, 100);
 
-        [Display(GroupName = "動作", Name = "弾く向き", Description = "0°で右、90°で下、180°で左、270°で上")]
+        [Display(GroupName = nameof(Texts.Action), Name = nameof(Texts.LaunchDirection), Description = nameof(Texts.DirectionDescription), ResourceType = typeof(Texts))]
         [AnimationSlider("F0", "°", 0, 360)]
         [ShowPropertyEditorWhen(nameof(Action), TriggerAction.Launch)]
         public Animation LaunchAngle { get; } = new Animation(270, -100000, 100000);
 
-        [Display(GroupName = "動作", Name = "弾く速さ", Description = "弾き飛ばす速さ")]
+        [Display(GroupName = nameof(Texts.Action), Name = nameof(Texts.LaunchSpeed), Description = nameof(Texts.LaunchSpeedDescription), ResourceType = typeof(Texts))]
         [AnimationSlider("F0", "px/s", 0, 3000)]
         [ShowPropertyEditorWhen(nameof(Action), TriggerAction.Launch)]
         public Animation LaunchSpeed { get; } = new Animation(1200, 0, 100000);
 
-        [Display(GroupName = "動作", Name = "ワープ先 X", Description = "このアイテムの中心から見た、ワープ先の位置")]
+        [Display(GroupName = nameof(Texts.Action), Name = nameof(Texts.WarpX), Description = nameof(Texts.WarpPositionDescription), ResourceType = typeof(Texts))]
         [AnimationSlider("F0", "px", -1000, 1000)]
         [ShowPropertyEditorWhen(nameof(Action), TriggerAction.Warp)]
         public Animation WarpX { get; } = new Animation(0, -100000, 100000);
 
-        [Display(GroupName = "動作", Name = "ワープ先 Y", Description = "このアイテムの中心から見た、ワープ先の位置")]
+        [Display(GroupName = nameof(Texts.Action), Name = nameof(Texts.WarpY), Description = nameof(Texts.WarpPositionDescription), ResourceType = typeof(Texts))]
         [AnimationSlider("F0", "px", -1000, 1000)]
         [ShowPropertyEditorWhen(nameof(Action), TriggerAction.Warp)]
         public Animation WarpY { get; } = new Animation(-400, -100000, 100000);
 
-        [Display(GroupName = "動作", Name = "今の速度を保つ", Description = "弾く: 今の速度に弾く速度を足します\nワープ: ワープ後も今の速度のまま動きます")]
+        [Display(GroupName = nameof(Texts.Action), Name = nameof(Texts.KeepVelocity), Description = nameof(Texts.KeepVelocityDescription), ResourceType = typeof(Texts))]
         [ToggleSlider]
         [ShowPropertyEditorWhen(nameof(Action), TriggerAction.Launch | TriggerAction.Warp)]
         public bool KeepVelocity { get => keepVelocity; set => Set(ref keepVelocity, value); }
         bool keepVelocity;
 
+        public double WorldId
+        {
+            get => worldId;
+            set
+            {
+                worldId = value;
+                if (value != 0 && world.Length == 0) world = ((int)value).ToString();
+            }
+        }
+        double worldId;
+
         public string AreaName => TriggerName;
 
         public AreaDefinition CreateDefinition()
         {
-            return new AreaDefinition(AreaKind.Trigger, Action, TargetName, KeepVelocity);
+            return new AreaDefinition(AreaKind.Trigger, (Core.World.TriggerAction)Action, TargetName, KeepVelocity);
         }
 
         public AreaParameters GetParameters(int frame, int length, int fps)

@@ -17,10 +17,11 @@ namespace YMM4Physics2D.Core.World
             public JointFrame[] JointFrames;
             public int TriggerCount;
             public FluidShape? FluidShape;
-            public Vector2[]? FluidPositions;
-            public Vector2[]? FluidVelocities;
-            public float[]? FluidPresences;
+            public FluidFrame? Fluid;
         }
+
+        private List<RigidBody>? centroidSource;
+        private Vector2[] centroids = [];
 
         internal sealed class JointEntry(object key, JointDefinition definition, long serial, long order)
         {
@@ -63,6 +64,7 @@ namespace YMM4Physics2D.Core.World
         internal BodyParameterProvider? ParameterProvider { get; set; }
         internal Func<TrackSettings>? SettingsProvider { get; set; }
         internal int LastLocal { get; set; }
+        internal int MinObservedLocal { get; private set; } = int.MaxValue;
         internal int MaxObservedLocal { get; private set; } = -1;
         internal string Name { get; set; } = string.Empty;
 
@@ -100,7 +102,19 @@ namespace YMM4Physics2D.Core.World
 
         internal int Length => EndFrame - StartFrame;
 
-        #region 描画情報
+        internal Vector2[] GetCentroids()
+        {
+            if (!ReferenceEquals(centroidSource, Bodies) || centroids.Length != Bodies.Count)
+            {
+                centroids = new Vector2[Bodies.Count];
+                for (int i = 0; i < centroids.Length; i++)
+                {
+                    centroids[i] = Bodies[i].LocalCentroid;
+                }
+                centroidSource = Bodies;
+            }
+            return centroids;
+        }
 
         internal TrackObservation? GetObservation(int local)
         {
@@ -150,6 +164,7 @@ namespace YMM4Physics2D.Core.World
 
         internal int? RecordObservation(int local, in TrackObservation observation)
         {
+            MinObservedLocal = Math.Min(MinObservedLocal, local);
             MaxObservedLocal = Math.Max(MaxObservedLocal, local);
 
             if (observations.TryGetValue(local, out var existing))
@@ -196,10 +211,6 @@ namespace YMM4Physics2D.Core.World
             if (a == null || b == null) return a == null && b == null;
             return Vector2.DistanceSquared(a.Value.Draw, b.Value.Draw) < 1e-6f && MathF.Abs(a.Value.Rotation - b.Value.Rotation) < 1e-5f;
         }
-
-        #endregion
-
-        #region 形状
 
         internal ShapeVersion? GetShape(int local)
         {
@@ -272,10 +283,6 @@ namespace YMM4Physics2D.Core.World
             onceCapturedLocal = int.MaxValue;
         }
 
-        #endregion
-
-        #region ジョイント
-
         internal bool SetJoint(object key, in JointDefinition definition, Func<JointDefinition>? provider)
         {
             if (joints.TryGetValue(key, out var entry))
@@ -310,10 +317,6 @@ namespace YMM4Physics2D.Core.World
             }
             return removed;
         }
-
-        #endregion
-
-        #region パラメーター
 
         internal BodyParameters GetParameters(int local, int fps)
         {
@@ -374,8 +377,6 @@ namespace YMM4Physics2D.Core.World
             areaParameterCache[local] = parameters;
             return false;
         }
-
-        #endregion
 
         private static int LowerBound(IList<int> keys, int value)
         {

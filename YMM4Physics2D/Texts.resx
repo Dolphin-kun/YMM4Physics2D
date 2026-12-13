@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+<data name="CurrentCulture" xml:space="preserve"><value>ja-jp</value></data>
+<data name="PluginName" xml:space="preserve"><value>物理演算</value></data>
+<data name="PluginCategory" xml:space="preserve"><value>物理演算</value></data>
+<data name="LabelFormat" xml:space="preserve"><value>{0}({1})</value></data>
+<data name="Seconds" xml:space="preserve"><value>秒</value></data>
+<data name="TimesPerSecond" xml:space="preserve"><value>回/秒</value></data>
+<data name="Times" xml:space="preserve"><value>回</value></data>
+<data name="PhysicsArea" xml:space="preserve"><value>物理エリア</value></data>
+<data name="PhysicsTrigger" xml:space="preserve"><value>物理トリガー</value></data>
+<data name="TriggerReaction" xml:space="preserve"><value>トリガー連動</value></data>
+<data name="PhysicsJoint" xml:space="preserve"><value>物理ジョイント</value></data>
+<data name="World" xml:space="preserve"><value>ワールド</value></data>
+<data name="Kind" xml:space="preserve"><value>種類</value></data>
+<data name="Target" xml:space="preserve"><value>対象</value></data>
+<data name="ObjectName" xml:space="preserve"><value>オブジェクト名</value></data>
+<data name="TriggerName" xml:space="preserve"><value>トリガー名</value></data>
+<data name="Layer" xml:space="preserve"><value>レイヤー</value></data>
+<data name="ShowRange" xml:space="preserve"><value>範囲を表示</value></data>
+<data name="ShowRangeDescription" xml:space="preserve"><value>オフにすると、このアイテム自体は表示されなくなります</value></data>
+<data name="Direction" xml:space="preserve"><value>向き</value></data>
+<data name="DirectionDescription" xml:space="preserve"><value>0°で右、90°で下、180°で左、270°で上</value></data>
+<data name="Wind" xml:space="preserve"><value>風</value></data>
+<data name="WindDescription" xml:space="preserve"><value>範囲の中の物体を、流れの向きへ押し流します</value></data>
+<data name="Water" xml:space="preserve"><value>水</value></data>
+<data name="WaterDescription" xml:space="preserve"><value>範囲の中の物体に浮力と水の抵抗がかかり、流れに運ばれます</value></data>
+<data name="Trigger" xml:space="preserve"><value>トリガー</value></data>
+<data name="TriggerDescription" xml:space="preserve"><value>範囲に物体が触れたときに動作します</value></data>
+<data name="Vanish" xml:space="preserve"><value>消える</value></data>
+<data name="VanishDescription" xml:space="preserve"><value>触れた物体がすり抜けるようになり、フェードして消えます</value></data>
+<data name="Stop" xml:space="preserve"><value>止まる</value></data>
+<data name="StopDescription" xml:space="preserve"><value>触れた物体がその場で固定されます</value></data>
+<data name="Launch" xml:space="preserve"><value>弾く</value></data>
+<data name="LaunchDescription" xml:space="preserve"><value>触れた物体を指定した向きと速さで弾き飛ばします</value></data>
+<data name="Warp" xml:space="preserve"><value>ワープ</value></data>
+<data name="WarpDescription" xml:space="preserve"><value>触れた物体を指定した位置へ移動させます</value></data>
+<data name="AreaWorldDescription" xml:space="preserve"><value>同じワールドの物理演算エフェクトに作用します</value></data>
+<data name="AreaKindDescription" xml:space="preserve"><value>このアイテムの範囲を、風か水の領域にします</value></data>
+<data name="AreaTargetDescription" xml:space="preserve"><value>作用させる物体のオブジェクト名。空欄ですべての物体、「図形/」のように/で終わると「図形/」で始まるオブジェクト名すべてに作用します</value></data>
+<data name="Flow" xml:space="preserve"><value>流れ</value></data>
+<data name="Speed" xml:space="preserve"><value>速さ</value></data>
+<data name="FlowSpeedDescription" xml:space="preserve"><value>流れの速さ</value></data>
+<data name="WindStrength" xml:space="preserve"><value>風の強さ</value></data>
+<data name="WindStrengthDescription" xml:space="preserve"><value>物体が風の速さに近づくまでの早さ</value></data>
+<data name="Turbulence" xml:space="preserve"><value>乱れ</value></data>
+<data name="TurbulenceDescription" xml:space="preserve"><value>風の向きと強さの揺らぎ</value></data>
+<data name="Buoyancy" xml:space="preserve"><value>浮力</value></data>
+<data name="BuoyancyDescription" xml:space="preserve"><value>沈んでいる部分にかかる浮き上がる力。100%で重力とつり合います</value></data>
+<data name="WaterResistance" xml:space="preserve"><value>水の抵抗</value></data>
+<data name="WaterResistanceDescription" xml:space="preserve"><value>水の中での動きにくさ</value></data>
+<data name="TriggerWorldDescription" xml:space="preserve"><value>同じワールドの物理演算エフェクトに反応します</value></data>
+<data name="TriggerNameDescription" xml:space="preserve"><value>トリガー連動エフェクトで、このトリガーを指定するときの名前</value></data>
+<data name="TriggerTargetDescription" xml:space="preserve"><value>反応する物体のオブジェクト名。空欄ですべての物体、「図形/」のように/で終わると「図形/」で始まるオブジェクト名すべてに反応します</value></data>
+<data name="Action" xml:space="preserve"><value>動作</value></data>
+<data name="OnTouch" xml:space="preserve"><value>触れたとき</value></data>
+<data name="OnTouchDescription" xml:space="preserve"><value>物体がこのアイテムの範囲に触れたときの動作</value></data>
+<data name="FadeTime" xml:space="preserve"><value>消える時間</value></data>
+<data name="FadeTimeDescription" xml:space="preserve"><value>消え始めてから見えなくなるまでの時間</value></data>
+<data name="LaunchDirection" xml:space="preserve"><value>弾く向き</value></data>
+<data name="LaunchSpeed" xml:space="preserve"><value>弾く速さ</value></data>
+<data name="LaunchSpeedDescription" xml:space="preserve"><value>弾き飛ばす速さ</value></data>
+<data name="WarpX" xml:space="preserve"><value>ワープ先 X</value></data>
+<data name="WarpY" xml:space="preserve"><value>ワープ先 Y</value></data>
+<data name="WarpPositionDescription" xml:space="preserve"><value>このアイテムの中心から見た、ワープ先の位置</value></data>
+<data name="KeepVelocity" xml:space="preserve"><value>今の速度を保つ</value></data>
+<data name="KeepVelocityDescription" xml:space="preserve"><value>弾くときは今の速度に足し、ワープするときは今の速度のまま動きます</value></data>
+<data name="Appear" xml:space="preserve"><value>現れる</value></data>
+<data name="AppearDescription" xml:space="preserve"><value>トリガーが反応するまで隠れていて、反応したら現れます</value></data>
+<data name="Disappear" xml:space="preserve"><value>消える</value></data>
+<data name="DisappearDescription" xml:space="preserve"><value>トリガーが反応したら消えます</value></data>
+<data name="ReactionWorldDescription" xml:space="preserve"><value>トリガーを置いたワールド</value></data>
+<data name="ReactionTriggerNameDescription" xml:space="preserve"><value>物理トリガーエフェクトのトリガー名</value></data>
+<data name="Reaction" xml:space="preserve"><value>反応</value></data>
+<data name="ReactionDescription" xml:space="preserve"><value>トリガーが反応したときの、このアイテムの変化</value></data>
+<data name="Delay" xml:space="preserve"><value>遅れ</value></data>
+<data name="DelayDescription" xml:space="preserve"><value>トリガーが反応してから変化し始めるまでの時間</value></data>
+<data name="Fade" xml:space="preserve"><value>フェード</value></data>
+<data name="FadeDescription" xml:space="preserve"><value>変化にかける時間</value></data>
+<data name="Dynamic" xml:space="preserve"><value>動的</value></data>
+<data name="DynamicDescription" xml:space="preserve"><value>物理演算の影響を受け、力や衝突によって移動・回転します</value></data>
+<data name="Static" xml:space="preserve"><value>静的</value></data>
+<data name="StaticDescription" xml:space="preserve"><value>物理演算の影響を受けず、位置や回転をアニメーションで動かせます</value></data>
+<data name="Liquid" xml:space="preserve"><value>液体</value></data>
+<data name="LiquidDescription" xml:space="preserve"><value>形そのものが変形し、つぶれたり流れたりします</value></data>
+<data name="Rope" xml:space="preserve"><value>ひも</value></data>
+<data name="RopeDescription" xml:space="preserve"><value>長さ以上に離れないようにつなぎます。近づくのは自由です</value></data>
+<data name="Rod" xml:space="preserve"><value>棒</value></data>
+<data name="RodDescription" xml:space="preserve"><value>接続点どうしの距離を一定に保ちます</value></data>
+<data name="Spring" xml:space="preserve"><value>ばね</value></data>
+<data name="SpringDescription" xml:space="preserve"><value>伸び縮みしながら長さに戻ろうとします</value></data>
+<data name="Hinge" xml:space="preserve"><value>ヒンジ</value></data>
+<data name="HingeDescription" xml:space="preserve"><value>接続点どうしを重ねてつなぎ、その点を中心に回転できます</value></data>
+<data name="Weld" xml:space="preserve"><value>固定</value></data>
+<data name="WeldDescription" xml:space="preserve"><value>接続点どうしを重ねてつなぎ、向きも固定します</value></data>
+<data name="PointInAir" xml:space="preserve"><value>空中の点</value></data>
+<data name="PointInAirDescription" xml:space="preserve"><value>このアイテムを置いた位置から見た、空中の決まった位置につなぎます</value></data>
+<data name="ByLayer" xml:space="preserve"><value>レイヤーで指定</value></data>
+<data name="ByLayerDescription" xml:space="preserve"><value>指定したレイヤーにあるアイテムとつなぎます。相手のアイテムにも物理演算エフェクトが必要です</value></data>
+<data name="ByObjectName" xml:space="preserve"><value>オブジェクト名で指定</value></data>
+<data name="ByObjectNameDescription" xml:space="preserve"><value>物理演算エフェクトのオブジェクト名が一致するアイテムとつなぎます</value></data>
+<data name="PreviousItem" xml:space="preserve"><value>前の文字・アイテム</value></data>
+<data name="PreviousItemDescription" xml:space="preserve"><value>文字ごとに分割したテキストやグループ制御で、1つ前の文字・アイテムと鎖のようにつなぎます</value></data>
+<data name="PreviousCharacter" xml:space="preserve"><value>前の文字</value></data>
+<data name="LayerNumber" xml:space="preserve"><value>レイヤー{0}</value></data>
+<data name="ObjectNameNotSet" xml:space="preserve"><value>オブジェクト名未設定</value></data>
+<data name="Once" xml:space="preserve"><value>初回のみ</value></data>
+<data name="OnceDescription" xml:space="preserve"><value>最初に取得した画像から当たり判定を作ります</value></data>
+<data name="EveryFrame" xml:space="preserve"><value>毎フレーム</value></data>
+<data name="EveryFrameDescription" xml:space="preserve"><value>毎フレーム画像を読み取り、形が変わったら当たり判定を作り直します</value></data>
+<data name="ConnectTo" xml:space="preserve"><value>接続先</value></data>
+<data name="ConnectToDescription" xml:space="preserve"><value>つなぐ相手。物理演算エフェクトと同じアイテムに付けてください</value></data>
+<data name="JointLayerDescription" xml:space="preserve"><value>つなぐアイテムのレイヤー番号。相手のアイテムにも物理演算エフェクトが必要です</value></data>
+<data name="JointObjectNameDescription" xml:space="preserve"><value>つなぐ相手の物理演算エフェクトのオブジェクト名</value></data>
+<data name="Connection" xml:space="preserve"><value>つなぎ方</value></data>
+<data name="Length" xml:space="preserve"><value>長さ</value></data>
+<data name="LengthDescription" xml:space="preserve"><value>ひも・棒・ばねの長さ。0にすると、置いたときの接続点どうしの距離になります</value></data>
+<data name="SpringStiffness" xml:space="preserve"><value>ばねの固さ</value></data>
+<data name="SpringStiffnessDescription" xml:space="preserve"><value>1秒間に振動する回数</value></data>
+<data name="SpringDamping" xml:space="preserve"><value>ばねの減衰</value></data>
+<data name="SpringDampingDescription" xml:space="preserve"><value>揺れの収まりやすさ。1で揺れずに止まります</value></data>
+<data name="CollideConnected" xml:space="preserve"><value>相手との衝突</value></data>
+<data name="CollideConnectedDescription" xml:space="preserve"><value>オフにすると、つないだ相手とはぶつからなくなります</value></data>
+<data name="AnchorPosition" xml:space="preserve"><value>接続位置</value></data>
+<data name="SelfAnchorX" xml:space="preserve"><value>自分側 X</value></data>
+<data name="SelfAnchorY" xml:space="preserve"><value>自分側 Y</value></data>
+<data name="SelfAnchorDescription" xml:space="preserve"><value>このアイテムの中心から見た接続位置。プレビューの丸い操作点をドラッグしても変えられます</value></data>
+<data name="OtherAnchorX" xml:space="preserve"><value>相手側 X</value></data>
+<data name="OtherAnchorY" xml:space="preserve"><value>相手側 Y</value></data>
+<data name="OtherAnchorDescription" xml:space="preserve"><value>相手のアイテムの中心から見た位置(空中の点では、このアイテムを置いた位置から見た位置)。プレビューの四角い操作点をドラッグしても変えられます</value></data>
+<data name="Display" xml:space="preserve"><value>表示</value></data>
+<data name="LineWidth" xml:space="preserve"><value>線の太さ</value></data>
+<data name="LineWidthDescription" xml:space="preserve"><value>接続点どうしを結ぶ線の太さ。0で線を表示しません</value></data>
+<data name="LineColor" xml:space="preserve"><value>線の色</value></data>
+<data name="LineColorDescription" xml:space="preserve"><value>接続点どうしを結ぶ線の色</value></data>
+<data name="SelectFromUsedNames" xml:space="preserve"><value>使われている名前から選ぶ</value></data>
+<data name="OpenWorldSettings" xml:space="preserve"><value>ワールド設定を開く</value></data>
+<data name="NoTriggerNames" xml:space="preserve"><value>トリガー名の付いた物理トリガーがありません</value></data>
+<data name="NoWorldNames" xml:space="preserve"><value>名前の付いたワールドがありません</value></data>
+<data name="NoObjectNames" xml:space="preserve"><value>オブジェクト名の付いた物理演算エフェクトがありません</value></data>
+<data name="StartsWithAll" xml:space="preserve"><value>「{0}」で始まるすべて</value></data>
+<data name="PhysicsWorldDescription" xml:space="preserve"><value>同じワールドのアイテムどうしが、一緒に物理演算されます</value></data>
+<data name="PhysicsObjectNameDescription" xml:space="preserve"><value>物理ジョイントや物理エリアで、この物体を指定するときの名前</value></data>
+<data name="BodyKindDescription" xml:space="preserve"><value>物理挙動の種類</value></data>
+<data name="Mass" xml:space="preserve"><value>質量</value></data>
+<data name="MassDescription" xml:space="preserve"><value>重い物体は軽い物体に押されにくくなります</value></data>
+<data name="Restitution" xml:space="preserve"><value>反発係数</value></data>
+<data name="RestitutionDescription" xml:space="preserve"><value>ぶつかったときの跳ね返りやすさ</value></data>
+<data name="Friction" xml:space="preserve"><value>摩擦係数</value></data>
+<data name="FrictionDescription" xml:space="preserve"><value>接触したときの滑りにくさ</value></data>
+<data name="LinearDamping" xml:space="preserve"><value>空気抵抗(移動)</value></data>
+<data name="LinearDampingDescription" xml:space="preserve"><value>移動の速さが自然に落ちる割合</value></data>
+<data name="AngularDamping" xml:space="preserve"><value>空気抵抗(回転)</value></data>
+<data name="AngularDampingDescription" xml:space="preserve"><value>回転が自然に止まる割合</value></data>
+<data name="Viscosity" xml:space="preserve"><value>粘り気</value></data>
+<data name="ViscosityDescription" xml:space="preserve"><value>どろっとした流れにくさ</value></data>
+<data name="Cohesion" xml:space="preserve"><value>まとまりやすさ</value></data>
+<data name="CohesionDescription" xml:space="preserve"><value>粒どうしが引き合って、丸い水滴になろうとする強さ</value></data>
+<data name="Smoothness" xml:space="preserve"><value>なめらかさ</value></data>
+<data name="SmoothnessDescription" xml:space="preserve"><value>粒のつながりをなめらかに見せる度合い</value></data>
+<data name="Gloss" xml:space="preserve"><value>テカリ</value></data>
+<data name="GlossDescription" xml:space="preserve"><value>液体の表面に映る光の強さ</value></data>
+<data name="Drying" xml:space="preserve"><value>乾きやすさ</value></data>
+<data name="DryingDescription" xml:space="preserve"><value>地面などに薄く広がった部分が消えていく速さ。0%で消えません</value></data>
+<data name="Resolution" xml:space="preserve"><value>細かさ</value></data>
+<data name="ResolutionDescription" xml:space="preserve"><value>液体を作る粒のおおよその数。多いほど重くなります</value></data>
+<data name="Attraction" xml:space="preserve"><value>吸引</value></data>
+<data name="AttractionDescription" xml:space="preserve"><value>オンにすると、他のアイテムを引き寄せたり遠ざけたりします</value></data>
+<data name="AttractionStrength" xml:space="preserve"><value>吸引力</value></data>
+<data name="AttractionStrengthDescription" xml:space="preserve"><value>他のアイテムをこのアイテムへ引き寄せる強さ。マイナスで遠ざけます</value></data>
+<data name="AttractionRange" xml:space="preserve"><value>吸引範囲</value></data>
+<data name="AttractionRangeDescription" xml:space="preserve"><value>吸引が届く距離。0にすると距離に関係なく一定の強さになります</value></data>
+<data name="Collision" xml:space="preserve"><value>当たり判定</value></data>
+<data name="Simplify" xml:space="preserve"><value>形状の簡略化</value></data>
+<data name="SimplifyDescription" xml:space="preserve"><value>輪郭を簡略化する度合い。大きいほど軽くなりますが、形が粗くなります</value></data>
+<data name="Separate" xml:space="preserve"><value>分離</value></data>
+<data name="SeparateDescription" xml:space="preserve"><value>つながっていない部分を、別々の物体として動かします</value></data>
+<data name="Margin" xml:space="preserve"><value>マージン</value></data>
+<data name="MarginDescription" xml:space="preserve"><value>当たり判定を見た目より広げる幅。マイナスにすると狭くなります</value></data>
+<data name="ShapeUpdate" xml:space="preserve"><value>形状の更新</value></data>
+<data name="ShapeUpdateDescription" xml:space="preserve"><value>当たり判定を作り直すタイミング</value></data>
+<data name="MotionBlur" xml:space="preserve"><value>モーションブラー</value></data>
+<data name="MotionBlurDescription" xml:space="preserve"><value>動きの速さに合わせて、パーツごとに残像を付けます</value></data>
+<data name="ShutterAngle" xml:space="preserve"><value>シャッター角</value></data>
+<data name="ShutterAngleDescription" xml:space="preserve"><value>残像を残す長さ。360°で1フレーム分で、それより大きくすると前のフレームまでさかのぼって残像を付けます</value></data>
+<data name="Samples" xml:space="preserve"><value>サンプル数</value></data>
+<data name="SamplesDescription" xml:space="preserve"><value>残像を重ねる枚数。多いほどなめらかになりますが、重くなります</value></data>
+<data name="PartEffects" xml:space="preserve"><value>パーツごとのエフェクト</value></data>
+<data name="WorldSettings" xml:space="preserve"><value>ワールド設定</value></data>
+<data name="AddWorldTitle" xml:space="preserve"><value>ワールドの追加</value></data>
+<data name="WorldName" xml:space="preserve"><value>ワールド名</value></data>
+<data name="Add" xml:space="preserve"><value>追加</value></data>
+<data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
+<data name="ResetToDefault" xml:space="preserve"><value>既定値に戻す</value></data>
+<data name="Close" xml:space="preserve"><value>閉じる</value></data>
+<data name="AddWorld" xml:space="preserve"><value>ワールドを追加</value></data>
+<data name="Gravity" xml:space="preserve"><value>重力</value></data>
+<data name="Strength" xml:space="preserve"><value>強さ</value></data>
+<data name="GravityStrengthDescription" xml:space="preserve"><value>9.8 で地球の重力と同じです</value></data>
+<data name="GravityDirectionDescription" xml:space="preserve"><value>0°で下向き、90°で左向き、180°で上向き</value></data>
+<data name="ScreenWalls" xml:space="preserve"><value>画面の壁</value></data>
+<data name="WallDescription" xml:space="preserve"><value>画面の端に壁を置き、物体が外へ出ないようにします</value></data>
+<data name="Floor" xml:space="preserve"><value>床</value></data>
+<data name="Ceiling" xml:space="preserve"><value>天井</value></data>
+<data name="LeftWall" xml:space="preserve"><value>左の壁</value></data>
+<data name="RightWall" xml:space="preserve"><value>右の壁</value></data>
+<data name="Precision" xml:space="preserve"><value>計算の精度</value></data>
+<data name="Iterations" xml:space="preserve"><value>計算反復回数</value></data>
+<data name="IterationsDescription" xml:space="preserve"><value>大きいほど物体どうしがめり込みにくくなりますが、重くなります</value></data>
+<data name="Stabilization" xml:space="preserve"><value>挙動の安定化</value></data>
+<data name="MinBounceSpeed" xml:space="preserve"><value>跳ね返らない速さ</value></data>
+<data name="MinBounceSpeedDescription" xml:space="preserve"><value>これより遅くぶつかったときは跳ね返りません</value></data>
+<data name="CorrectionPercent" xml:space="preserve"><value>めり込みの補正率</value></data>
+<data name="CorrectionPercentDescription" xml:space="preserve"><value>めり込みを1回で直す割合。大きいと震えやすくなります</value></data>
+<data name="CorrectionSlop" xml:space="preserve"><value>許容するめり込み</value></data>
+<data name="CorrectionSlopDescription" xml:space="preserve"><value>これ以下のわずかなめり込みは補正しません</value></data>
+<data name="ConfirmResetWorld" xml:space="preserve"><value>このワールドの設定を既定値に戻しますか?</value></data>
+</root>

@@ -13,14 +13,14 @@ namespace YMM4Physics2D.Areas
 {
     public enum FlowKind
     {
-        [Display(Name = "風", Description = "範囲の中の物体を、流れの向きへ押し流します")]
-        Wind = 1,
+        [Display(Name = nameof(Texts.Wind), Description = nameof(Texts.WindDescription), ResourceType = typeof(Texts))]
+        Wind,
 
-        [Display(Name = "水", Description = "範囲の中の物体に浮力と水の抵抗がかかり、流れに運ばれます")]
-        Water = 2,
+        [Display(Name = nameof(Texts.Water), Description = nameof(Texts.WaterDescription), ResourceType = typeof(Texts))]
+        Water,
     }
 
-    [VideoEffect("物理エリア", ["物理"], ["Physics", "風", "水", "流れ", "浮力"], IsAviUtlSupported = false, IsEffectItemSupported = false)]
+    [VideoEffect(nameof(Texts.PhysicsArea), [nameof(Texts.PluginCategory)], ["物理", "エリア", "風", "水", "流れ", "浮力", "Physics", "Area", "Wind", "Water", "Buoyancy"], ResourceType = typeof(Texts))]
     internal class PhysicsAreaEffect : VideoEffectBase, IAreaEffect, ISceneAware
     {
         private Guid? sceneId;
@@ -29,62 +29,79 @@ namespace YMM4Physics2D.Areas
 
         Guid? ISceneAware.SceneId => sceneId;
 
-        public override string Label => $"物理エリア({(Kind == FlowKind.Water ? "水" : "風")})";
+        public override string Label => string.Format(Texts.LabelFormat, Texts.PhysicsArea, Kind == FlowKind.Water ? Texts.Water : Texts.Wind);
 
-        [Display(GroupName = "エリア", Name = "ワールドID", Description = "同じワールドIDの物理演算エフェクトに作用します")]
-        [TextBoxSlider("F0", "", 0, 10)]
-        [Range(0, 100)]
-        public double WorldId { get => worldId; set => Set(ref worldId, value); }
-        double worldId;
+        [Display(GroupName = nameof(Texts.PhysicsArea), Name = nameof(Texts.World), Description = nameof(Texts.AreaWorldDescription), ResourceType = typeof(Texts))]
+        [NameEditor(NameKind.World)]
+        public string World
+        {
+            get => world;
+            set
+            {
+                if (Set(ref world, value ?? string.Empty)) worldId = 0;
+            }
+        }
+        string world = string.Empty;
 
-        [Display(GroupName = "エリア", Name = "種類", Description = "このアイテムの範囲を、風か水の領域にします")]
+        [Display(GroupName = nameof(Texts.PhysicsArea), Name = nameof(Texts.Kind), Description = nameof(Texts.AreaKindDescription), ResourceType = typeof(Texts))]
         [EnumComboBox]
         public FlowKind Kind { get => kind; set => Set(ref kind, value, nameof(Kind), nameof(Label)); }
         FlowKind kind = FlowKind.Wind;
 
-        [Display(GroupName = "エリア", Name = "対象", Description = "作用させる物理演算エフェクトの「名前」\n空欄ですべての物体に作用します\n「図形/」のように/で終わると、「図形/」から始まる名前すべてに作用します")]
+        [Display(GroupName = nameof(Texts.PhysicsArea), Name = nameof(Texts.Target), Description = nameof(Texts.AreaTargetDescription), ResourceType = typeof(Texts))]
         [NameEditor(NameKind.Body, true)]
         public string TargetName { get => targetName; set => Set(ref targetName, value ?? string.Empty); }
         string targetName = string.Empty;
 
-        [Display(GroupName = "エリア", Name = "範囲を表示", Description = "オフにすると、このアイテム自体は表示されなくなります")]
+        [Display(GroupName = nameof(Texts.PhysicsArea), Name = nameof(Texts.ShowRange), Description = nameof(Texts.ShowRangeDescription), ResourceType = typeof(Texts))]
         [ToggleSlider]
         public bool ShowArea { get => showArea; set => Set(ref showArea, value); }
         bool showArea = true;
 
-        [Display(GroupName = "流れ", Name = "向き", Description = "流れの向き\n0°で右、90°で下、180°で左、270°で上")]
+        [Display(GroupName = nameof(Texts.Flow), Name = nameof(Texts.Direction), Description = nameof(Texts.DirectionDescription), ResourceType = typeof(Texts))]
         [AnimationSlider("F0", "°", 0, 360)]
         public Animation FlowAngle { get; } = new Animation(0, -100000, 100000);
 
-        [Display(GroupName = "流れ", Name = "速さ", Description = "流れの速さ")]
+        [Display(GroupName = nameof(Texts.Flow), Name = nameof(Texts.Speed), Description = nameof(Texts.FlowSpeedDescription), ResourceType = typeof(Texts))]
         [AnimationSlider("F0", "px/s", 0, 2000)]
         public Animation FlowSpeed { get; } = new Animation(600, 0, 100000);
 
-        [Display(GroupName = "流れ", Name = "風の強さ", Description = "物体が風の速さに近づくまでの早さ\n大きいほどすぐに風に乗ります")]
+        [Display(GroupName = nameof(Texts.Flow), Name = nameof(Texts.WindStrength), Description = nameof(Texts.WindStrengthDescription), ResourceType = typeof(Texts))]
         [AnimationSlider("F1", "", 0, 20)]
         [ShowPropertyEditorWhen(nameof(Kind), FlowKind.Wind)]
         public Animation Strength { get; } = new Animation(3, 0, 1000);
 
-        [Display(GroupName = "流れ", Name = "乱れ", Description = "風の向きと強さの揺らぎ")]
+        [Display(GroupName = nameof(Texts.Flow), Name = nameof(Texts.Turbulence), Description = nameof(Texts.TurbulenceDescription), ResourceType = typeof(Texts))]
         [AnimationSlider("F0", "%", 0, 100)]
         [ShowPropertyEditorWhen(nameof(Kind), FlowKind.Wind)]
         public Animation Turbulence { get; } = new Animation(30, 0, 100);
 
-        [Display(GroupName = "流れ", Name = "浮力", Description = "沈んでいる部分にかかる浮き上がる力\n100%で重力とつり合い、それより大きいと浮きます")]
+        [Display(GroupName = nameof(Texts.Flow), Name = nameof(Texts.Buoyancy), Description = nameof(Texts.BuoyancyDescription), ResourceType = typeof(Texts))]
         [AnimationSlider("F0", "%", 0, 300)]
         [ShowPropertyEditorWhen(nameof(Kind), FlowKind.Water)]
         public Animation Buoyancy { get; } = new Animation(150, 0, 10000);
 
-        [Display(GroupName = "流れ", Name = "水の抵抗", Description = "水の中での動きにくさ")]
+        [Display(GroupName = nameof(Texts.Flow), Name = nameof(Texts.WaterResistance), Description = nameof(Texts.WaterResistanceDescription), ResourceType = typeof(Texts))]
         [AnimationSlider("F1", "", 0, 10)]
         [ShowPropertyEditorWhen(nameof(Kind), FlowKind.Water)]
         public Animation Drag { get; } = new Animation(2, 0, 1000);
+
+        public double WorldId
+        {
+            get => worldId;
+            set
+            {
+                worldId = value;
+                if (value != 0 && world.Length == 0) world = ((int)value).ToString();
+            }
+        }
+        double worldId;
 
         public string AreaName => string.Empty;
 
         public AreaDefinition CreateDefinition()
         {
-            return new AreaDefinition(Kind == FlowKind.Water ? AreaKind.Water : AreaKind.Wind, TriggerAction.Vanish, TargetName, false);
+            return new AreaDefinition(Kind == FlowKind.Water ? AreaKind.Water : AreaKind.Wind, Core.World.TriggerAction.Vanish, TargetName, false);
         }
 
         public AreaParameters GetParameters(int frame, int length, int fps)

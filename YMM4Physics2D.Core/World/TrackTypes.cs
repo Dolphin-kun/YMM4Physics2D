@@ -1,5 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.Numerics;
+﻿using System.Numerics;
 using System.Runtime.CompilerServices;
 using YMM4Physics2D.Core.Bodies;
 using YMM4Physics2D.Core.Shapes;
@@ -8,10 +7,7 @@ namespace YMM4Physics2D.Core.World
 {
     public enum ShapeUpdateMode
     {
-        [Display(Name = "初回のみ", Description = "最初に取得した画像から当たり判定を作ります\n軽量です")]
         Once,
-
-        [Display(Name = "毎フレーム", Description = "毎フレーム画像を読み取り、形が変わったら当たり判定を作り直します\nアイテム数が多いと重くなります")]
         EveryFrame,
     }
 
@@ -58,7 +54,8 @@ namespace YMM4Physics2D.Core.World
 
     public readonly record struct TrackSettings(BodyType BodyType, bool IsSeparate, string Name, AreaDefinition? Area = null, int FluidResolution = 0, float CollisionMargin = 0f);
 
-    public readonly record struct PartPose(Vector2 Position, float Rotation, float Opacity = 1f);
+    public readonly record struct PartPose(Vector2 Position, float Rotation, float Opacity = 1f, Vector2 Velocity = default, float AngularVelocity = 0f);
+
 
     public sealed class TrackUpdate
     {

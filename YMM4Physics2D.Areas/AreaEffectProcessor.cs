@@ -13,7 +13,7 @@ namespace YMM4Physics2D.Areas
     internal interface IAreaEffect : INotifyPropertyChanged
     {
         Guid? SceneId { get; set; }
-        double WorldId { get; }
+        string World { get; }
         string AreaName { get; }
         bool ShowArea { get; }
         AreaDefinition CreateDefinition();
@@ -28,9 +28,8 @@ namespace YMM4Physics2D.Areas
         private readonly AreaParameterProvider parameterProvider;
         private readonly Func<TrackSettings> settingsProvider;
         private ID2D1Image? input;
-        private bool errorLogged;
 
-        public ID2D1Image Output => input ?? throw new InvalidOperationException("入力画像が設定されていません");
+        public ID2D1Image Output => input!;
 
         public AreaEffectProcessor(IGraphicsDevicesAndContext devices, IAreaEffect item)
         {
@@ -56,11 +55,6 @@ namespace YMM4Physics2D.Areas
             }
             catch (Exception exception) when (exception is not OutOfMemoryException)
             {
-                if (!errorLogged)
-                {
-                    errorLogged = true;
-                    Log.Default.Write("物理エリアの処理中にエラーが発生しました", exception);
-                }
             }
 
             return item.ShowArea ? drawDescription : drawDescription with { Opacity = 0 };
@@ -75,7 +69,7 @@ namespace YMM4Physics2D.Areas
             controller.Update(devices.DeviceContext, image, new AreaInput
             {
                 SceneId = effectDescription.SceneId,
-                WorldId = (int)item.WorldId,
+                World = item.World,
                 TimelineFrame = effectDescription.TimelinePosition.Frame,
                 LocalFrame = itemFrame,
                 Length = length,

@@ -10,7 +10,7 @@ namespace YMM4Physics2D.Core.Controllers
     public sealed class ControllerInput
     {
         public Guid SceneId { get; init; }
-        public int WorldId { get; init; }
+        public string World { get; init; } = string.Empty;
         public WorldParameters WorldParameters { get; init; }
         public int TimelineFrame { get; init; }
         public int LocalFrame { get; init; }
@@ -34,6 +34,9 @@ namespace YMM4Physics2D.Core.Controllers
         public float FluidGloss { get; init; } = 1f;
         public InterpolationMode InterpolationMode { get; init; } = InterpolationMode.Linear;
         public string Name { get; init; } = string.Empty;
+        public IPartEffectChain? PartEffects { get; init; }
+        public float MotionBlurDuration { get; init; }
+        public int MotionBlurSamples { get; init; } = 1;
     }
 
     public sealed partial class RigidBodyController(object owner) : IDisposable
@@ -63,11 +66,12 @@ namespace YMM4Physics2D.Core.Controllers
         private int observedFrame = int.MinValue;
         private ID2D1Image? observedInput;
         private long observedTimestamp;
-        private (Guid SceneId, int WorldId) worldKey;
+        private (Guid SceneId, string World) worldKey;
         private (int GroupIndex, int InputIndex) trackIndex;
 
         private ID2D1Image? lastInput;
         private RawRectF lastBounds;
+        private int lastShapeFrame = int.MinValue;
         private bool shapeDirty = true;
 
         private ShapeVersion? maskShape;
@@ -80,6 +84,7 @@ namespace YMM4Physics2D.Core.Controllers
         private RawRectF[] atlasCells = [];
         private ShapeVersion? atlasShape;
         private ID2D1Image? atlasInput;
+        private ID2D1Image? atlasCandidate;
         private bool atlasUnavailable;
 
         private ID2D1ImageBrush? brush;
@@ -135,7 +140,10 @@ namespace YMM4Physics2D.Core.Controllers
 
         private bool UpdateCore(ID2D1DeviceContext context, ID2D1Image input, ControllerInput data)
         {
-            bool isLast = data.InputIndex >= data.InputCount - 1;
+            partEffects = data.PartEffects;
+            blurDuration = data.MotionBlurDuration;
+            blurSamples = data.MotionBlurSamples;
+            blurFps = Math.Max(1, data.WorldParameters.Fps);
 
             if (world == null && PhysicsManager.IsUiThread) isObserver = true;
             if (isObserver) return UpdateObserver(context, input, data);
@@ -151,7 +159,7 @@ namespace YMM4Physics2D.Core.Controllers
             {
                 PhysicsManager.SetLastUpdate(data.SceneId, currentWorld, currentTrack, true);
                 bool updated = UpdateSecondary(context, input, data, currentWorld, currentTrack);
-                if (isLast) FlushDeferred(currentWorld, data.GroupIndex, data.TimelineFrame);
+                if (IsLastInPass(currentWorld, data)) FlushDeferred(currentWorld, data.GroupIndex, data.TimelineFrame);
                 return updated;
             }
             PhysicsManager.SetLastUpdate(data.SceneId, currentWorld, currentTrack, false);
@@ -178,6 +186,7 @@ namespace YMM4Physics2D.Core.Controllers
                 Name = data.Name,
             }, this);
 
+            bool isLast = IsLastInPass(currentWorld, data);
             if (!isLast && currentWorld.NeedsSimulation(currentTrack, this, data.TimelineFrame))
             {
                 Defer(context, input, data);
@@ -210,6 +219,7 @@ namespace YMM4Physics2D.Core.Controllers
 
             if (!currentWorld.TryGetLatestResult(currentTrack, data.TimelineFrame, result, SecondaryMaxSteps)) return hasOutput;
 
+            resultFrame = data.TimelineFrame;
             SetOutput(context, Compose(context, input, data.InterpolationMode));
             hasOutput = true;
             return true;
@@ -217,7 +227,7 @@ namespace YMM4Physics2D.Core.Controllers
 
         private bool UpdateObserver(ID2D1DeviceContext context, ID2D1Image input, ControllerInput data)
         {
-            var newWorldKey = (data.SceneId, data.WorldId);
+            var newWorldKey = (data.SceneId, data.World);
             var newTrackIndex = (data.GroupIndex, data.InputIndex);
             if (world == null || track == null || worldKey != newWorldKey || trackIndex != newTrackIndex)
             {
@@ -229,7 +239,7 @@ namespace YMM4Physics2D.Core.Controllers
                 trackIndex = newTrackIndex;
                 observedFrame = int.MinValue;
 
-                if (PhysicsManager.TryAttachObserver(data.SceneId, data.WorldId, new TrackKey(owner, data.GroupIndex, data.InputIndex), this) is not { } attached) return false;
+                if (PhysicsManager.TryAttachObserver(data.SceneId, data.World, new TrackKey(owner, data.GroupIndex, data.InputIndex), this) is not { } attached) return false;
                 (world, track) = attached;
             }
 
@@ -244,6 +254,7 @@ namespace YMM4Physics2D.Core.Controllers
 
             if (!world.TryGetLatestResult(track, data.TimelineFrame, result, 0)) return hasOutput;
 
+            resultFrame = data.TimelineFrame;
             SetOutput(context, Compose(context, input, data.InterpolationMode));
             hasOutput = true;
             observedFrame = data.TimelineFrame;
@@ -268,13 +279,20 @@ namespace YMM4Physics2D.Core.Controllers
             }
         }
 
+        private bool IsLastInPass(PhysicsWorld currentWorld, ControllerInput data)
+        {
+            if (data.InputIndex >= data.InputCount - 1) return true;
+            return !currentWorld.IsLikelyVisible(new TrackKey(owner, data.GroupIndex, data.InputIndex + 1), data.TimelineFrame);
+        }
+
         private void Defer(ID2D1DeviceContext context, ID2D1Image input, ControllerInput data)
         {
             ReleaseDeferred();
             lock (deferredLock)
             {
+                input.AddRef();
                 deferredContext = context;
-                deferredInput = input.QueryInterface<ID2D1Image>();
+                deferredInput = input;
             }
             deferredFrame = data.TimelineFrame;
             deferredInterpolationMode = data.InterpolationMode;
@@ -341,7 +359,7 @@ namespace YMM4Physics2D.Core.Controllers
             }
             if (disposeRequested || context == null || input == null)
             {
-                input?.Dispose();
+                input?.Release();
                 return;
             }
 
@@ -351,7 +369,7 @@ namespace YMM4Physics2D.Core.Controllers
             }
             finally
             {
-                input.Dispose();
+                input.Release();
             }
         }
 
@@ -364,7 +382,8 @@ namespace YMM4Physics2D.Core.Controllers
                 deferredInput = null;
                 deferredContext = null;
             }
-            input?.Dispose();
+            input?.Release();
+
         }
 
         private bool Render(ID2D1DeviceContext context, ID2D1Image input, int frame, InterpolationMode interpolationMode)
@@ -378,10 +397,12 @@ namespace YMM4Physics2D.Core.Controllers
                 return false;
             }
 
+            resultFrame = frame;
             SetOutput(context, Compose(context, input, interpolationMode));
             hasOutput = true;
             return true;
         }
+
 
         private void SetOutput(ID2D1DeviceContext context, ID2D1Image image)
         {
@@ -395,7 +416,7 @@ namespace YMM4Physics2D.Core.Controllers
 
         private (PhysicsWorld World, BodyTrack Track) EnsureTrack(ControllerInput data)
         {
-            var newWorldKey = (data.SceneId, data.WorldId);
+            var newWorldKey = (data.SceneId, data.World);
             var newTrackIndex = (data.GroupIndex, data.InputIndex);
 
             if (world != null && track != null && worldKey == newWorldKey && trackIndex == newTrackIndex)
@@ -408,7 +429,7 @@ namespace YMM4Physics2D.Core.Controllers
                 world.Detach(track, this, remove: worldKey != newWorldKey);
             }
 
-            var (newWorld, newTrack) = PhysicsManager.Attach(data.SceneId, data.WorldId, new TrackKey(owner, data.GroupIndex, data.InputIndex), this);
+            var (newWorld, newTrack) = PhysicsManager.Attach(data.SceneId, data.World, new TrackKey(owner, data.GroupIndex, data.InputIndex), this);
             world = newWorld;
             track = newTrack;
             worldKey = newWorldKey;
@@ -426,6 +447,9 @@ namespace YMM4Physics2D.Core.Controllers
             bool hasShape = currentWorld.HasShape(currentTrack);
             if (!everyFrame && !data.IsPaused && hasShape && !shapeDirty && data.LocalFrame != 0) return null;
 
+            bool frameChanged = data.TimelineFrame != lastShapeFrame;
+            lastShapeFrame = data.TimelineFrame;
+
             var bounds = context.GetImageLocalBounds(input);
             bool inputChanged = !ReferenceEquals(input, lastInput);
             bool boundsChanged = !bounds.Equals(lastBounds);
@@ -437,6 +461,18 @@ namespace YMM4Physics2D.Core.Controllers
                 || !hasShape
                 || (everyFrame && !IsInputCacheable(input));
             if (!needed) return null;
+
+            if (!everyFrame
+                && hasShape
+                && !shapeDirty
+                && IsBoundsNear(bounds, lastBounds)
+                && data.LocalFrame != 0
+                && frameChanged)
+            {
+                lastInput = input;
+                lastBounds = bounds;
+                return null;
+            }
 
             replaced = shapeDirty || (data.IsPaused && (inputChanged || boundsChanged));
 
@@ -452,6 +488,11 @@ namespace YMM4Physics2D.Core.Controllers
                 ?? ShapeAnalyzer.Analyze(reader.Mask, reader.Width, reader.Height, reader.Origin, reader.PixelSize, data.SimplifyTolerance, hash);
         }
 
+        private static bool IsBoundsNear(RawRectF a, RawRectF b)
+        {
+            return MathF.Abs(a.Left - b.Left) <= 1f && MathF.Abs(a.Top - b.Top) <= 1f && MathF.Abs(a.Right - b.Right) <= 1f && MathF.Abs(a.Bottom - b.Bottom) <= 1f;
+        }
+
         private ID2D1Image Compose(ID2D1DeviceContext context, ID2D1Image input, InterpolationMode interpolationMode)
         {
             if (result.FluidShape != null)
@@ -460,6 +501,11 @@ namespace YMM4Physics2D.Core.Controllers
                 return commandList!;
             }
 
+            if (UsesPartRendering)
+            {
+                DrawParts(context, input, interpolationMode);
+                return commandList!;
+            }
 
             if (result.IsSeparate || result.Poses.Count != 1 || result.JointLines.Count > 0 || result.Poses[0].Opacity < 1f)
             {
@@ -688,6 +734,12 @@ namespace YMM4Physics2D.Core.Controllers
             {
                 return atlas != null && !atlasUnavailable;
             }
+            if (!ReferenceEquals(atlasCandidate, input))
+            {
+                atlasCandidate = input;
+                return false;
+            }
+
 
             atlas?.Dispose();
             atlas = null;
@@ -860,6 +912,8 @@ namespace YMM4Physics2D.Core.Controllers
 
             DisposeMasks();
             DisposeFluid();
+            DisposeParts();
+
             atlas?.Dispose();
             atlas = null;
             brush?.Dispose();

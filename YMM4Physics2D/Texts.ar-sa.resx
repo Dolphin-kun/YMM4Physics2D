@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+<data name="CurrentCulture" xml:space="preserve"><value>ar-sa</value></data>
+<data name="PluginName" xml:space="preserve"><value>الفيزياء</value></data>
+<data name="PluginCategory" xml:space="preserve"><value>الفيزياء</value></data>
+<data name="LabelFormat" xml:space="preserve"><value>{0} ({1})</value></data>
+<data name="Seconds" xml:space="preserve"><value>ث</value></data>
+<data name="TimesPerSecond" xml:space="preserve"><value>مرة/ث</value></data>
+<data name="Times" xml:space="preserve"><value>مرة</value></data>
+<data name="PhysicsArea" xml:space="preserve"><value>منطقة فيزيائية</value></data>
+<data name="PhysicsTrigger" xml:space="preserve"><value>مشغّل فيزيائي</value></data>
+<data name="TriggerReaction" xml:space="preserve"><value>التفاعل مع المشغّل</value></data>
+<data name="PhysicsJoint" xml:space="preserve"><value>مفصل فيزيائي</value></data>
+<data name="World" xml:space="preserve"><value>العالم</value></data>
+<data name="Kind" xml:space="preserve"><value>النوع</value></data>
+<data name="Target" xml:space="preserve"><value>الهدف</value></data>
+<data name="ObjectName" xml:space="preserve"><value>اسم الكائن</value></data>
+<data name="TriggerName" xml:space="preserve"><value>اسم المشغّل</value></data>
+<data name="Layer" xml:space="preserve"><value>الطبقة</value></data>
+<data name="ShowRange" xml:space="preserve"><value>إظهار النطاق</value></data>
+<data name="ShowRangeDescription" xml:space="preserve"><value>عند الإيقاف، لا يُعرض هذا العنصر نفسه</value></data>
+<data name="Direction" xml:space="preserve"><value>الاتجاه</value></data>
+<data name="DirectionDescription" xml:space="preserve"><value>0° لليمين، 90° للأسفل، 180° لليسار، 270° للأعلى</value></data>
+<data name="Wind" xml:space="preserve"><value>رياح</value></data>
+<data name="WindDescription" xml:space="preserve"><value>يدفع الأجسام داخل النطاق في اتجاه التدفق</value></data>
+<data name="Water" xml:space="preserve"><value>ماء</value></data>
+<data name="WaterDescription" xml:space="preserve"><value>تتعرض الأجسام داخل النطاق للطفو ومقاومة الماء وتنجرف مع التدفق</value></data>
+<data name="Trigger" xml:space="preserve"><value>مشغّل</value></data>
+<data name="TriggerDescription" xml:space="preserve"><value>يعمل عندما يلمس جسم النطاق</value></data>
+<data name="Vanish" xml:space="preserve"><value>يختفي</value></data>
+<data name="VanishDescription" xml:space="preserve"><value>يصبح الجسم الملامس قابلًا للاختراق ويتلاشى</value></data>
+<data name="Stop" xml:space="preserve"><value>يتوقف</value></data>
+<data name="StopDescription" xml:space="preserve"><value>يُثبَّت الجسم الملامس في مكانه</value></data>
+<data name="Launch" xml:space="preserve"><value>يقذف</value></data>
+<data name="LaunchDescription" xml:space="preserve"><value>يقذف الجسم الملامس بالاتجاه والسرعة المحددين</value></data>
+<data name="Warp" xml:space="preserve"><value>انتقال</value></data>
+<data name="WarpDescription" xml:space="preserve"><value>ينقل الجسم الملامس إلى الموضع المحدد</value></data>
+<data name="AreaWorldDescription" xml:space="preserve"><value>يؤثر في تأثيرات الفيزياء في العالم نفسه</value></data>
+<data name="AreaKindDescription" xml:space="preserve"><value>يجعل نطاق هذا العنصر منطقة رياح أو ماء</value></data>
+<data name="AreaTargetDescription" xml:space="preserve"><value>اسم كائن الأجسام المتأثرة. اتركه فارغًا لكل الأجسام؛ والاسم المنتهي بـ / مثل "شكل/" يؤثر في كل الأسماء التي تبدأ بـ "شكل/"</value></data>
+<data name="Flow" xml:space="preserve"><value>التدفق</value></data>
+<data name="Speed" xml:space="preserve"><value>السرعة</value></data>
+<data name="FlowSpeedDescription" xml:space="preserve"><value>سرعة التدفق</value></data>
+<data name="WindStrength" xml:space="preserve"><value>قوة الرياح</value></data>
+<data name="WindStrengthDescription" xml:space="preserve"><value>مدى سرعة وصول الأجسام إلى سرعة الرياح</value></data>
+<data name="Turbulence" xml:space="preserve"><value>الاضطراب</value></data>
+<data name="TurbulenceDescription" xml:space="preserve"><value>تذبذب اتجاه الرياح وقوتها</value></data>
+<data name="Buoyancy" xml:space="preserve"><value>الطفو</value></data>
+<data name="BuoyancyDescription" xml:space="preserve"><value>قوة رافعة على الجزء المغمور. عند 100% تتوازن مع الجاذبية</value></data>
+<data name="WaterResistance" xml:space="preserve"><value>مقاومة الماء</value></data>
+<data name="WaterResistanceDescription" xml:space="preserve"><value>صعوبة الحركة في الماء</value></data>
+<data name="TriggerWorldDescription" xml:space="preserve"><value>يتفاعل مع تأثيرات الفيزياء في العالم نفسه</value></data>
+<data name="TriggerNameDescription" xml:space="preserve"><value>الاسم المستخدم لتحديد هذا المشغّل في تأثير التفاعل مع المشغّل</value></data>
+<data name="TriggerTargetDescription" xml:space="preserve"><value>اسم كائن الأجسام التي يتفاعل معها. اتركه فارغًا لكل الأجسام؛ والاسم المنتهي بـ / مثل "شكل/" يتفاعل مع كل الأسماء التي تبدأ بـ "شكل/"</value></data>
+<data name="Action" xml:space="preserve"><value>الإجراء</value></data>
+<data name="OnTouch" xml:space="preserve"><value>عند اللمس</value></data>
+<data name="OnTouchDescription" xml:space="preserve"><value>ما يحدث عندما يلمس جسم نطاق هذا العنصر</value></data>
+<data name="FadeTime" xml:space="preserve"><value>مدة التلاشي</value></data>
+<data name="FadeTimeDescription" xml:space="preserve"><value>المدة من بدء التلاشي حتى الاختفاء</value></data>
+<data name="LaunchDirection" xml:space="preserve"><value>اتجاه القذف</value></data>
+<data name="LaunchSpeed" xml:space="preserve"><value>سرعة القذف</value></data>
+<data name="LaunchSpeedDescription" xml:space="preserve"><value>سرعة القذف</value></data>
+<data name="WarpX" xml:space="preserve"><value>وجهة الانتقال X</value></data>
+<data name="WarpY" xml:space="preserve"><value>وجهة الانتقال Y</value></data>
+<data name="WarpPositionDescription" xml:space="preserve"><value>موضع الوجهة بالنسبة إلى مركز هذا العنصر</value></data>
+<data name="KeepVelocity" xml:space="preserve"><value>الحفاظ على السرعة</value></data>
+<data name="KeepVelocityDescription" xml:space="preserve"><value>عند القذف تُضاف إلى السرعة الحالية، وعند الانتقال يستمر بالسرعة الحالية</value></data>
+<data name="Appear" xml:space="preserve"><value>يظهر</value></data>
+<data name="AppearDescription" xml:space="preserve"><value>يبقى مخفيًا حتى يعمل المشغّل ثم يظهر</value></data>
+<data name="Disappear" xml:space="preserve"><value>يختفي</value></data>
+<data name="DisappearDescription" xml:space="preserve"><value>يختفي عندما يعمل المشغّل</value></data>
+<data name="ReactionWorldDescription" xml:space="preserve"><value>العالم الذي وُضع فيه المشغّل</value></data>
+<data name="ReactionTriggerNameDescription" xml:space="preserve"><value>اسم المشغّل في تأثير المشغّل الفيزيائي</value></data>
+<data name="Reaction" xml:space="preserve"><value>التفاعل</value></data>
+<data name="ReactionDescription" xml:space="preserve"><value>كيف يتغير هذا العنصر عندما يعمل المشغّل</value></data>
+<data name="Delay" xml:space="preserve"><value>التأخير</value></data>
+<data name="DelayDescription" xml:space="preserve"><value>المدة من عمل المشغّل حتى بدء التغيّر</value></data>
+<data name="Fade" xml:space="preserve"><value>التلاشي</value></data>
+<data name="FadeDescription" xml:space="preserve"><value>مدة التغيّر</value></data>
+<data name="Dynamic" xml:space="preserve"><value>ديناميكي</value></data>
+<data name="DynamicDescription" xml:space="preserve"><value>يتأثر بالفيزياء ويتحرك ويدور بفعل القوى والتصادمات</value></data>
+<data name="Static" xml:space="preserve"><value>ثابت</value></data>
+<data name="StaticDescription" xml:space="preserve"><value>لا يتأثر بالفيزياء، ويمكن تحريك الموضع والدوران بالرسوم المتحركة</value></data>
+<data name="Liquid" xml:space="preserve"><value>سائل</value></data>
+<data name="LiquidDescription" xml:space="preserve"><value>يتشوه الشكل نفسه فينضغط ويسيل</value></data>
+<data name="Rope" xml:space="preserve"><value>حبل</value></data>
+<data name="RopeDescription" xml:space="preserve"><value>يربطهما بحيث لا يبتعدان أكثر من الطول، ويمكنهما الاقتراب بحرية</value></data>
+<data name="Rod" xml:space="preserve"><value>قضيب</value></data>
+<data name="RodDescription" xml:space="preserve"><value>يحافظ على مسافة ثابتة بين نقطتي الربط</value></data>
+<data name="Spring" xml:space="preserve"><value>نابض</value></data>
+<data name="SpringDescription" xml:space="preserve"><value>يتمدد وينكمش محاولًا العودة إلى طوله</value></data>
+<data name="Hinge" xml:space="preserve"><value>مفصلة</value></data>
+<data name="HingeDescription" xml:space="preserve"><value>يربط نقطتي الربط معًا ويسمح بالدوران حول تلك النقطة</value></data>
+<data name="Weld" xml:space="preserve"><value>تثبيت</value></data>
+<data name="WeldDescription" xml:space="preserve"><value>يربط نقطتي الربط معًا ويثبت الاتجاه أيضًا</value></data>
+<data name="PointInAir" xml:space="preserve"><value>نقطة في الهواء</value></data>
+<data name="PointInAirDescription" xml:space="preserve"><value>يربط بنقطة ثابتة في الهواء بالنسبة إلى موضع وضع هذا العنصر</value></data>
+<data name="ByLayer" xml:space="preserve"><value>حسب الطبقة</value></data>
+<data name="ByLayerDescription" xml:space="preserve"><value>يربط بالعنصر الموجود في الطبقة المحددة. يحتاج ذلك العنصر أيضًا إلى تأثير الفيزياء</value></data>
+<data name="ByObjectName" xml:space="preserve"><value>حسب اسم الكائن</value></data>
+<data name="ByObjectNameDescription" xml:space="preserve"><value>يربط بالعنصر الذي يطابق اسم كائن تأثير الفيزياء الخاص به</value></data>
+<data name="PreviousItem" xml:space="preserve"><value>الحرف/العنصر السابق</value></data>
+<data name="PreviousItemDescription" xml:space="preserve"><value>في النص المقسّم حسب الحروف أو التحكم الجماعي، يربط بالحرف أو العنصر السابق كالسلسلة</value></data>
+<data name="PreviousCharacter" xml:space="preserve"><value>الحرف السابق</value></data>
+<data name="LayerNumber" xml:space="preserve"><value>الطبقة {0}</value></data>
+<data name="ObjectNameNotSet" xml:space="preserve"><value>لم يُعيَّن اسم كائن</value></data>
+<data name="Once" xml:space="preserve"><value>مرة واحدة</value></data>
+<data name="OnceDescription" xml:space="preserve"><value>ينشئ شكل التصادم من أول صورة</value></data>
+<data name="EveryFrame" xml:space="preserve"><value>كل إطار</value></data>
+<data name="EveryFrameDescription" xml:space="preserve"><value>يقرأ الصورة في كل إطار ويعيد إنشاء شكل التصادم عند تغيّره</value></data>
+<data name="ConnectTo" xml:space="preserve"><value>الربط بـ</value></data>
+<data name="ConnectToDescription" xml:space="preserve"><value>ما يتم الربط به. أضفه إلى العنصر نفسه الذي يحمل تأثير الفيزياء</value></data>
+<data name="JointLayerDescription" xml:space="preserve"><value>رقم طبقة العنصر المراد ربطه. يحتاج ذلك العنصر أيضًا إلى تأثير الفيزياء</value></data>
+<data name="JointObjectNameDescription" xml:space="preserve"><value>اسم كائن تأثير الفيزياء المراد الربط به</value></data>
+<data name="Connection" xml:space="preserve"><value>طريقة الربط</value></data>
+<data name="Length" xml:space="preserve"><value>الطول</value></data>
+<data name="LengthDescription" xml:space="preserve"><value>طول الحبل أو القضيب أو النابض. عند 0 تُستخدم المسافة بين نقطتي الربط عند الوضع</value></data>
+<data name="SpringStiffness" xml:space="preserve"><value>صلابة النابض</value></data>
+<data name="SpringStiffnessDescription" xml:space="preserve"><value>عدد الاهتزازات في الثانية</value></data>
+<data name="SpringDamping" xml:space="preserve"><value>تخميد النابض</value></data>
+<data name="SpringDampingDescription" xml:space="preserve"><value>مدى سرعة هدوء الاهتزاز. عند 1 يتوقف دون اهتزاز</value></data>
+<data name="CollideConnected" xml:space="preserve"><value>التصادم مع المرتبط</value></data>
+<data name="CollideConnectedDescription" xml:space="preserve"><value>عند الإيقاف، لا يتصادم مع ما هو مرتبط به</value></data>
+<data name="AnchorPosition" xml:space="preserve"><value>موضع الربط</value></data>
+<data name="SelfAnchorX" xml:space="preserve"><value>هذا الجانب X</value></data>
+<data name="SelfAnchorY" xml:space="preserve"><value>هذا الجانب Y</value></data>
+<data name="SelfAnchorDescription" xml:space="preserve"><value>موضع الربط بالنسبة إلى مركز هذا العنصر. يمكن أيضًا سحب المقبض الدائري في المعاينة</value></data>
+<data name="OtherAnchorX" xml:space="preserve"><value>الجانب الآخر X</value></data>
+<data name="OtherAnchorY" xml:space="preserve"><value>الجانب الآخر Y</value></data>
+<data name="OtherAnchorDescription" xml:space="preserve"><value>الموضع بالنسبة إلى مركز العنصر الآخر (وللنقطة في الهواء بالنسبة إلى موضع وضع هذا العنصر). يمكن أيضًا سحب المقبض المربع في المعاينة</value></data>
+<data name="Display" xml:space="preserve"><value>العرض</value></data>
+<data name="LineWidth" xml:space="preserve"><value>سُمك الخط</value></data>
+<data name="LineWidthDescription" xml:space="preserve"><value>سُمك الخط بين نقطتي الربط. عند 0 لا يُعرض الخط</value></data>
+<data name="LineColor" xml:space="preserve"><value>لون الخط</value></data>
+<data name="LineColorDescription" xml:space="preserve"><value>لون الخط بين نقطتي الربط</value></data>
+<data name="SelectFromUsedNames" xml:space="preserve"><value>الاختيار من الأسماء المستخدمة</value></data>
+<data name="OpenWorldSettings" xml:space="preserve"><value>فتح إعدادات العالم</value></data>
+<data name="NoTriggerNames" xml:space="preserve"><value>لا يوجد مشغّل فيزيائي له اسم</value></data>
+<data name="NoWorldNames" xml:space="preserve"><value>لا يوجد عالم له اسم</value></data>
+<data name="NoObjectNames" xml:space="preserve"><value>لا يوجد تأثير فيزياء له اسم كائن</value></data>
+<data name="StartsWithAll" xml:space="preserve"><value>كل ما يبدأ بـ «{0}»</value></data>
+<data name="PhysicsWorldDescription" xml:space="preserve"><value>تُحاكى عناصر العالم نفسه معًا</value></data>
+<data name="PhysicsObjectNameDescription" xml:space="preserve"><value>الاسم المستخدم لتحديد هذا الجسم في المفصل الفيزيائي أو المنطقة الفيزيائية</value></data>
+<data name="BodyKindDescription" xml:space="preserve"><value>نوع السلوك الفيزيائي</value></data>
+<data name="Mass" xml:space="preserve"><value>الكتلة</value></data>
+<data name="MassDescription" xml:space="preserve"><value>يصعب على الأجسام الخفيفة دفع الأجسام الثقيلة</value></data>
+<data name="Restitution" xml:space="preserve"><value>معامل الارتداد</value></data>
+<data name="RestitutionDescription" xml:space="preserve"><value>مدى الارتداد عند الاصطدام</value></data>
+<data name="Friction" xml:space="preserve"><value>معامل الاحتكاك</value></data>
+<data name="FrictionDescription" xml:space="preserve"><value>مدى مقاومة الانزلاق عند التلامس</value></data>
+<data name="LinearDamping" xml:space="preserve"><value>مقاومة الهواء (الحركة)</value></data>
+<data name="LinearDampingDescription" xml:space="preserve"><value>معدل تناقص سرعة الحركة تلقائيًا</value></data>
+<data name="AngularDamping" xml:space="preserve"><value>مقاومة الهواء (الدوران)</value></data>
+<data name="AngularDampingDescription" xml:space="preserve"><value>معدل توقف الدوران تلقائيًا</value></data>
+<data name="Viscosity" xml:space="preserve"><value>اللزوجة</value></data>
+<data name="ViscosityDescription" xml:space="preserve"><value>مدى كثافته وبطء سيلانه</value></data>
+<data name="Cohesion" xml:space="preserve"><value>التماسك</value></data>
+<data name="CohesionDescription" xml:space="preserve"><value>قوة تجاذب الجسيمات لتكوين قطرات مستديرة</value></data>
+<data name="Smoothness" xml:space="preserve"><value>النعومة</value></data>
+<data name="SmoothnessDescription" xml:space="preserve"><value>مدى نعومة مظهر اتصال الجسيمات</value></data>
+<data name="Gloss" xml:space="preserve"><value>اللمعان</value></data>
+<data name="GlossDescription" xml:space="preserve"><value>شدة الضوء المنعكس على سطح السائل</value></data>
+<data name="Drying" xml:space="preserve"><value>الجفاف</value></data>
+<data name="DryingDescription" xml:space="preserve"><value>سرعة اختفاء الأجزاء الرقيقة المنتشرة على الأرض. عند 0% لا تختفي</value></data>
+<data name="Resolution" xml:space="preserve"><value>الدقة</value></data>
+<data name="ResolutionDescription" xml:space="preserve"><value>العدد التقريبي لجسيمات السائل. كلما زاد كان أبطأ</value></data>
+<data name="Attraction" xml:space="preserve"><value>الجذب</value></data>
+<data name="AttractionDescription" xml:space="preserve"><value>عند التشغيل، يجذب العناصر الأخرى أو يبعدها</value></data>
+<data name="AttractionStrength" xml:space="preserve"><value>قوة الجذب</value></data>
+<data name="AttractionStrengthDescription" xml:space="preserve"><value>قوة جذب العناصر الأخرى نحو هذا العنصر. القيمة السالبة تبعدها</value></data>
+<data name="AttractionRange" xml:space="preserve"><value>نطاق الجذب</value></data>
+<data name="AttractionRangeDescription" xml:space="preserve"><value>المسافة التي يصل إليها الجذب. عند 0 تكون القوة ثابتة مهما كانت المسافة</value></data>
+<data name="Collision" xml:space="preserve"><value>التصادم</value></data>
+<data name="Simplify" xml:space="preserve"><value>تبسيط الشكل</value></data>
+<data name="SimplifyDescription" xml:space="preserve"><value>مقدار تبسيط المحيط. القيمة الأكبر أسرع لكن الشكل أخشن</value></data>
+<data name="Separate" xml:space="preserve"><value>الفصل</value></data>
+<data name="SeparateDescription" xml:space="preserve"><value>يحرّك الأجزاء غير المتصلة كأجسام منفصلة</value></data>
+<data name="Margin" xml:space="preserve"><value>الهامش</value></data>
+<data name="MarginDescription" xml:space="preserve"><value>مقدار توسيع شكل التصادم عن المظهر. القيمة السالبة تضيّقه</value></data>
+<data name="ShapeUpdate" xml:space="preserve"><value>تحديث الشكل</value></data>
+<data name="ShapeUpdateDescription" xml:space="preserve"><value>توقيت إعادة إنشاء شكل التصادم</value></data>
+<data name="MotionBlur" xml:space="preserve"><value>ضبابية الحركة</value></data>
+<data name="MotionBlurDescription" xml:space="preserve"><value>يضيف آثارًا متخلفة لكل جزء حسب سرعته</value></data>
+<data name="ShutterAngle" xml:space="preserve"><value>زاوية الغالق</value></data>
+<data name="ShutterAngleDescription" xml:space="preserve"><value>طول الأثر المتخلف. 360° تساوي إطارًا واحدًا، والقيم الأكبر تمتد إلى الإطارات السابقة</value></data>
+<data name="Samples" xml:space="preserve"><value>عدد العينات</value></data>
+<data name="SamplesDescription" xml:space="preserve"><value>عدد الآثار المتراكبة. كلما زاد كان أنعم لكن أبطأ</value></data>
+<data name="PartEffects" xml:space="preserve"><value>تأثيرات كل جزء</value></data>
+<data name="WorldSettings" xml:space="preserve"><value>إعدادات العالم</value></data>
+<data name="AddWorldTitle" xml:space="preserve"><value>إضافة عالم</value></data>
+<data name="WorldName" xml:space="preserve"><value>اسم العالم</value></data>
+<data name="Add" xml:space="preserve"><value>إضافة</value></data>
+<data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+<data name="ResetToDefault" xml:space="preserve"><value>استعادة الافتراضي</value></data>
+<data name="Close" xml:space="preserve"><value>إغلاق</value></data>
+<data name="AddWorld" xml:space="preserve"><value>إضافة عالم</value></data>
+<data name="Gravity" xml:space="preserve"><value>الجاذبية</value></data>
+<data name="Strength" xml:space="preserve"><value>القوة</value></data>
+<data name="GravityStrengthDescription" xml:space="preserve"><value>9.8 تساوي جاذبية الأرض</value></data>
+<data name="GravityDirectionDescription" xml:space="preserve"><value>0° للأسفل، 90° لليسار، 180° للأعلى</value></data>
+<data name="ScreenWalls" xml:space="preserve"><value>جدران الشاشة</value></data>
+<data name="WallDescription" xml:space="preserve"><value>يضع جدارًا عند حافة الشاشة لإبقاء الأجسام في الداخل</value></data>
+<data name="Floor" xml:space="preserve"><value>الأرضية</value></data>
+<data name="Ceiling" xml:space="preserve"><value>السقف</value></data>
+<data name="LeftWall" xml:space="preserve"><value>الجدار الأيسر</value></data>
+<data name="RightWall" xml:space="preserve"><value>الجدار الأيمن</value></data>
+<data name="Precision" xml:space="preserve"><value>دقة الحساب</value></data>
+<data name="Iterations" xml:space="preserve"><value>عدد التكرارات</value></data>
+<data name="IterationsDescription" xml:space="preserve"><value>القيم الأعلى تقلل تداخل الأجسام لكنها أبطأ</value></data>
+<data name="Stabilization" xml:space="preserve"><value>تثبيت السلوك</value></data>
+<data name="MinBounceSpeed" xml:space="preserve"><value>سرعة عدم الارتداد</value></data>
+<data name="MinBounceSpeedDescription" xml:space="preserve"><value>لا يحدث ارتداد عند الاصطدام بسرعة أقل من هذه</value></data>
+<data name="CorrectionPercent" xml:space="preserve"><value>معدل تصحيح التداخل</value></data>
+<data name="CorrectionPercentDescription" xml:space="preserve"><value>نسبة التداخل المصحَّحة في كل خطوة. القيم الكبيرة تسبب الاهتزاز</value></data>
+<data name="CorrectionSlop" xml:space="preserve"><value>التداخل المسموح</value></data>
+<data name="CorrectionSlopDescription" xml:space="preserve"><value>لا يُصحَّح التداخل الأصغر من هذا</value></data>
+<data name="ConfirmResetWorld" xml:space="preserve"><value>هل تريد استعادة إعدادات هذا العالم إلى الافتراضي؟</value></data>
+</root>

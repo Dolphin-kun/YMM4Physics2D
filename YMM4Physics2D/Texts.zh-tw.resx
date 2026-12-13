@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+<data name="CurrentCulture" xml:space="preserve"><value>zh-tw</value></data>
+<data name="PluginName" xml:space="preserve"><value>物理演算</value></data>
+<data name="PluginCategory" xml:space="preserve"><value>物理演算</value></data>
+<data name="LabelFormat" xml:space="preserve"><value>{0}({1})</value></data>
+<data name="Seconds" xml:space="preserve"><value>秒</value></data>
+<data name="TimesPerSecond" xml:space="preserve"><value>次/秒</value></data>
+<data name="Times" xml:space="preserve"><value>次</value></data>
+<data name="PhysicsArea" xml:space="preserve"><value>物理區域</value></data>
+<data name="PhysicsTrigger" xml:space="preserve"><value>物理觸發器</value></data>
+<data name="TriggerReaction" xml:space="preserve"><value>觸發連動</value></data>
+<data name="PhysicsJoint" xml:space="preserve"><value>物理關節</value></data>
+<data name="World" xml:space="preserve"><value>世界</value></data>
+<data name="Kind" xml:space="preserve"><value>類型</value></data>
+<data name="Target" xml:space="preserve"><value>對象</value></data>
+<data name="ObjectName" xml:space="preserve"><value>物件名稱</value></data>
+<data name="TriggerName" xml:space="preserve"><value>觸發器名稱</value></data>
+<data name="Layer" xml:space="preserve"><value>圖層</value></data>
+<data name="ShowRange" xml:space="preserve"><value>顯示範圍</value></data>
+<data name="ShowRangeDescription" xml:space="preserve"><value>關閉後，此項目本身將不再顯示</value></data>
+<data name="Direction" xml:space="preserve"><value>方向</value></data>
+<data name="DirectionDescription" xml:space="preserve"><value>0°為右，90°為下，180°為左，270°為上</value></data>
+<data name="Wind" xml:space="preserve"><value>風</value></data>
+<data name="WindDescription" xml:space="preserve"><value>將範圍內的物體沿流動方向推動</value></data>
+<data name="Water" xml:space="preserve"><value>水</value></data>
+<data name="WaterDescription" xml:space="preserve"><value>範圍內的物體受到浮力和水的阻力，並隨水流移動</value></data>
+<data name="Trigger" xml:space="preserve"><value>觸發器</value></data>
+<data name="TriggerDescription" xml:space="preserve"><value>物體接觸範圍時觸發</value></data>
+<data name="Vanish" xml:space="preserve"><value>消失</value></data>
+<data name="VanishDescription" xml:space="preserve"><value>接觸的物體將可穿透，並淡出消失</value></data>
+<data name="Stop" xml:space="preserve"><value>停止</value></data>
+<data name="StopDescription" xml:space="preserve"><value>接觸的物體被固定在原地</value></data>
+<data name="Launch" xml:space="preserve"><value>彈開</value></data>
+<data name="LaunchDescription" xml:space="preserve"><value>以指定的方向和速度彈飛接觸的物體</value></data>
+<data name="Warp" xml:space="preserve"><value>傳送</value></data>
+<data name="WarpDescription" xml:space="preserve"><value>將接觸的物體移動到指定位置</value></data>
+<data name="AreaWorldDescription" xml:space="preserve"><value>作用於同一世界的物理演算效果</value></data>
+<data name="AreaKindDescription" xml:space="preserve"><value>將此項目的範圍設為風或水的區域</value></data>
+<data name="AreaTargetDescription" xml:space="preserve"><value>要作用的物體的物件名稱。留空則作用於所有物體；以/結尾（如「圖形/」）則作用於所有以「圖形/」開頭的物件名稱</value></data>
+<data name="Flow" xml:space="preserve"><value>流動</value></data>
+<data name="Speed" xml:space="preserve"><value>速度</value></data>
+<data name="FlowSpeedDescription" xml:space="preserve"><value>流動的速度</value></data>
+<data name="WindStrength" xml:space="preserve"><value>風力</value></data>
+<data name="WindStrengthDescription" xml:space="preserve"><value>物體接近風速的快慢</value></data>
+<data name="Turbulence" xml:space="preserve"><value>紊亂</value></data>
+<data name="TurbulenceDescription" xml:space="preserve"><value>風向和風力的波動</value></data>
+<data name="Buoyancy" xml:space="preserve"><value>浮力</value></data>
+<data name="BuoyancyDescription" xml:space="preserve"><value>作用於浸沒部分的上浮力。100%時與重力平衡</value></data>
+<data name="WaterResistance" xml:space="preserve"><value>水的阻力</value></data>
+<data name="WaterResistanceDescription" xml:space="preserve"><value>在水中移動的難度</value></data>
+<data name="TriggerWorldDescription" xml:space="preserve"><value>回應同一世界的物理演算效果</value></data>
+<data name="TriggerNameDescription" xml:space="preserve"><value>在觸發連動效果中指定此觸發器時使用的名稱</value></data>
+<data name="TriggerTargetDescription" xml:space="preserve"><value>要回應的物體的物件名稱。留空則回應所有物體；以/結尾（如「圖形/」）則回應所有以「圖形/」開頭的物件名稱</value></data>
+<data name="Action" xml:space="preserve"><value>動作</value></data>
+<data name="OnTouch" xml:space="preserve"><value>接觸時</value></data>
+<data name="OnTouchDescription" xml:space="preserve"><value>物體接觸此項目範圍時的動作</value></data>
+<data name="FadeTime" xml:space="preserve"><value>消失時間</value></data>
+<data name="FadeTimeDescription" xml:space="preserve"><value>從開始消失到完全不可見的時間</value></data>
+<data name="LaunchDirection" xml:space="preserve"><value>彈開方向</value></data>
+<data name="LaunchSpeed" xml:space="preserve"><value>彈開速度</value></data>
+<data name="LaunchSpeedDescription" xml:space="preserve"><value>彈飛的速度</value></data>
+<data name="WarpX" xml:space="preserve"><value>傳送目標 X</value></data>
+<data name="WarpY" xml:space="preserve"><value>傳送目標 Y</value></data>
+<data name="WarpPositionDescription" xml:space="preserve"><value>以此項目中心為基準的傳送目標位置</value></data>
+<data name="KeepVelocity" xml:space="preserve"><value>保持目前速度</value></data>
+<data name="KeepVelocityDescription" xml:space="preserve"><value>彈開時疊加到目前速度上，傳送時保持目前速度繼續移動</value></data>
+<data name="Appear" xml:space="preserve"><value>出現</value></data>
+<data name="AppearDescription" xml:space="preserve"><value>在觸發器回應前隱藏，回應後出現</value></data>
+<data name="Disappear" xml:space="preserve"><value>消失</value></data>
+<data name="DisappearDescription" xml:space="preserve"><value>觸發器回應後消失</value></data>
+<data name="ReactionWorldDescription" xml:space="preserve"><value>放置觸發器的世界</value></data>
+<data name="ReactionTriggerNameDescription" xml:space="preserve"><value>物理觸發器效果的觸發器名稱</value></data>
+<data name="Reaction" xml:space="preserve"><value>反應</value></data>
+<data name="ReactionDescription" xml:space="preserve"><value>觸發器回應時此項目的變化</value></data>
+<data name="Delay" xml:space="preserve"><value>延遲</value></data>
+<data name="DelayDescription" xml:space="preserve"><value>從觸發器回應到開始變化的時間</value></data>
+<data name="Fade" xml:space="preserve"><value>淡變</value></data>
+<data name="FadeDescription" xml:space="preserve"><value>變化所用的時間</value></data>
+<data name="Dynamic" xml:space="preserve"><value>動態</value></data>
+<data name="DynamicDescription" xml:space="preserve"><value>受物理演算影響，會因力和碰撞而移動、旋轉</value></data>
+<data name="Static" xml:space="preserve"><value>靜態</value></data>
+<data name="StaticDescription" xml:space="preserve"><value>不受物理演算影響，可透過動畫移動位置和旋轉</value></data>
+<data name="Liquid" xml:space="preserve"><value>液體</value></data>
+<data name="LiquidDescription" xml:space="preserve"><value>形狀本身會變形，被壓扁或流動</value></data>
+<data name="Rope" xml:space="preserve"><value>繩</value></data>
+<data name="RopeDescription" xml:space="preserve"><value>連接後距離不會超過長度，可以自由靠近</value></data>
+<data name="Rod" xml:space="preserve"><value>桿</value></data>
+<data name="RodDescription" xml:space="preserve"><value>保持連接點之間的距離恆定</value></data>
+<data name="Spring" xml:space="preserve"><value>彈簧</value></data>
+<data name="SpringDescription" xml:space="preserve"><value>伸縮的同時試圖恢復到原長度</value></data>
+<data name="Hinge" xml:space="preserve"><value>鉸鏈</value></data>
+<data name="HingeDescription" xml:space="preserve"><value>將連接點重合連接，可繞該點旋轉</value></data>
+<data name="Weld" xml:space="preserve"><value>固定</value></data>
+<data name="WeldDescription" xml:space="preserve"><value>將連接點重合連接，並固定方向</value></data>
+<data name="PointInAir" xml:space="preserve"><value>空中的點</value></data>
+<data name="PointInAirDescription" xml:space="preserve"><value>連接到以此項目放置位置為基準的空中固定位置</value></data>
+<data name="ByLayer" xml:space="preserve"><value>依圖層指定</value></data>
+<data name="ByLayerDescription" xml:space="preserve"><value>與指定圖層上的項目連接。對方項目也需要物理演算效果</value></data>
+<data name="ByObjectName" xml:space="preserve"><value>依物件名稱指定</value></data>
+<data name="ByObjectNameDescription" xml:space="preserve"><value>與物理演算效果物件名稱一致的項目連接</value></data>
+<data name="PreviousItem" xml:space="preserve"><value>前一個字元/項目</value></data>
+<data name="PreviousItemDescription" xml:space="preserve"><value>在逐字拆分的文字或群組控制中，像鎖鏈一樣與前一個字元或項目連接</value></data>
+<data name="PreviousCharacter" xml:space="preserve"><value>前一個字元</value></data>
+<data name="LayerNumber" xml:space="preserve"><value>圖層{0}</value></data>
+<data name="ObjectNameNotSet" xml:space="preserve"><value>未設定物件名稱</value></data>
+<data name="Once" xml:space="preserve"><value>僅首次</value></data>
+<data name="OnceDescription" xml:space="preserve"><value>根據最初取得的圖像產生碰撞形狀</value></data>
+<data name="EveryFrame" xml:space="preserve"><value>每幀</value></data>
+<data name="EveryFrameDescription" xml:space="preserve"><value>每幀讀取圖像，形狀改變時重新產生碰撞形狀</value></data>
+<data name="ConnectTo" xml:space="preserve"><value>連接對象</value></data>
+<data name="ConnectToDescription" xml:space="preserve"><value>要連接的對象。請加到帶有物理演算效果的同一項目上</value></data>
+<data name="JointLayerDescription" xml:space="preserve"><value>要連接的項目的圖層編號。對方項目也需要物理演算效果</value></data>
+<data name="JointObjectNameDescription" xml:space="preserve"><value>要連接的對象的物理演算效果物件名稱</value></data>
+<data name="Connection" xml:space="preserve"><value>連接方式</value></data>
+<data name="Length" xml:space="preserve"><value>長度</value></data>
+<data name="LengthDescription" xml:space="preserve"><value>繩、桿、彈簧的長度。設為0時使用放置時連接點之間的距離</value></data>
+<data name="SpringStiffness" xml:space="preserve"><value>彈簧硬度</value></data>
+<data name="SpringStiffnessDescription" xml:space="preserve"><value>每秒振動的次數</value></data>
+<data name="SpringDamping" xml:space="preserve"><value>彈簧阻尼</value></data>
+<data name="SpringDampingDescription" xml:space="preserve"><value>晃動平息的難易度。設為1時不晃動直接停止</value></data>
+<data name="CollideConnected" xml:space="preserve"><value>與對方碰撞</value></data>
+<data name="CollideConnectedDescription" xml:space="preserve"><value>關閉後不再與連接的對象碰撞</value></data>
+<data name="AnchorPosition" xml:space="preserve"><value>連接位置</value></data>
+<data name="SelfAnchorX" xml:space="preserve"><value>自身側 X</value></data>
+<data name="SelfAnchorY" xml:space="preserve"><value>自身側 Y</value></data>
+<data name="SelfAnchorDescription" xml:space="preserve"><value>以此項目中心為基準的連接位置。也可以拖曳預覽中的圓形控制點來變更</value></data>
+<data name="OtherAnchorX" xml:space="preserve"><value>對方側 X</value></data>
+<data name="OtherAnchorY" xml:space="preserve"><value>對方側 Y</value></data>
+<data name="OtherAnchorDescription" xml:space="preserve"><value>以對方項目中心為基準的位置（空中的點則以此項目放置位置為基準）。也可以拖曳預覽中的方形控制點來變更</value></data>
+<data name="Display" xml:space="preserve"><value>顯示</value></data>
+<data name="LineWidth" xml:space="preserve"><value>線條粗細</value></data>
+<data name="LineWidthDescription" xml:space="preserve"><value>連接點之間連線的粗細。設為0時不顯示線條</value></data>
+<data name="LineColor" xml:space="preserve"><value>線條顏色</value></data>
+<data name="LineColorDescription" xml:space="preserve"><value>連接點之間連線的顏色</value></data>
+<data name="SelectFromUsedNames" xml:space="preserve"><value>從已使用的名稱中選擇</value></data>
+<data name="OpenWorldSettings" xml:space="preserve"><value>開啟世界設定</value></data>
+<data name="NoTriggerNames" xml:space="preserve"><value>沒有帶觸發器名稱的物理觸發器</value></data>
+<data name="NoWorldNames" xml:space="preserve"><value>沒有帶名稱的世界</value></data>
+<data name="NoObjectNames" xml:space="preserve"><value>沒有帶物件名稱的物理演算效果</value></data>
+<data name="StartsWithAll" xml:space="preserve"><value>所有以「{0}」開頭的</value></data>
+<data name="PhysicsWorldDescription" xml:space="preserve"><value>同一世界的項目會一起進行物理演算</value></data>
+<data name="PhysicsObjectNameDescription" xml:space="preserve"><value>在物理關節或物理區域中指定此物體時使用的名稱</value></data>
+<data name="BodyKindDescription" xml:space="preserve"><value>物理行為的類型</value></data>
+<data name="Mass" xml:space="preserve"><value>質量</value></data>
+<data name="MassDescription" xml:space="preserve"><value>重的物體不易被輕的物體推動</value></data>
+<data name="Restitution" xml:space="preserve"><value>反彈係數</value></data>
+<data name="RestitutionDescription" xml:space="preserve"><value>碰撞時反彈的難易度</value></data>
+<data name="Friction" xml:space="preserve"><value>摩擦係數</value></data>
+<data name="FrictionDescription" xml:space="preserve"><value>接觸時不易滑動的程度</value></data>
+<data name="LinearDamping" xml:space="preserve"><value>空氣阻力（移動）</value></data>
+<data name="LinearDampingDescription" xml:space="preserve"><value>移動速度自然降低的比例</value></data>
+<data name="AngularDamping" xml:space="preserve"><value>空氣阻力（旋轉）</value></data>
+<data name="AngularDampingDescription" xml:space="preserve"><value>旋轉自然停止的比例</value></data>
+<data name="Viscosity" xml:space="preserve"><value>黏稠度</value></data>
+<data name="ViscosityDescription" xml:space="preserve"><value>黏稠、不易流動的程度</value></data>
+<data name="Cohesion" xml:space="preserve"><value>凝聚性</value></data>
+<data name="CohesionDescription" xml:space="preserve"><value>顆粒相互吸引形成圓形水滴的強度</value></data>
+<data name="Smoothness" xml:space="preserve"><value>平滑度</value></data>
+<data name="SmoothnessDescription" xml:space="preserve"><value>使顆粒連接看起來平滑的程度</value></data>
+<data name="Gloss" xml:space="preserve"><value>光澤</value></data>
+<data name="GlossDescription" xml:space="preserve"><value>液體表面反射光的強度</value></data>
+<data name="Drying" xml:space="preserve"><value>乾燥速度</value></data>
+<data name="DryingDescription" xml:space="preserve"><value>在地面等處薄薄鋪開的部分消失的速度。0%時不會消失</value></data>
+<data name="Resolution" xml:space="preserve"><value>細膩度</value></data>
+<data name="ResolutionDescription" xml:space="preserve"><value>構成液體的顆粒的大致數量。越多越耗費效能</value></data>
+<data name="Attraction" xml:space="preserve"><value>吸引</value></data>
+<data name="AttractionDescription" xml:space="preserve"><value>開啟後，會吸引或推開其他項目</value></data>
+<data name="AttractionStrength" xml:space="preserve"><value>吸引力</value></data>
+<data name="AttractionStrengthDescription" xml:space="preserve"><value>將其他項目吸引向此項目的強度。負值時推開</value></data>
+<data name="AttractionRange" xml:space="preserve"><value>吸引範圍</value></data>
+<data name="AttractionRangeDescription" xml:space="preserve"><value>吸引作用的距離。設為0時與距離無關，強度恆定</value></data>
+<data name="Collision" xml:space="preserve"><value>碰撞判定</value></data>
+<data name="Simplify" xml:space="preserve"><value>形狀簡化</value></data>
+<data name="SimplifyDescription" xml:space="preserve"><value>簡化輪廓的程度。越大越輕量，但形狀越粗糙</value></data>
+<data name="Separate" xml:space="preserve"><value>分離</value></data>
+<data name="SeparateDescription" xml:space="preserve"><value>將不相連的部分作為獨立的物體移動</value></data>
+<data name="Margin" xml:space="preserve"><value>邊距</value></data>
+<data name="MarginDescription" xml:space="preserve"><value>使碰撞判定比外觀擴大的寬度。負值時縮小</value></data>
+<data name="ShapeUpdate" xml:space="preserve"><value>形狀更新</value></data>
+<data name="ShapeUpdateDescription" xml:space="preserve"><value>重新產生碰撞形狀的時機</value></data>
+<data name="MotionBlur" xml:space="preserve"><value>動態模糊</value></data>
+<data name="MotionBlurDescription" xml:space="preserve"><value>根據運動速度為每個部件加上殘影</value></data>
+<data name="ShutterAngle" xml:space="preserve"><value>快門角度</value></data>
+<data name="ShutterAngleDescription" xml:space="preserve"><value>殘影的長度。360°為1幀，大於此值時會追溯到之前的幀加上殘影</value></data>
+<data name="Samples" xml:space="preserve"><value>取樣數</value></data>
+<data name="SamplesDescription" xml:space="preserve"><value>疊加殘影的數量。越多越平滑，但越耗費效能</value></data>
+<data name="PartEffects" xml:space="preserve"><value>各部件的效果</value></data>
+<data name="WorldSettings" xml:space="preserve"><value>世界設定</value></data>
+<data name="AddWorldTitle" xml:space="preserve"><value>新增世界</value></data>
+<data name="WorldName" xml:space="preserve"><value>世界名稱</value></data>
+<data name="Add" xml:space="preserve"><value>新增</value></data>
+<data name="Cancel" xml:space="preserve"><value>取消</value></data>
+<data name="ResetToDefault" xml:space="preserve"><value>還原預設值</value></data>
+<data name="Close" xml:space="preserve"><value>關閉</value></data>
+<data name="AddWorld" xml:space="preserve"><value>新增世界</value></data>
+<data name="Gravity" xml:space="preserve"><value>重力</value></data>
+<data name="Strength" xml:space="preserve"><value>強度</value></data>
+<data name="GravityStrengthDescription" xml:space="preserve"><value>9.8 與地球重力相同</value></data>
+<data name="GravityDirectionDescription" xml:space="preserve"><value>0°為向下，90°為向左，180°為向上</value></data>
+<data name="ScreenWalls" xml:space="preserve"><value>畫面邊界牆</value></data>
+<data name="WallDescription" xml:space="preserve"><value>在畫面邊緣放置牆壁，防止物體出界</value></data>
+<data name="Floor" xml:space="preserve"><value>地面</value></data>
+<data name="Ceiling" xml:space="preserve"><value>天花板</value></data>
+<data name="LeftWall" xml:space="preserve"><value>左牆</value></data>
+<data name="RightWall" xml:space="preserve"><value>右牆</value></data>
+<data name="Precision" xml:space="preserve"><value>計算精度</value></data>
+<data name="Iterations" xml:space="preserve"><value>迭代次數</value></data>
+<data name="IterationsDescription" xml:space="preserve"><value>越大物體之間越不易嵌入，但越耗費效能</value></data>
+<data name="Stabilization" xml:space="preserve"><value>行為穩定化</value></data>
+<data name="MinBounceSpeed" xml:space="preserve"><value>不反彈速度</value></data>
+<data name="MinBounceSpeedDescription" xml:space="preserve"><value>以低於此速度碰撞時不會反彈</value></data>
+<data name="CorrectionPercent" xml:space="preserve"><value>嵌入修正率</value></data>
+<data name="CorrectionPercentDescription" xml:space="preserve"><value>每次修正嵌入的比例。過大時容易抖動</value></data>
+<data name="CorrectionSlop" xml:space="preserve"><value>允許的嵌入</value></data>
+<data name="CorrectionSlopDescription" xml:space="preserve"><value>小於此值的輕微嵌入不會修正</value></data>
+<data name="ConfirmResetWorld" xml:space="preserve"><value>要將此世界的設定還原為預設值嗎？</value></data>
+</root>

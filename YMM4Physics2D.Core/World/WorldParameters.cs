@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+using System.Drawing;
 using System.Numerics;
 
 namespace YMM4Physics2D.Core.World
@@ -10,23 +10,24 @@ namespace YMM4Physics2D.Core.World
         float MinVelocityForRestitution,
         float PositionCorrectionPercent,
         float PositionCorrectionSlop,
-        bool EnableWalls,
+        WallSides Walls,
         Size ScreenSize,
         int Fps)
     {
         public static WorldParameters Create(WorldConfig? config, Size screenSize, int fps)
         {
             config ??= new WorldConfig();
+            fps = Math.Max(1, fps);
             return new WorldParameters(
                 config.Gravity,
                 Math.Max(1, config.Iterations),
-                Math.Max(1, config.SnapshotInterval),
+                Math.Max(1, fps / 2),
                 config.MinVelocityForRestitution,
                 config.PositionCorrectionPercent,
                 config.PositionCorrectionSlop,
-                config.EnableWalls,
+                config.Walls,
                 screenSize,
-                Math.Max(1, fps));
+                fps);
         }
     }
 }
