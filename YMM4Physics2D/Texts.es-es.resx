@@ -69,6 +69,8 @@
 <data name="PhysicsTrigger" xml:space="preserve"><value>Disparador físico</value></data>
 <data name="TriggerReaction" xml:space="preserve"><value>Reacción al disparador</value></data>
 <data name="PhysicsJoint" xml:space="preserve"><value>Articulación física</value></data>
+<data name="WorldEffect" xml:space="preserve"><value>Mundo físico</value></data>
+<data name="WorldEffectWorldDescription" xml:space="preserve"><value>Cambia la gravedad y las paredes de pantalla del mismo mundo mientras este elemento está presente</value></data>
 <data name="World" xml:space="preserve"><value>Mundo</value></data>
 <data name="Kind" xml:space="preserve"><value>Tipo</value></data>
 <data name="Target" xml:space="preserve"><value>Objetivo</value></data>

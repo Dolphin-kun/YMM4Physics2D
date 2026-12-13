@@ -69,6 +69,8 @@
 <data name="PhysicsTrigger" xml:space="preserve"><value>物理触发器</value></data>
 <data name="TriggerReaction" xml:space="preserve"><value>触发联动</value></data>
 <data name="PhysicsJoint" xml:space="preserve"><value>物理关节</value></data>
+<data name="WorldEffect" xml:space="preserve"><value>物理世界</value></data>
+<data name="WorldEffectWorldDescription" xml:space="preserve"><value>在此项目存在期间，更改同一世界的重力和画面墙</value></data>
 <data name="World" xml:space="preserve"><value>世界</value></data>
 <data name="Kind" xml:space="preserve"><value>类型</value></data>
 <data name="Target" xml:space="preserve"><value>对象</value></data>

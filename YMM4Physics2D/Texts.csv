@@ -10,6 +10,8 @@ PhysicsArea,,物理エリア,Physics Area,物理区域,物理區域,물리 영�
 PhysicsTrigger,,物理トリガー,Physics Trigger,物理触发器,物理觸發器,물리 트리거,Disparador físico,مشغّل فيزيائي,Pemicu Fisika,
 TriggerReaction,,トリガー連動,Trigger Reaction,触发联动,觸發連動,트리거 연동,Reacción al disparador,التفاعل مع المشغّل,Reaksi Pemicu,
 PhysicsJoint,,物理ジョイント,Physics Joint,物理关节,物理關節,물리 조인트,Articulación física,مفصل فيزيائي,Sambungan Fisika,
+WorldEffect,,物理ワールド,Physics World,物理世界,物理世界,물리 월드,Mundo físico,العالم الفيزيائي,Dunia Fisika,
+WorldEffectWorldDescription,,このアイテムがある間、同じワールドの重力と画面の壁を変えます,Changes the gravity and screen walls of the same world while this item is present,在此项目存在期间，更改同一世界的重力和画面墙,在此項目存在期間，變更同一世界的重力和畫面牆,이 아이템이 있는 동안 같은 월드의 중력과 화면 벽을 바꿉니다,Cambia la gravedad y las paredes de pantalla del mismo mundo mientras este elemento está presente,يغيّر الجاذبية وجدران الشاشة في العالم نفسه أثناء وجود هذا العنصر,Mengubah gravitasi dan dinding layar di dunia yang sama selama item ini ada,
 World,,ワールド,World,世界,世界,월드,Mundo,العالم,Dunia,
 Kind,,種類,Type,类型,類型,종류,Tipo,النوع,Jenis,
 Target,,対象,Target,对象,對象,대상,Objetivo,الهدف,Target,

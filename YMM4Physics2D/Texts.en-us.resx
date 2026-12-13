@@ -69,6 +69,8 @@
 <data name="PhysicsTrigger" xml:space="preserve"><value>Physics Trigger</value></data>
 <data name="TriggerReaction" xml:space="preserve"><value>Trigger Reaction</value></data>
 <data name="PhysicsJoint" xml:space="preserve"><value>Physics Joint</value></data>
+<data name="WorldEffect" xml:space="preserve"><value>Physics World</value></data>
+<data name="WorldEffectWorldDescription" xml:space="preserve"><value>Changes the gravity and screen walls of the same world while this item is present</value></data>
 <data name="World" xml:space="preserve"><value>World</value></data>
 <data name="Kind" xml:space="preserve"><value>Type</value></data>
 <data name="Target" xml:space="preserve"><value>Target</value></data>

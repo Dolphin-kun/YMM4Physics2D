@@ -69,6 +69,8 @@
 <data name="PhysicsTrigger" xml:space="preserve"><value>Pemicu Fisika</value></data>
 <data name="TriggerReaction" xml:space="preserve"><value>Reaksi Pemicu</value></data>
 <data name="PhysicsJoint" xml:space="preserve"><value>Sambungan Fisika</value></data>
+<data name="WorldEffect" xml:space="preserve"><value>Dunia Fisika</value></data>
+<data name="WorldEffectWorldDescription" xml:space="preserve"><value>Mengubah gravitasi dan dinding layar di dunia yang sama selama item ini ada</value></data>
 <data name="World" xml:space="preserve"><value>Dunia</value></data>
 <data name="Kind" xml:space="preserve"><value>Jenis</value></data>
 <data name="Target" xml:space="preserve"><value>Target</value></data>

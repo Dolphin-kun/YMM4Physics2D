@@ -109,14 +109,14 @@ namespace YMM4Physics2D.WorldSettings
             Refresh();
         }
 
-        private static float GetAngle(WorldConfig config)
+        internal static float GetAngle(WorldConfig config)
         {
             var gravity = config.Gravity;
             if (gravity.LengthSquared() < 1e-6f) return config.GravityAngle;
             return MathF.Round(MathF.Atan2(-gravity.X, gravity.Y) * 180f / MathF.PI, 2);
         }
 
-        private static Vector2 CreateGravity(float angle, float strength)
+        internal static Vector2 CreateGravity(float angle, float strength)
         {
             float radians = angle * MathF.PI / 180f;
             var gravity = new Vector2(-MathF.Sin(radians), MathF.Cos(radians)) * strength * 100f;

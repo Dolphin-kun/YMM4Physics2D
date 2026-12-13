@@ -7,6 +7,7 @@ namespace YMM4Physics2D.Core.World
         Wind = 1,
         Water = 2,
         Trigger = 4,
+        World = 8,
     }
 
     public enum TriggerAction
@@ -29,7 +30,9 @@ namespace YMM4Physics2D.Core.World
         float LaunchAngle,
         float LaunchSpeed,
         Vector2 WarpOffset,
-        float FadeSeconds);
+        float FadeSeconds,
+        Vector2 Gravity = default,
+        WallSides Walls = WallSides.None);
 
     public delegate AreaParameters AreaParameterProvider(int localFrame, int length, int fps);
 

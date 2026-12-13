@@ -69,6 +69,8 @@
 <data name="PhysicsTrigger" xml:space="preserve"><value>مشغّل فيزيائي</value></data>
 <data name="TriggerReaction" xml:space="preserve"><value>التفاعل مع المشغّل</value></data>
 <data name="PhysicsJoint" xml:space="preserve"><value>مفصل فيزيائي</value></data>
+<data name="WorldEffect" xml:space="preserve"><value>العالم الفيزيائي</value></data>
+<data name="WorldEffectWorldDescription" xml:space="preserve"><value>يغيّر الجاذبية وجدران الشاشة في العالم نفسه أثناء وجود هذا العنصر</value></data>
 <data name="World" xml:space="preserve"><value>العالم</value></data>
 <data name="Kind" xml:space="preserve"><value>النوع</value></data>
 <data name="Target" xml:space="preserve"><value>الهدف</value></data>
