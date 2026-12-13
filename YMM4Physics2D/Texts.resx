@@ -69,6 +69,8 @@
 <data name="PhysicsTrigger" xml:space="preserve"><value>物理トリガー</value></data>
 <data name="TriggerReaction" xml:space="preserve"><value>トリガー連動</value></data>
 <data name="PhysicsJoint" xml:space="preserve"><value>物理ジョイント</value></data>
+<data name="WorldEffect" xml:space="preserve"><value>物理ワールド</value></data>
+<data name="WorldEffectWorldDescription" xml:space="preserve"><value>このアイテムがある間、同じワールドの重力と画面の壁を変えます</value></data>
 <data name="World" xml:space="preserve"><value>ワールド</value></data>
 <data name="Kind" xml:space="preserve"><value>種類</value></data>
 <data name="Target" xml:space="preserve"><value>対象</value></data>

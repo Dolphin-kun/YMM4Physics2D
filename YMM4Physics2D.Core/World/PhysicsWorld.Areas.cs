@@ -45,7 +45,6 @@ namespace YMM4Physics2D.Core.World
                 Vector2.Transform(new Vector2(bounds.Left, bounds.Bottom), toWorld),
             ];
 
-            Vector2 gravity = parameters.Gravity;
             Vector2 down = gravity.LengthSquared() > 1e-6f ? Vector2.Normalize(gravity) : Vector2.UnitY;
             Vector2 side = new(-down.Y, down.X);
             Vector2 axis0 = EdgeAxis(corners[0], corners[1]);
@@ -170,7 +169,7 @@ namespace YMM4Physics2D.Core.World
             float submerged = Math.Clamp((MathF.Min(bodyRange.Y, area.DownRange.Y) - MathF.Max(bodyRange.X, area.DownRange.X)) / height, 0f, 1f);
             if (submerged <= 0f) return;
 
-            body.LinearVelocity -= parameters.Gravity * (MathF.Max(p.Buoyancy, 0f) * submerged * deltaTime);
+            body.LinearVelocity -= gravity * (MathF.Max(p.Buoyancy, 0f) * submerged * deltaTime);
 
             float angle = p.FlowAngle * MathF.PI / 180f;
             var flow = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * p.FlowSpeed;

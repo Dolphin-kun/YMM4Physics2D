@@ -64,6 +64,8 @@ namespace YMM4Physics2D.Core.World
         private float substepDelta;
 
         private WorldParameters parameters;
+        private Vector2 gravity;
+        private WallSides? builtWalls;
         private bool hasParameters;
         private long nextSequence;
         private bool orderDirty;
@@ -90,7 +92,7 @@ namespace YMM4Physics2D.Core.World
                 hasParameters = true;
                 Volatile.Write(ref currentParameters, newParameters);
 
-                if (wallsChanged) RebuildWalls();
+                if (wallsChanged) builtWalls = null;
 
                 foreach (var track in tracks) track.ClearParameterCache();
                 Invalidate(0);
@@ -841,6 +843,11 @@ namespace YMM4Physics2D.Core.World
             activeAreas.Clear();
             simulationTime = (float)frame / parameters.Fps;
 
+            var (currentGravity, walls) = ResolveWorldState(frame);
+            var (previousGravity, previousWalls) = ResolveWorldState(frame - 1);
+            gravity = currentGravity;
+            if (builtWalls != walls) RebuildWalls(walls);
+
             foreach (var track in tracks)
             {
                 if (!track.IsInitialized) continue;
@@ -855,7 +862,7 @@ namespace YMM4Physics2D.Core.World
                 var observation = track.GetObservation(local);
                 if (track.IsArea)
                 {
-                    if (observation != null) CollectArea(track, local, observation.Value);
+                    if (observation != null && track.Area is not { Kind: AreaKind.World }) CollectArea(track, local, observation.Value);
                     continue;
                 }
 
@@ -898,6 +905,11 @@ namespace YMM4Physics2D.Core.World
             }
 
             if (bodiesDirty) RebuildActiveBodies();
+
+            if (currentGravity != previousGravity || walls != previousWalls)
+            {
+                foreach (var body in activeBodies) body.Wake();
+            }
 
             PrepareJoints();
 
@@ -1148,11 +1160,7 @@ namespace YMM4Physics2D.Core.World
             SortTracksIfNeeded();
 
             activeBodies.Clear();
-            for (int i = 0; i < wallBodies.Count; i++)
-            {
-                wallBodies[i].Index = i;
-                activeBodies.Add(wallBodies[i]);
-            }
+            activeBodies.AddRange(wallBodies);
             foreach (var track in tracks)
             {
                 if (!track.IsSpawned) continue;
@@ -1290,7 +1298,7 @@ namespace YMM4Physics2D.Core.World
 
             if (IsMoving(body))
             {
-                Vector2 acceleration = (body.Force * body.InvMass) + parameters.Gravity;
+                Vector2 acceleration = (body.Force * body.InvMass) + gravity;
                 if (attractors.Count > 0) acceleration += GetAttraction(track, body.Position);
                 body.LinearVelocity += acceleration * deltaTime;
                 if (activeAreas.Count > 0) ApplyAreaForces(track, body, deltaTime);
@@ -1478,7 +1486,7 @@ namespace YMM4Physics2D.Core.World
 
         private bool PrepareRestitution(float deltaTime)
         {
-            float threshold = MathF.Max(parameters.MinVelocityForRestitution, parameters.Gravity.Length() * deltaTime * RestingVelocityFactor);
+            float threshold = MathF.Max(parameters.MinVelocityForRestitution, gravity.Length() * deltaTime * RestingVelocityFactor);
             bool bounced = false;
             for (int i = 0; i < constraintCount; i++)
             {
@@ -1712,12 +1720,27 @@ namespace YMM4Physics2D.Core.World
             liveFrame = frame;
         }
 
-        private void RebuildWalls()
+        private (Vector2 Gravity, WallSides Walls) ResolveWorldState(int frame)
+        {
+            BodyTrack? source = null;
+            foreach (var track in tracks)
+            {
+                if (!track.IsInitialized || track.Area is not { Kind: AreaKind.World }) continue;
+                if (frame < track.StartFrame || frame >= track.EndFrame) continue;
+                if (source == null || track.Layer > source.Layer || (track.Layer == source.Layer && track.Sequence > source.Sequence)) source = track;
+            }
+            if (source == null) return (parameters.Gravity, parameters.Walls);
+
+            var overrides = source.GetAreaParameters(frame - source.StartFrame, parameters.Fps);
+            return (overrides.Gravity, overrides.Walls);
+        }
+
+        private void RebuildWalls(WallSides walls)
         {
             wallBodies.Clear();
             bodiesDirty = true;
+            builtWalls = walls;
 
-            var walls = parameters.Walls;
             if (walls == WallSides.None) return;
 
             Size screen = parameters.ScreenSize;
@@ -1728,15 +1751,15 @@ namespace YMM4Physics2D.Core.World
 
             float thickness = MathF.Max(width, height);
 
-            if (walls.HasFlag(WallSides.Top)) CreateWall(new Vector2(0, -(height + thickness) / 2), width + thickness * 2, thickness);
-            if (walls.HasFlag(WallSides.Bottom)) CreateWall(new Vector2(0, (height + thickness) / 2), width + thickness * 2, thickness);
-            if (walls.HasFlag(WallSides.Left)) CreateWall(new Vector2(-(width + thickness) / 2, 0), thickness, height);
-            if (walls.HasFlag(WallSides.Right)) CreateWall(new Vector2((width + thickness) / 2, 0), thickness, height);
+            if (walls.HasFlag(WallSides.Top)) CreateWall(WallSides.Top, new Vector2(0, -(height + thickness) / 2), width + thickness * 2, thickness);
+            if (walls.HasFlag(WallSides.Bottom)) CreateWall(WallSides.Bottom, new Vector2(0, (height + thickness) / 2), width + thickness * 2, thickness);
+            if (walls.HasFlag(WallSides.Left)) CreateWall(WallSides.Left, new Vector2(-(width + thickness) / 2, 0), thickness, height);
+            if (walls.HasFlag(WallSides.Right)) CreateWall(WallSides.Right, new Vector2((width + thickness) / 2, 0), thickness, height);
         }
 
-        private void CreateWall(Vector2 position, float width, float height)
+        private void CreateWall(WallSides side, Vector2 position, float width, float height)
         {
-            var wall = new RigidBody(position, 0f, BodyType.Static);
+            var wall = new RigidBody(position, 0f, BodyType.Static) { Index = (int)side };
             wall.AddColliders([new BoxCollider(width, height)]);
             wall.UpdateWorldAABB();
             wallBodies.Add(wall);

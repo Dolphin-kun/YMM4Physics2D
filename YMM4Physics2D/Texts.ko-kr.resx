@@ -69,6 +69,8 @@
 <data name="PhysicsTrigger" xml:space="preserve"><value>물리 트리거</value></data>
 <data name="TriggerReaction" xml:space="preserve"><value>트리거 연동</value></data>
 <data name="PhysicsJoint" xml:space="preserve"><value>물리 조인트</value></data>
+<data name="WorldEffect" xml:space="preserve"><value>물리 월드</value></data>
+<data name="WorldEffectWorldDescription" xml:space="preserve"><value>이 아이템이 있는 동안 같은 월드의 중력과 화면 벽을 바꿉니다</value></data>
 <data name="World" xml:space="preserve"><value>월드</value></data>
 <data name="Kind" xml:space="preserve"><value>종류</value></data>
 <data name="Target" xml:space="preserve"><value>대상</value></data>
