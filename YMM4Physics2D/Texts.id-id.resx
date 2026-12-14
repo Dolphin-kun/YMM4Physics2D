@@ -275,4 +275,114 @@
 <data name="CorrectionSlop" xml:space="preserve"><value>Tumpang tindih yang diizinkan</value></data>
 <data name="CorrectionSlopDescription" xml:space="preserve"><value>Tumpang tindih yang lebih kecil dari ini tidak dikoreksi</value></data>
 <data name="ConfirmResetWorld" xml:space="preserve"><value>Kembalikan pengaturan dunia ini ke default?</value></data>
+<data name="MaterialPreset" xml:space="preserve"><value>Preset material</value></data>
+<data name="MaterialPresetDescription" xml:space="preserve"><value>Mengatur massa pantulan gesekan dan redaman sekaligus</value></data>
+<data name="MaterialCustom" xml:space="preserve"><value>Kustom</value></data>
+<data name="MaterialRubber" xml:space="preserve"><value>Karet</value></data>
+<data name="MaterialIce" xml:space="preserve"><value>Es</value></data>
+<data name="MaterialIron" xml:space="preserve"><value>Besi</value></data>
+<data name="MaterialWood" xml:space="preserve"><value>Kayu</value></data>
+<data name="MaterialSuperBall" xml:space="preserve"><value>Bola super</value></data>
+<data name="MaterialFeather" xml:space="preserve"><value>Bulu</value></data>
+<data name="InitialVelocity" xml:space="preserve"><value>Kecepatan awal</value></data>
+<data name="InitialSpeed" xml:space="preserve"><value>Laju awal</value></data>
+<data name="InitialSpeedDescription" xml:space="preserve"><value>Kecepatan gerak saat muncul</value></data>
+<data name="InitialAngle" xml:space="preserve"><value>Sudut luncur</value></data>
+<data name="InitialAngularVelocity" xml:space="preserve"><value>Putaran awal</value></data>
+<data name="InitialAngularVelocityDescription" xml:space="preserve"><value>Kecepatan putar saat muncul (derajat/dtk)</value></data>
+<data name="CollisionGroup" xml:space="preserve"><value>Grup tabrakan</value></data>
+<data name="CollisionGroupDescription" xml:space="preserve"><value>0 adalah default. Atur 1-8 untuk menyaring tabrakan berdasarkan grup</value></data>
+<data name="CollideSameGroup" xml:space="preserve"><value>Tabrak grup sama</value></data>
+<data name="CollideSameGroupDescription" xml:space="preserve"><value>Jika dimatikan objek di grup yang sama saling menembus</value></data>
+<data name="CollideOtherGroups" xml:space="preserve"><value>Tabrak grup lain</value></data>
+<data name="CollideOtherGroupsDescription" xml:space="preserve"><value>Jika dimatikan objek di grup berbeda saling menembus</value></data>
+<data name="PhysicsImpulse" xml:space="preserve"><value>Impuls Fisika</value></data>
+<data name="ImpulseMode" xml:space="preserve"><value>Mode impuls</value></data>
+<data name="ImpulseExplode" xml:space="preserve"><value>Ledakan (radial)</value></data>
+<data name="ImpulseImplode" xml:space="preserve"><value>Hisap</value></data>
+<data name="ImpulseDirectional" xml:space="preserve"><value>Satu arah</value></data>
+<data name="ImpulseRadius" xml:space="preserve"><value>Radius</value></data>
+<data name="ImpulseRadiusDescription" xml:space="preserve"><value>Gunakan batas item jika 0</value></data>
+<data name="ImpulseFalloff" xml:space="preserve"><value>Redaman jarak</value></data>
+<data name="ImpulseFalloffDescription" xml:space="preserve"><value>0 seragam 1 linear makin besar makin terpusat</value></data>
+<data name="ImpulseSpin" xml:space="preserve"><value>Impuls putar</value></data>
+<data name="ImpulseDelayFrames" xml:space="preserve"><value>Frame pemicu</value></data>
+<data name="ImpulseIntervalFrames" xml:space="preserve"><value>Interval ulang</value></data>
+<data name="ImpulseIntervalDescription" xml:space="preserve"><value>0 sekali saja. 1 atau lebih mengulang tiap N frame</value></data>
+<data name="Slider" xml:space="preserve"><value>Penggeser</value></data>
+<data name="SliderDescription" xml:space="preserve"><value>Hanya mengizinkan geser sepanjang satu sumbu pada sudut tertentu</value></data>
+<data name="SlideAngle" xml:space="preserve"><value>Sudut geser</value></data>
+<data name="JointMotor" xml:space="preserve"><value>Motor</value></data>
+<data name="EnableMotor" xml:space="preserve"><value>Aktifkan motor</value></data>
+<data name="MotorSpeed" xml:space="preserve"><value>Kecepatan motor</value></data>
+<data name="MotorSpeedDescription" xml:space="preserve"><value>Kecepatan target dalam derajat/dtk untuk Engsel atau px/dtk untuk Penggeser</value></data>
+<data name="MaxMotorForce" xml:space="preserve"><value>Gaya motor maks</value></data>
+<data name="MaxMotorForceDescription" xml:space="preserve"><value>0 tanpa batas. Nilai lebih tinggi menggerakkan objek berat lebih kuat</value></data>
+<data name="JointLimit" xml:space="preserve"><value>Batas rentang</value></data>
+<data name="EnableLimit" xml:space="preserve"><value>Aktifkan batas</value></data>
+<data name="LowerLimit" xml:space="preserve"><value>Batas bawah</value></data>
+<data name="UpperLimit" xml:space="preserve"><value>Batas atas</value></data>
+<data name="LimitRangeDescription" xml:space="preserve"><value>Rentang dalam derajat untuk Engsel atau px untuk Penggeser</value></data>
+<data name="BreakForce" xml:space="preserve"><value>Kekuatan putus</value></data>
+<data name="BreakForceDescription" xml:space="preserve"><value>0 tidak pernah putus. Sambungan putus saat gaya melebihi nilai ini</value></data>
+<data name="LineStyle" xml:space="preserve"><value>Gaya garis</value></data>
+<data name="LineStyleSolid" xml:space="preserve"><value>Garis lurus</value></data>
+<data name="LineStyleSpring" xml:space="preserve"><value>Pegas (zigzag)</value></data>
+<data name="LineStyleChain" xml:space="preserve"><value>Rantai (putus-putus)</value></data>
+<data name="LineStyleRope" xml:space="preserve"><value>Tali kendur</value></data>
+<data name="Vortex" xml:space="preserve"><value>Pusaran / Lubang hitam</value></data>
+<data name="VortexDescription" xml:space="preserve"><value>Menarik objek ke pusat sambil memutarnya</value></data>
+<data name="GravityZone" xml:space="preserve"><value>Zona gravitasi</value></data>
+<data name="GravityZoneDescription" xml:space="preserve"><value>Mengubah gravitasi di dalam area (0 untuk tanpa gravitasi)</value></data>
+<data name="Conveyor" xml:space="preserve"><value>Konveyor</value></data>
+<data name="ConveyorDescription" xml:space="preserve"><value>Menggerakkan objek yang menyentuh ke arah dan kecepatan tertentu</value></data>
+<data name="SurfaceZone" xml:space="preserve"><value>Zona pantul / lengket</value></data>
+<data name="SurfaceZoneDescription" xml:space="preserve"><value>Menimpa pantulan gesekan dan redaman lengket di area</value></data>
+<data name="VortexPull" xml:space="preserve"><value>Kekuatan tarik</value></data>
+<data name="VortexSpin" xml:space="preserve"><value>Kecepatan putar</value></data>
+<data name="ZoneRestitution" xml:space="preserve"><value>Pantulan (timpa)</value></data>
+<data name="ZoneFriction" xml:space="preserve"><value>Gesekan (timpa)</value></data>
+<data name="StickyDamping" xml:space="preserve"><value>Redaman lengket</value></data>
+<data name="CollisionTriggerName" xml:space="preserve"><value>Nama pemicu tabrakan</value></data>
+<data name="CollisionTriggerNameDescription" xml:space="preserve"><value>Nama pemicu yang aktif saat terjadi benturan kuat</value></data>
+<data name="CollisionThreshold" xml:space="preserve"><value>Ambang benturan</value></data>
+<data name="CollisionThresholdDescription" xml:space="preserve"><value>Aktif saat kecepatan benturan (px/dtk) melebihi ambang ini</value></data>
+<data name="SoftBody" xml:space="preserve"><value>Benda lunak</value></data>
+<data name="SoftBodyDescription" xml:space="preserve"><value>Berubah bentuk lembut seperti jeli sambil mempertahankan bentuknya</value></data>
+<data name="SoftStiffness" xml:space="preserve"><value>Kekakuan</value></data>
+<data name="SoftDamping" xml:space="preserve"><value>Redaman lunak</value></data>
+<data name="SoftGridSize" xml:space="preserve"><value>Resolusi mesh</value></data>
+<data name="Shatter" xml:space="preserve"><value>Hancurkan</value></data>
+<data name="ShatterDescription" xml:space="preserve"><value>Memecah gambar menjadi serpihan saat benturan atau di frame tertentu</value></data>
+<data name="ShatterMode" xml:space="preserve"><value>Pola pecahan</value></data>
+<data name="ShatterVoronoi" xml:space="preserve"><value>Voronoi (acak)</value></data>
+<data name="ShatterGrid" xml:space="preserve"><value>Grid (kotak)</value></data>
+<data name="ShatterPieces" xml:space="preserve"><value>Jumlah serpihan</value></data>
+<data name="ShatterSeed" xml:space="preserve"><value>Seed acak</value></data>
+<data name="ShatterThreshold" xml:space="preserve"><value>Ambang benturan pecah</value></data>
+<data name="ShatterForceFrame" xml:space="preserve"><value>Frame pecah paksa</value></data>
+<data name="ShatterSpread" xml:space="preserve"><value>Kecepatan sebaran</value></data>
+<data name="Emitter" xml:space="preserve"><value>Emiter</value></data>
+<data name="EmitterDescription" xml:space="preserve"><value>Memunculkan dan melontarkan salinan item terus-menerus</value></data>
+<data name="EmitRate" xml:space="preserve"><value>Laju emisi</value></data>
+<data name="MaxEmitCount" xml:space="preserve"><value>Jumlah maks</value></data>
+<data name="EmitSpreadAngle" xml:space="preserve"><value>Sudut sebar</value></data>
+<data name="EmitSpeedVariance" xml:space="preserve"><value>Variasi kecepatan</value></data>
+<data name="EmitLifetime" xml:space="preserve"><value>Masa hidup</value></data>
+<data name="Trail" xml:space="preserve"><value>Jejak</value></data>
+<data name="TrailDescription" xml:space="preserve"><value>Menggambar garis di sepanjang lintasan gerak objek</value></data>
+<data name="TrailLength" xml:space="preserve"><value>Panjang jejak</value></data>
+<data name="TrailWidth" xml:space="preserve"><value>Ketebalan jejak</value></data>
+<data name="TrailColor" xml:space="preserve"><value>Warna jejak</value></data>
+<data name="TrailFade" xml:space="preserve"><value>Pudarkan ujung</value></data>
+<data name="Support" xml:space="preserve"><value>Alat &amp; Bake</value></data>
+<data name="ShowDebugOverlay" xml:space="preserve"><value>Tampilan debug</value></data>
+<data name="ShowDebugOverlayDescription" xml:space="preserve"><value>Menggambar garis batas kolider pusat massa vektor kecepatan dan jangkar</value></data>
+<data name="BakeMode" xml:space="preserve"><value>Cache / Bake</value></data>
+<data name="BakeModeDescription" xml:space="preserve"><value>Mengunci hasil di cache atau ekspor/impor data JSON</value></data>
+<data name="BakeOff" xml:space="preserve"><value>Mati (simulasi langsung)</value></data>
+<data name="BakeLockCache" xml:space="preserve"><value>Kunci cache</value></data>
+<data name="BakeExportJson" xml:space="preserve"><value>Ekspor ke JSON</value></data>
+<data name="BakeImportJson" xml:space="preserve"><value>Impor dari JSON</value></data>
+<data name="BakeFilePath" xml:space="preserve"><value>File JSON bake</value></data>
 </root>

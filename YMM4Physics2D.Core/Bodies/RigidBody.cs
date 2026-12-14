@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using YMM4Physics2D.Core.Colliders;
 
 namespace YMM4Physics2D.Core.Bodies
@@ -63,6 +63,10 @@ namespace YMM4Physics2D.Core.Bodies
         public float Friction { get; set; } = 1f;
         public float LinearDamping { get; set; } = 0.05f;
         public float AngularDamping { get; set; } = 3.0f;
+
+        public int CollisionGroup { get; set; }
+        public bool CollideSameGroup { get; set; } = true;
+        public bool CollideOtherGroups { get; set; } = true;
 
         private BodyType type;
         public BodyType Type
@@ -134,6 +138,8 @@ namespace YMM4Physics2D.Core.Bodies
         public bool IsFrozen { get; set; }
         public float Presence { get; set; } = 1f;
         public bool TouchingSolid { get; set; }
+        public float MaxImpactSpeed { get; set; }
+        public float Age { get; set; }
         public List<long> InsideTriggers { get; } = [];
 
         public bool IsActive => !IsSpawning && !IsGhost && Presence > 0f;

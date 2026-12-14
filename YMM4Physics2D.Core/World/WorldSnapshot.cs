@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using YMM4Physics2D.Core.Bodies;
 using YMM4Physics2D.Core.Collision;
 
@@ -19,6 +19,7 @@ namespace YMM4Physics2D.Core.World
         public bool IsFrozen = body.IsFrozen;
         public bool IsSleeping = body.IsSleeping;
         public float SleepTime = body.SleepTime;
+        public float Age = body.Age;
         public long[] InsideTriggers = body.InsideTriggers.Count == 0 ? [] : [.. body.InsideTriggers];
 
         public readonly void ApplyTo(RigidBody body)
@@ -32,6 +33,7 @@ namespace YMM4Physics2D.Core.World
             body.FadeRate = FadeRate;
             body.IsGhost = IsGhost;
             body.IsFrozen = IsFrozen;
+            body.Age = Age;
             body.InsideTriggers.Clear();
             body.InsideTriggers.AddRange(InsideTriggers);
             body.ClearForces();
@@ -48,6 +50,12 @@ namespace YMM4Physics2D.Core.World
         public Matrix3x2 Transform { get; set; }
         public BodyState[] Bodies { get; set; } = [];
         public FluidShape? FluidShape { get; set; }
+        public SoftBodyGrid? SoftBodyGrid { get; set; }
+        public bool IsShattered { get; set; }
+        public ShapeVersion? ShatteredShape { get; set; }
+        public float EmitAccumulator { get; set; }
+        public int EmittedCount { get; set; }
+        public object[] BrokenJoints { get; set; } = [];
     }
 
     internal sealed class WorldSnapshot

@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.Numerics;
 using YMM4Physics2D.Core.World;
 using YMM4Physics2D.Shared;
@@ -44,7 +44,11 @@ namespace YMM4Physics2D.Areas
             get => world;
             set
             {
-                if (Set(ref world, value ?? string.Empty)) worldId = 0;
+                if (Set(ref world, value ?? string.Empty))
+                {
+                    worldId = 0;
+                    Core.PhysicsManager.RegisterWorldName(world);
+                }
             }
         }
         string world = string.Empty;

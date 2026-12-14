@@ -1,3 +1,4 @@
+using YMM4Physics2D.Core;
 using YMM4Physics2D.Core.World;
 
 namespace YMM4Physics2D.WorldSettings
@@ -8,6 +9,11 @@ namespace YMM4Physics2D.WorldSettings
         private static readonly List<WeakReference<PhysicsEffect>> effects = [];
         private static readonly Dictionary<string, WorldConfig> addedConfigs = [];
         private static int version;
+
+        static WorldRegistry()
+        {
+            PhysicsManager.RegisterWorldNameProvider(GetAllWorldNames);
+        }
 
         public static int Version => Volatile.Read(ref version);
 
@@ -68,6 +74,7 @@ namespace YMM4Physics2D.WorldSettings
             {
                 addedConfigs.TryAdd(world, new WorldConfig());
             }
+            PhysicsManager.RegisterWorldName(world);
             Changed();
         }
 
@@ -77,6 +84,42 @@ namespace YMM4Physics2D.WorldSettings
             {
                 return [.. addedConfigs.Keys];
             }
+        }
+
+        public static IReadOnlyList<string> GetAllWorldNames()
+        {
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            lock (gate)
+            {
+                foreach (var key in addedConfigs.Keys)
+                {
+                    if (!string.IsNullOrEmpty(key)) names.Add(key);
+                }
+                foreach (var reference in effects)
+                {
+                    if (reference.TryGetTarget(out var effect) && !effect.IsRetired && !string.IsNullOrEmpty(effect.World))
+                    {
+                        names.Add(effect.World);
+                    }
+                }
+            }
+            return [.. names];
+        }
+
+        public static bool HasOtherBodyName(string world, string bodyName, PhysicsEffect exclude)
+        {
+            if (string.IsNullOrEmpty(bodyName)) return false;
+            lock (gate)
+            {
+                foreach (var reference in effects)
+                {
+                    if (!reference.TryGetTarget(out var effect) || ReferenceEquals(effect, exclude) || effect.IsRetired) continue;
+                    if (effect.World != world) continue;
+                    if (exclude.SceneId is Guid id && effect.SceneId is Guid otherId && id != otherId) continue;
+                    if (effect.BodyName == bodyName) return true;
+                }
+            }
+            return false;
         }
     }
 }

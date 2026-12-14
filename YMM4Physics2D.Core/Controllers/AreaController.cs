@@ -1,4 +1,4 @@
-﻿using Vortice.Direct2D1;
+using Vortice.Direct2D1;
 using YMM4Physics2D.Core.World;
 
 namespace YMM4Physics2D.Core.Controllers
@@ -30,6 +30,12 @@ namespace YMM4Physics2D.Core.Controllers
         private (Guid SceneId, string World) worldKey;
         private (int GroupIndex, int InputIndex) trackIndex;
         private bool disposed;
+
+        public void NotifySettingsChanged()
+        {
+            track?.RequestParameterRefresh();
+            PhysicsManager.NotifySettingsChanged();
+        }
 
         public void Update(ID2D1DeviceContext context, ID2D1Image input, AreaInput data)
         {

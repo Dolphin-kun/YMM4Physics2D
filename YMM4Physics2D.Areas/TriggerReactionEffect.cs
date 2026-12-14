@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using Vortice.Direct2D1;
 using YMM4Physics2D.Core;
 using YMM4Physics2D.Shared;
@@ -35,7 +35,11 @@ namespace YMM4Physics2D.Areas
             get => world;
             set
             {
-                if (Set(ref world, value ?? string.Empty)) worldId = 0;
+                if (Set(ref world, value ?? string.Empty))
+                {
+                    worldId = 0;
+                    Core.PhysicsManager.RegisterWorldName(world);
+                }
             }
         }
         string world = string.Empty;

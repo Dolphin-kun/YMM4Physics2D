@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Numerics;
 using Vortice.Direct2D1;
 using YMM4Physics2D.Core;
@@ -43,7 +43,7 @@ namespace YMM4Physics2D.Areas
 
         private void Item_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            PhysicsManager.NotifySettingsChanged();
+            controller.NotifySettingsChanged();
         }
 
         public DrawDescription Update(EffectDescription effectDescription)
