@@ -104,6 +104,7 @@ namespace YMM4Physics2D.Core.Controllers
                     context.BeginDraw();
                     try
                     {
+                        DrawTrails(context);
                         DrawJointLines(context);
                         for (int i = 0; i < count; i++)
                         {
@@ -119,6 +120,7 @@ namespace YMM4Physics2D.Core.Controllers
                                 context.DrawImage(slot.Image, interpolationMode, CompositeMode.SourceOver);
                             }
                         }
+                        DrawDebugOverlay(context);
                     }
                     finally
                     {

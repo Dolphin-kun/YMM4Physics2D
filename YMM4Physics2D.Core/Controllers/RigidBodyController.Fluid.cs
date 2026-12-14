@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using Vortice;
 using Vortice.Direct2D1;
@@ -111,6 +111,8 @@ namespace YMM4Physics2D.Core.Controllers
                                 context.PopLayer();
                             }
                         }
+
+                        DrawDebugOverlay(context);
                     }
                     finally
                     {

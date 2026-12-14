@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using YMM4Physics2D.Core.World;
 
@@ -7,6 +7,8 @@ namespace YMM4Physics2D.Core
     public static class PhysicsManager
     {
         private static readonly ConcurrentDictionary<(Guid SceneId, string World), PhysicsWorld> worlds = new();
+        private static readonly ConcurrentDictionary<string, byte> registeredWorldNames = new(StringComparer.Ordinal);
+        private static readonly List<Func<IEnumerable<string>>> worldNameProviders = [];
         private static readonly Lock registryLock = new();
         private static readonly long SweepInterval = Stopwatch.Frequency * 5;
         private static readonly long IdleLifetime = Stopwatch.Frequency * 60;
@@ -82,21 +84,60 @@ namespace YMM4Physics2D.Core
             return worlds.GetOrAdd((sceneId, worldName), static _ => new PhysicsWorld());
         }
 
+        public static void RegisterWorldName(string? name)
+        {
+            if (string.IsNullOrWhiteSpace(name)) return;
+            registeredWorldNames[name.Trim()] = 0;
+        }
+
+        public static void RegisterWorldNameProvider(Func<IEnumerable<string>> provider)
+        {
+            lock (registryLock)
+            {
+                if (!worldNameProviders.Contains(provider)) worldNameProviders.Add(provider);
+            }
+        }
+
         public static IReadOnlyList<string> GetWorldNames(Guid? sceneId)
         {
             var names = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var ((worldSceneId, name), world) in worlds)
+            foreach (var ((worldSceneId, name), _) in worlds)
             {
-                if (name.Length == 0 || (sceneId is Guid id && worldSceneId != id) || !world.IsInUse()) continue;
+                if (name.Length == 0 || (sceneId is Guid id && worldSceneId != id)) continue;
                 names.Add(name);
+            }
+            foreach (var name in registeredWorldNames.Keys)
+            {
+                if (name.Length > 0) names.Add(name);
+            }
+            lock (registryLock)
+            {
+                foreach (var provider in worldNameProviders)
+                {
+                    foreach (var name in provider())
+                    {
+                        if (!string.IsNullOrEmpty(name)) names.Add(name);
+                    }
+                }
             }
             return names.Order(StringComparer.CurrentCulture).ToList();
         }
 
         public static IReadOnlyList<string> GetBodyNames(Guid? sceneId)
-
         {
             return CollectNames(sceneId, static (world, names) => world.CollectBodyNames(names));
+        }
+
+        public static bool HasOtherBodyName(Guid? sceneId, string worldName, string name, object excludeOwner)
+        {
+            if (string.IsNullOrEmpty(name)) return false;
+            foreach (var ((worldSceneId, wName), world) in worlds)
+            {
+                if (wName != worldName) continue;
+                if (sceneId is Guid id && worldSceneId != id) continue;
+                if (world.HasOtherBodyName(name, excludeOwner)) return true;
+            }
+            return false;
         }
 
         public static IReadOnlyList<string> GetTriggerNames(Guid? sceneId)

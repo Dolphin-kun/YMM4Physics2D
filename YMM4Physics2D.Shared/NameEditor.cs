@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -194,10 +194,33 @@ namespace YMM4Physics2D.Shared
             var item = new MenuItem
             {
                 Header = CreateHeader(label),
-                IsChecked = TextEditor.Text == name,
+                IsChecked = IsSelected(name),
             };
             item.Click += (_, _) => Select(name);
             return item;
+        }
+
+        private bool IsSelected(string name)
+        {
+            string current = TextEditor.Text ?? string.Empty;
+            if (!AllowsGroup) return current == name;
+
+            foreach (var token in ParseTokens(current))
+            {
+                if (token == name) return true;
+            }
+            return false;
+        }
+
+        private static List<string> ParseTokens(string text)
+        {
+            var list = new List<string>();
+            if (string.IsNullOrWhiteSpace(text)) return list;
+            foreach (var part in text.Split([',', '、', '\n', '\r'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                if (!list.Contains(part, StringComparer.Ordinal)) list.Add(part);
+            }
+            return list;
         }
 
         private static TextBlock CreateHeader(string label)
@@ -207,8 +230,22 @@ namespace YMM4Physics2D.Shared
 
         private void Select(string name)
         {
+            string next;
+            if (AllowsGroup)
+            {
+                var tokens = ParseTokens(TextEditor.Text ?? string.Empty);
+                int idx = tokens.IndexOf(name);
+                if (idx >= 0) tokens.RemoveAt(idx);
+                else tokens.Add(name);
+                next = string.Join(", ", tokens);
+            }
+            else
+            {
+                next = name;
+            }
+
             BeginEdit?.Invoke(this, EventArgs.Empty);
-            TextEditor.Text = name;
+            TextEditor.Text = next;
             TextEditor.GetBindingExpression(TextEditor.TextProperty)?.UpdateSource();
             EndEdit?.Invoke(this, EventArgs.Empty);
         }

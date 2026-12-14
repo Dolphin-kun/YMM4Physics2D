@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Drawing;
 using System.Numerics;
@@ -30,6 +30,8 @@ namespace YMM4Physics2D.Core.World
         private const float SleepLinearTolerance = 4f;
         private const float SleepAngularTolerance = 0.05f;
         private const float TimeToSleep = 0.5f;
+        private const float MaxLinearSpeed = 20000f;
+        private const float MaxAngularSpeed = 100f;
         private static readonly long RemovalEvidenceInterval = Stopwatch.Frequency / 4;
 
         private const int UpdateWaitMilliseconds = 10;
@@ -258,6 +260,11 @@ namespace YMM4Physics2D.Core.World
                     track.IsRemoved = true;
                     track.Bodies = [];
                     track.Results.Clear();
+                    track.FluidShape = null;
+                    track.FluidShapeCache.Clear();
+                    track.SoftBodyGrid = null;
+                    track.ShatteredShape = null;
+                    track.BrokenJoints.Clear();
                 }
                 tracks.Clear();
                 trackMap.Clear();
@@ -266,7 +273,8 @@ namespace YMM4Physics2D.Core.World
                 spareState = null;
                 activeBodies.Clear();
                 activeJoints.Clear();
-                activeAreas.Clear();
+                ClearActiveAreas();
+                activeAreaPool.Clear();
                 attractors.Clear();
                 manifolds.Clear();
                 constraintCount = 0;
@@ -357,9 +365,18 @@ namespace YMM4Physics2D.Core.World
                 track.BodyType = update.BodyType;
                 track.IsSeparate = update.IsSeparate;
                 track.CollisionMargin = update.CollisionMargin;
+                track.CollisionGroup = update.CollisionGroup;
+                track.CollideSameGroup = update.CollideSameGroup;
+                track.CollideOtherGroups = update.CollideOtherGroups;
+                track.CollisionTriggerName = update.CollisionTriggerName;
+                track.CollisionThreshold = update.CollisionThreshold;
                 track.FluidResolution = update.FluidResolution;
+                track.SoftGridSize = update.SoftGridSize;
+                track.Shatter = update.Shatter;
+                track.Emitter = update.Emitter;
                 track.ShapeUpdateMode = update.ShapeUpdateMode;
                 orderDirty = true;
+                if (!string.IsNullOrEmpty(track.CollisionTriggerName)) RefreshNames();
                 Invalidate(update.StartFrame);
             }
             else
@@ -375,7 +392,10 @@ namespace YMM4Physics2D.Core.World
                 {
                     invalidateFrom = Math.Min(invalidateFrom, Math.Min(track.EndFrame, endFrame));
                 }
-                if (track.BodyType != update.BodyType || track.IsSeparate != update.IsSeparate || track.CollisionMargin != update.CollisionMargin || track.FluidResolution != update.FluidResolution)
+                if (track.BodyType != update.BodyType || track.IsSeparate != update.IsSeparate || track.CollisionMargin != update.CollisionMargin || track.FluidResolution != update.FluidResolution ||
+                    track.CollisionGroup != update.CollisionGroup || track.CollideSameGroup != update.CollideSameGroup || track.CollideOtherGroups != update.CollideOtherGroups ||
+                    track.CollisionTriggerName != update.CollisionTriggerName || track.CollisionThreshold != update.CollisionThreshold ||
+                    track.SoftGridSize != update.SoftGridSize || track.Shatter != update.Shatter || track.Emitter != update.Emitter)
                 {
                     invalidateFrom = Math.Min(invalidateFrom, Math.Min(track.StartFrame, update.StartFrame));
                 }
@@ -385,14 +405,24 @@ namespace YMM4Physics2D.Core.World
                     invalidateFrom = Math.Min(invalidateFrom, Math.Min(track.StartFrame, update.StartFrame));
                 }
 
+                bool triggerNameChanged = track.CollisionTriggerName != update.CollisionTriggerName;
                 track.StartFrame = update.StartFrame;
                 track.EndFrame = endFrame;
                 track.Layer = update.Layer;
                 track.BodyType = update.BodyType;
                 track.IsSeparate = update.IsSeparate;
                 track.CollisionMargin = update.CollisionMargin;
+                track.CollisionGroup = update.CollisionGroup;
+                track.CollideSameGroup = update.CollideSameGroup;
+                track.CollideOtherGroups = update.CollideOtherGroups;
+                track.CollisionTriggerName = update.CollisionTriggerName;
+                track.CollisionThreshold = update.CollisionThreshold;
                 track.FluidResolution = update.FluidResolution;
+                track.SoftGridSize = update.SoftGridSize;
+                track.Shatter = update.Shatter;
+                track.Emitter = update.Emitter;
                 track.ShapeUpdateMode = update.ShapeUpdateMode;
+                if (triggerNameChanged) RefreshNames();
 
                 if (invalidateFrom != int.MaxValue)
                 {
@@ -410,6 +440,7 @@ namespace YMM4Physics2D.Core.World
                 bool namesChanged = track.Area?.Kind != update.Area?.Kind;
                 track.Area = update.Area;
                 track.AreaBounds = update.AreaBounds;
+                track.ClearParameterCache();
                 if (namesChanged) RefreshNames();
                 Invalidate(track.StartFrame);
             }
@@ -573,12 +604,24 @@ namespace YMM4Physics2D.Core.World
                 if (track.SettingsProvider is { } settingsProvider)
                 {
                     var settings = settingsProvider();
-                    if (track.BodyType != settings.BodyType || track.IsSeparate != settings.IsSeparate || track.CollisionMargin != settings.CollisionMargin || track.FluidResolution != settings.FluidResolution)
+                    if (track.BodyType != settings.BodyType || track.IsSeparate != settings.IsSeparate || track.CollisionMargin != settings.CollisionMargin || track.FluidResolution != settings.FluidResolution ||
+                        track.CollisionGroup != settings.CollisionGroup || track.CollideSameGroup != settings.CollideSameGroup || track.CollideOtherGroups != settings.CollideOtherGroups ||
+                        track.CollisionTriggerName != settings.CollisionTriggerName || track.CollisionThreshold != settings.CollisionThreshold ||
+                        track.SoftGridSize != settings.SoftGridSize || track.Shatter != settings.Shatter || track.Emitter != settings.Emitter)
                     {
+                        namesChanged |= track.CollisionTriggerName != settings.CollisionTriggerName;
                         track.BodyType = settings.BodyType;
                         track.IsSeparate = settings.IsSeparate;
                         track.CollisionMargin = settings.CollisionMargin;
+                        track.CollisionGroup = settings.CollisionGroup;
+                        track.CollideSameGroup = settings.CollideSameGroup;
+                        track.CollideOtherGroups = settings.CollideOtherGroups;
+                        track.CollisionTriggerName = settings.CollisionTriggerName;
+                        track.CollisionThreshold = settings.CollisionThreshold;
                         track.FluidResolution = settings.FluidResolution;
+                        track.SoftGridSize = settings.SoftGridSize;
+                        track.Shatter = settings.Shatter;
+                        track.Emitter = settings.Emitter;
                         track.ClearParameterCache();
                         changed = true;
                     }
@@ -592,6 +635,7 @@ namespace YMM4Physics2D.Core.World
                     {
                         namesChanged |= track.Area?.Kind != settings.Area?.Kind;
                         track.Area = settings.Area;
+                        track.ClearParameterCache();
                         changed = true;
                     }
                 }
@@ -639,12 +683,16 @@ namespace YMM4Physics2D.Core.World
             result.FluidPresences.Clear();
             record.Fluid?.CopyTo(result.FluidPositions, result.FluidVelocities, result.FluidPresences);
 
+            result.SoftBodyGrid = record.SoftBodyGrid;
+            result.SoftBodyPositions.Clear();
+            if (record.SoftBody != null) result.SoftBodyPositions.AddRange(record.SoftBody.Positions);
+
             result.JointLines.Clear();
             if (record.JointFrames != null)
             {
                 foreach (var joint in record.JointFrames)
                 {
-                    if (joint.LineWidth > 0f) result.JointLines.Add(new JointLine(joint.PointA, joint.PointB, joint.LineWidth, joint.LineColor));
+                    if (joint.LineWidth > 0f) result.JointLines.Add(new JointLine(joint.PointA, joint.PointB, joint.LineWidth, joint.LineColor, joint.LineStyle, joint.RestLength));
                 }
             }
             return true;
@@ -840,7 +888,7 @@ namespace YMM4Physics2D.Core.World
         private void Step(int frame)
         {
             float deltaTime = 1f / parameters.Fps;
-            activeAreas.Clear();
+            ClearActiveAreas();
             simulationTime = (float)frame / parameters.Fps;
 
             var (currentGravity, walls) = ResolveWorldState(frame);
@@ -886,7 +934,7 @@ namespace YMM4Physics2D.Core.World
                 {
                     Spawn(track, shape, imageTransform, observation.Value, bodyParameters, local);
                 }
-                else if (!ReferenceEquals(track.SpawnedShape, shape) || track.SpawnedTransform != imageTransform)
+                else if (!track.IsShattered && (!ReferenceEquals(track.SpawnedShape, shape) || track.SpawnedTransform != imageTransform))
                 {
                     Reshape(track, shape, imageTransform, bodyParameters);
                 }
@@ -904,6 +952,7 @@ namespace YMM4Physics2D.Core.World
                 }
             }
 
+            ProcessEmitters(frame, deltaTime);
             if (bodiesDirty) RebuildActiveBodies();
 
             if (currentGravity != previousGravity || walls != previousWalls)
@@ -912,6 +961,8 @@ namespace YMM4Physics2D.Core.World
             }
 
             PrepareJoints();
+            foreach (var body in activeBodies) body.MaxImpactSpeed = 0f;
+            if (activeAreas.Count > 0) ProcessImpulses(frame);
 
             int substeps = ComputeSubsteps(deltaTime);
             float subDelta = deltaTime / substeps;
@@ -922,6 +973,7 @@ namespace YMM4Physics2D.Core.World
                 GatherFluid();
                 IntegrateVelocities(subDelta);
                 ApplySprings(subDelta);
+                SolveSoftBodies(subDelta);
 
                 substepDelta = subDelta;
                 DetectContacts();
@@ -949,11 +1001,15 @@ namespace YMM4Physics2D.Core.World
                     SolveContactPositions();
                 }
                 SolveJointPositions();
+                CheckJointBreakage(subDelta);
                 simulationTime += subDelta;
             }
 
             UpdateSleep(deltaTime);
             foreach (var body in activeBodies) body.IsSpawning = false;
+
+            ProcessShatters(frame);
+            if (bodiesDirty) RebuildActiveBodies();
 
             if (activeAreas.Count > 0 || HasFadingBodies()) ProcessTriggers();
 
@@ -967,7 +1023,7 @@ namespace YMM4Physics2D.Core.World
             for (int i = wallBodies.Count; i < activeBodies.Count; i++)
             {
                 var body = activeBodies[i];
-                if (!allowSleep || body.IsParticle || body.InvMass == 0f || body.IsSpawning || !body.IsActive)
+                if (!allowSleep || body.IsParticle || body.InvMass == 0f || body.IsSpawning || !body.IsActive || body.Owner is BodyTrack { IsSoftBody: true })
                 {
                     body.Wake();
                     continue;
@@ -1012,11 +1068,17 @@ namespace YMM4Physics2D.Core.World
         private void Spawn(BodyTrack track, ShapeVersion shape, Matrix3x2 imageTransform, TrackObservation observation, BodyParameters bodyParameters, int local)
         {
             var bodies = track.IsFluid ? CreateFluidBodies(track, shape, imageTransform, bodyParameters.Mass)
+                : track.IsSoftBody ? CreateSoftBodyBodies(track, shape, imageTransform, bodyParameters.Mass)
                 : BodyFactory.CreateBodies(shape, imageTransform, track.IsSeparate, track.BodyType, bodyParameters.Mass, track.CollisionMargin);
             foreach (var body in bodies)
             {
                 body.Position = observation.Draw + body.LocalCentroid.Rotate(observation.Rotation);
-                body.Rotation = body.IsParticle ? 0f : observation.Rotation;
+                body.Rotation = (body.IsParticle || track.IsSoftBody) ? 0f : observation.Rotation;
+                if (track.BodyType != BodyType.Static)
+                {
+                    body.LinearVelocity = bodyParameters.InitialVelocity;
+                    body.AngularVelocity = (body.IsParticle || track.IsSoftBody) ? 0f : bodyParameters.InitialAngularVelocity;
+                }
                 body.IsSpawning = true;
                 body.UpdateWorldAABB();
             }
@@ -1025,6 +1087,10 @@ namespace YMM4Physics2D.Core.World
             track.IsSpawned = true;
             track.SpawnedShape = shape;
             track.SpawnedTransform = imageTransform;
+            track.IsShattered = false;
+            track.ShatteredShape = null;
+            track.EmitAccumulator = 0f;
+            track.EmittedCount = 0;
             track.SpawnLocals.Add(local);
             bodiesDirty = true;
         }
@@ -1036,6 +1102,7 @@ namespace YMM4Physics2D.Core.World
                 ReshapeFluid(track, shape, imageTransform, bodyParameters);
                 return;
             }
+            if (track.IsSoftBody) return;
 
             var oldBodies = track.Bodies;
             var oldTransform = track.SpawnedTransform;
@@ -1081,6 +1148,12 @@ namespace YMM4Physics2D.Core.World
             track.IsSpawned = false;
             track.SpawnedShape = null;
             track.FluidShape = null;
+            track.SoftBodyGrid = null;
+            track.IsShattered = false;
+            track.ShatteredShape = null;
+            track.EmitAccumulator = 0f;
+            track.EmittedCount = 0;
+            track.BrokenJoints.Clear();
             bodiesDirty = true;
         }
 
@@ -1095,6 +1168,9 @@ namespace YMM4Physics2D.Core.World
                 body.Friction = bodyParameters.Friction;
                 body.LinearDamping = bodyParameters.LinearDamping;
                 body.AngularDamping = bodyParameters.AngularDamping;
+                body.CollisionGroup = track.CollisionGroup;
+                body.CollideSameGroup = track.CollideSameGroup;
+                body.CollideOtherGroups = track.CollideOtherGroups;
             }
         }
 
@@ -1227,6 +1303,28 @@ namespace YMM4Physics2D.Core.World
                 {
                     if (IsMoving(body))
                     {
+                        if (!float.IsFinite(body.LinearVelocity.X) || !float.IsFinite(body.LinearVelocity.Y))
+                        {
+                            body.LinearVelocity = Vector2.Zero;
+                        }
+                        else
+                        {
+                            float speedSq = body.LinearVelocity.LengthSquared();
+                            if (speedSq > MaxLinearSpeed * MaxLinearSpeed)
+                            {
+                                body.LinearVelocity *= MaxLinearSpeed / MathF.Sqrt(speedSq);
+                            }
+                        }
+
+                        if (!float.IsFinite(body.AngularVelocity))
+                        {
+                            body.AngularVelocity = 0f;
+                        }
+                        else if (MathF.Abs(body.AngularVelocity) > MaxAngularSpeed)
+                        {
+                            body.AngularVelocity = MathF.CopySign(MaxAngularSpeed, body.AngularVelocity);
+                        }
+
                         body.Position += body.LinearVelocity * deltaTime;
                         body.Rotation += body.AngularVelocity * deltaTime;
                     }
@@ -1479,6 +1577,17 @@ namespace YMM4Physics2D.Core.World
                 ref var constraint = ref constraints[constraintCount];
                 if (!ContactSolver.Prepare(manifold, deltaTime, out constraint)) continue;
 
+                if (manifold.MinSeparation <= TouchDistance)
+                {
+                    Vector2 relVel = manifold.BodyB.LinearVelocity - manifold.BodyA.LinearVelocity;
+                    float approach = -Vector2.Dot(relVel, manifold.Normal);
+                    if (approach > 0f)
+                    {
+                        if (approach > manifold.BodyA.MaxImpactSpeed) manifold.BodyA.MaxImpactSpeed = approach;
+                        if (approach > manifold.BodyB.MaxImpactSpeed) manifold.BodyB.MaxImpactSpeed = approach;
+                    }
+                }
+
                 if (contactCache.TryGetValue(constraint.Key, out var cached)) ContactSolver.WarmStart(ref constraint, cached, deltaTime);
                 constraintCount++;
             }
@@ -1554,6 +1663,20 @@ namespace YMM4Physics2D.Core.World
                 else if (track.IsSpawned && track.IsFluid)
                 {
                     RecordFluid(track, ref record);
+                    record.SoftBodyGrid = null;
+                    record.SoftBody = null;
+                    record.JointFrames = CollectJointFrames(track, record.JointFrames);
+                    record.Shape = track.SpawnedShape;
+                    record.Transform = track.SpawnedTransform;
+                    record.IsSeparate = false;
+                }
+                else if (track.IsSpawned && track.IsSoftBody)
+                {
+                    record.FluidShape = null;
+                    record.Fluid = null;
+                    RecordSoftBody(track, ref record);
+                    record.Poses = CapturePoses(track, local);
+                    record.Centroids = track.GetCentroids();
                     record.JointFrames = CollectJointFrames(track, record.JointFrames);
                     record.Shape = track.SpawnedShape;
                     record.Transform = track.SpawnedTransform;
@@ -1563,13 +1686,26 @@ namespace YMM4Physics2D.Core.World
                 {
                     record.FluidShape = null;
                     record.Fluid = null;
+                    record.SoftBodyGrid = null;
+                    record.SoftBody = null;
                     record.Poses = CapturePoses(track, local);
                     record.Centroids = track.GetCentroids();
 
                     record.JointFrames = CollectJointFrames(track, record.JointFrames);
                     record.Shape = track.SpawnedShape;
                     record.Transform = track.SpawnedTransform;
-                    record.IsSeparate = track.IsSeparate;
+                    record.IsSeparate = track.IsSeparate || track.IsShattered;
+                    if (!string.IsNullOrEmpty(track.CollisionTriggerName))
+                    {
+                        foreach (var body in track.Bodies)
+                        {
+                            if (body.MaxImpactSpeed >= track.CollisionThreshold)
+                            {
+                                record.TriggerCount = 1;
+                                break;
+                            }
+                        }
+                    }
                 }
                 else
                 {
@@ -1579,6 +1715,8 @@ namespace YMM4Physics2D.Core.World
                     record.JointFrames = [];
                     record.FluidShape = null;
                     record.Fluid = null;
+                    record.SoftBodyGrid = null;
+                    record.SoftBody = null;
                 }
 
                 track.Results[local] = record;
@@ -1661,6 +1799,12 @@ namespace YMM4Physics2D.Core.World
                 state.Shape = track.SpawnedShape;
                 state.Transform = track.SpawnedTransform;
                 state.FluidShape = track.IsFluid ? track.FluidShape : null;
+                state.SoftBodyGrid = track.IsSoftBody ? track.SoftBodyGrid : null;
+                state.IsShattered = track.IsShattered;
+                state.ShatteredShape = track.ShatteredShape;
+                state.EmitAccumulator = track.EmitAccumulator;
+                state.EmittedCount = track.EmittedCount;
+                state.BrokenJoints = track.BrokenJoints.Count == 0 ? [] : [.. track.BrokenJoints];
             }
 
             snapshot.Contacts.Clear();
@@ -1683,18 +1827,45 @@ namespace YMM4Physics2D.Core.World
                                 ReferenceEquals(track.SpawnedShape, state.Shape) &&
                                 track.SpawnedTransform == state.Transform &&
                                 ReferenceEquals(track.FluidShape, state.FluidShape) &&
+                                ReferenceEquals(track.SoftBodyGrid, state.SoftBodyGrid) &&
+                                track.IsShattered == state.IsShattered &&
                                 track.Bodies.Count == state.Bodies.Length;
 
                 if (!reusable)
                 {
-                    track.Bodies = state.FluidShape != null ? CreateParticles(state.FluidShape, state.Transform, 1f)
-                        : BodyFactory.CreateBodies(state.Shape, state.Transform, track.IsSeparate, track.BodyType, 1f, track.CollisionMargin);
+                    if (state.FluidShape != null)
+                    {
+                        track.Bodies = CreateParticles(state.FluidShape, state.Transform, 1f);
+                    }
+                    else if (state.SoftBodyGrid != null)
+                    {
+                        track.Bodies = CreateSoftBodyBodiesFromGrid(state.SoftBodyGrid, 1f);
+                    }
+                    else if (track.Emitter.Enabled && !state.IsShattered)
+                    {
+                        track.Bodies = new List<RigidBody>(state.Bodies.Length);
+                        for (int k = 0; k < state.Bodies.Length; k++)
+                        {
+                            var b = BodyFactory.CreateBodies(state.Shape, state.Transform, false, track.BodyType, 1f, track.CollisionMargin);
+                            if (b.Count > 0) track.Bodies.Add(b[0]);
+                        }
+                    }
+                    else
+                    {
+                        track.Bodies = BodyFactory.CreateBodies(state.Shape, state.Transform, track.IsSeparate || state.IsShattered, track.BodyType, 1f, track.CollisionMargin);
+                    }
                     track.FluidShape = state.FluidShape;
+                    track.SoftBodyGrid = state.SoftBodyGrid;
+                    track.IsShattered = state.IsShattered;
+                    track.ShatteredShape = state.ShatteredShape;
                     track.IsSpawned = true;
                     track.SpawnedShape = state.Shape;
                     track.SpawnedTransform = state.Transform;
                     bodiesDirty = true;
                 }
+
+                track.EmitAccumulator = state.EmitAccumulator;
+                track.EmittedCount = state.EmittedCount;
 
                 int count = Math.Min(track.Bodies.Count, state.Bodies.Length);
                 for (int i = 0; i < count; i++)
@@ -1703,6 +1874,8 @@ namespace YMM4Physics2D.Core.World
                     track.Bodies[i].IsSpawning = false;
                     track.Bodies[i].UpdateWorldAABB();
                 }
+                track.BrokenJoints.Clear();
+                foreach (var broken in state.BrokenJoints) track.BrokenJoints.Add(broken);
             }
 
             contactCache.Clear();

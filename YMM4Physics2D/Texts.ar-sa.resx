@@ -275,4 +275,114 @@
 <data name="CorrectionSlop" xml:space="preserve"><value>التداخل المسموح</value></data>
 <data name="CorrectionSlopDescription" xml:space="preserve"><value>لا يُصحَّح التداخل الأصغر من هذا</value></data>
 <data name="ConfirmResetWorld" xml:space="preserve"><value>هل تريد استعادة إعدادات هذا العالم إلى الافتراضي؟</value></data>
+<data name="MaterialPreset" xml:space="preserve"><value>إعداد مسبق للمادة</value></data>
+<data name="MaterialPresetDescription" xml:space="preserve"><value>يضبط الكتلة والارتداد والاحتكاك والتخميد دفعة واحدة</value></data>
+<data name="MaterialCustom" xml:space="preserve"><value>مخصص</value></data>
+<data name="MaterialRubber" xml:space="preserve"><value>مطاط</value></data>
+<data name="MaterialIce" xml:space="preserve"><value>جليد</value></data>
+<data name="MaterialIron" xml:space="preserve"><value>حديد</value></data>
+<data name="MaterialWood" xml:space="preserve"><value>خشب</value></data>
+<data name="MaterialSuperBall" xml:space="preserve"><value>كرة مطاطية فائقة</value></data>
+<data name="MaterialFeather" xml:space="preserve"><value>ريشة</value></data>
+<data name="InitialVelocity" xml:space="preserve"><value>السرعة الابتدائية</value></data>
+<data name="InitialSpeed" xml:space="preserve"><value>السرعة الأولية</value></data>
+<data name="InitialSpeedDescription" xml:space="preserve"><value>سرعة الحركة عند الظهور</value></data>
+<data name="InitialAngle" xml:space="preserve"><value>زاوية الإطلاق</value></data>
+<data name="InitialAngularVelocity" xml:space="preserve"><value>الدوران الأولي</value></data>
+<data name="InitialAngularVelocityDescription" xml:space="preserve"><value>سرعة الدوران عند الظهور (درجة/ث)</value></data>
+<data name="CollisionGroup" xml:space="preserve"><value>مجموعة التصادم</value></data>
+<data name="CollisionGroupDescription" xml:space="preserve"><value>0 هو الافتراضي. اضبط 1-8 لتصفية التصادمات حسب المجموعة</value></data>
+<data name="CollideSameGroup" xml:space="preserve"><value>التصادم مع نفس المجموعة</value></data>
+<data name="CollideSameGroupDescription" xml:space="preserve"><value>عند الإيقاف تمر الأجسام في نفس المجموعة عبر بعضها</value></data>
+<data name="CollideOtherGroups" xml:space="preserve"><value>التصادم مع المجموعات الأخرى</value></data>
+<data name="CollideOtherGroupsDescription" xml:space="preserve"><value>عند الإيقاف تمر الأجسام من مجموعات مختلفة عبر بعضها</value></data>
+<data name="PhysicsImpulse" xml:space="preserve"><value>موجة صدمة فيزيائية</value></data>
+<data name="ImpulseMode" xml:space="preserve"><value>نوع الصدمة</value></data>
+<data name="ImpulseExplode" xml:space="preserve"><value>انفجار (شعاعي)</value></data>
+<data name="ImpulseImplode" xml:space="preserve"><value>جذب للداخل</value></data>
+<data name="ImpulseDirectional" xml:space="preserve"><value>اتجاه واحد</value></data>
+<data name="ImpulseRadius" xml:space="preserve"><value>نصف القطر</value></data>
+<data name="ImpulseRadiusDescription" xml:space="preserve"><value>يستخدم حدود العنصر عندما يكون 0</value></data>
+<data name="ImpulseFalloff" xml:space="preserve"><value>تضاؤل المسافة</value></data>
+<data name="ImpulseFalloffDescription" xml:space="preserve"><value>0 موحد 1 تضاؤل خطي والأعلى يتركز قرب المركز</value></data>
+<data name="ImpulseSpin" xml:space="preserve"><value>دفع دوراني</value></data>
+<data name="ImpulseDelayFrames" xml:space="preserve"><value>إطار الإطلاق</value></data>
+<data name="ImpulseIntervalFrames" xml:space="preserve"><value>فاصل التكرار</value></data>
+<data name="ImpulseIntervalDescription" xml:space="preserve"><value>0 يعمل مرة واحدة. 1 فأكثر يتكرر كل عدة إطارات</value></data>
+<data name="Slider" xml:space="preserve"><value>منزلق</value></data>
+<data name="SliderDescription" xml:space="preserve"><value>يسمح بالانزلاق فقط على محور واحد بالزاوية المحددة</value></data>
+<data name="SlideAngle" xml:space="preserve"><value>زاوية الانزلاق</value></data>
+<data name="JointMotor" xml:space="preserve"><value>محرك</value></data>
+<data name="EnableMotor" xml:space="preserve"><value>تفعيل المحرك</value></data>
+<data name="MotorSpeed" xml:space="preserve"><value>سرعة المحرك</value></data>
+<data name="MotorSpeedDescription" xml:space="preserve"><value>السرعة المستهدفة بالدرجة/ث للمفصل أو بكسل/ث للمنزلق</value></data>
+<data name="MaxMotorForce" xml:space="preserve"><value>أقصى قوة للمحرك</value></data>
+<data name="MaxMotorForceDescription" xml:space="preserve"><value>0 غير محدود. القيم الأعلى تدفع الأجسام الثقيلة بقوة أكبر</value></data>
+<data name="JointLimit" xml:space="preserve"><value>حد النطاق</value></data>
+<data name="EnableLimit" xml:space="preserve"><value>تفعيل الحد</value></data>
+<data name="LowerLimit" xml:space="preserve"><value>الحد الأدنى</value></data>
+<data name="UpperLimit" xml:space="preserve"><value>الحد الأعلى</value></data>
+<data name="LimitRangeDescription" xml:space="preserve"><value>النطاق بالدرجات للمفصل أو بالبكسل للمنزلق</value></data>
+<data name="BreakForce" xml:space="preserve"><value>قوة الكسر</value></data>
+<data name="BreakForceDescription" xml:space="preserve"><value>0 لا ينكسر أبدًا. ينكسر المفصل عند تجاوز هذه القوة</value></data>
+<data name="LineStyle" xml:space="preserve"><value>نمط الخط</value></data>
+<data name="LineStyleSolid" xml:space="preserve"><value>صلب</value></data>
+<data name="LineStyleSpring" xml:space="preserve"><value>نابض (متعرج)</value></data>
+<data name="LineStyleChain" xml:space="preserve"><value>سلسلة (متقطع)</value></data>
+<data name="LineStyleRope" xml:space="preserve"><value>حبل مرتخٍ</value></data>
+<data name="Vortex" xml:space="preserve"><value>دوامة / ثقب أسود</value></data>
+<data name="VortexDescription" xml:space="preserve"><value>يجذب الأجسام نحو المركز مع تدويرها</value></data>
+<data name="GravityZone" xml:space="preserve"><value>منطقة الجاذبية</value></data>
+<data name="GravityZoneDescription" xml:space="preserve"><value>يغيّر الجاذبية داخل النطاق فقط (0 لانعدام الجاذبية)</value></data>
+<data name="Conveyor" xml:space="preserve"><value>حزام ناقل</value></data>
+<data name="ConveyorDescription" xml:space="preserve"><value>ينقل الأجسام الملامسة بالاتجاه والسرعة المحددين</value></data>
+<data name="SurfaceZone" xml:space="preserve"><value>منطقة ارتداد / لاصقة</value></data>
+<data name="SurfaceZoneDescription" xml:space="preserve"><value>يستبدل الارتداد والاحتكاك والتخميد اللاصق داخل النطاق</value></data>
+<data name="VortexPull" xml:space="preserve"><value>قوة الجذب</value></data>
+<data name="VortexSpin" xml:space="preserve"><value>سرعة الدوران</value></data>
+<data name="ZoneRestitution" xml:space="preserve"><value>الارتداد (تجاوز)</value></data>
+<data name="ZoneFriction" xml:space="preserve"><value>الاحتكاك (تجاوز)</value></data>
+<data name="StickyDamping" xml:space="preserve"><value>تخميد لاصق</value></data>
+<data name="CollisionTriggerName" xml:space="preserve"><value>اسم مشغّل التصادم</value></data>
+<data name="CollisionTriggerNameDescription" xml:space="preserve"><value>اسم المشغّل الذي يعمل عند حدوث تصادم قوي</value></data>
+<data name="CollisionThreshold" xml:space="preserve"><value>عتبة التصادم</value></data>
+<data name="CollisionThresholdDescription" xml:space="preserve"><value>يعمل عندما تتجاوز سرعة التصادم (بكسل/ث) هذه العتبة</value></data>
+<data name="SoftBody" xml:space="preserve"><value>جسم مرن</value></data>
+<data name="SoftBodyDescription" xml:space="preserve"><value>يتشوه بمرونة مثل الجيلي مع الحفاظ على شكله</value></data>
+<data name="SoftStiffness" xml:space="preserve"><value>الصلابة</value></data>
+<data name="SoftDamping" xml:space="preserve"><value>تخميد المرونة</value></data>
+<data name="SoftGridSize" xml:space="preserve"><value>دقة الشبكة</value></data>
+<data name="Shatter" xml:space="preserve"><value>تحطيم</value></data>
+<data name="ShatterDescription" xml:space="preserve"><value>يحطم الصورة إلى شظايا متطايرة عند الصدمة أو في إطار محدد</value></data>
+<data name="ShatterMode" xml:space="preserve"><value>نمط التحطم</value></data>
+<data name="ShatterVoronoi" xml:space="preserve"><value>فورونوي (غير منتظم)</value></data>
+<data name="ShatterGrid" xml:space="preserve"><value>شبكة (مربعات)</value></data>
+<data name="ShatterPieces" xml:space="preserve"><value>عدد الشظايا</value></data>
+<data name="ShatterSeed" xml:space="preserve"><value>بذرة عشوائية</value></data>
+<data name="ShatterThreshold" xml:space="preserve"><value>عتبة صدمة التحطم</value></data>
+<data name="ShatterForceFrame" xml:space="preserve"><value>إطار التحطم الإجباري</value></data>
+<data name="ShatterSpread" xml:space="preserve"><value>سرعة التناثر</value></data>
+<data name="Emitter" xml:space="preserve"><value>باعث (توليد مستمر)</value></data>
+<data name="EmitterDescription" xml:space="preserve"><value>يولّد ويطلق نسخًا من العنصر باستمرار</value></data>
+<data name="EmitRate" xml:space="preserve"><value>معدل التوليد</value></data>
+<data name="MaxEmitCount" xml:space="preserve"><value>الحد الأقصى للعدد</value></data>
+<data name="EmitSpreadAngle" xml:space="preserve"><value>زاوية الانتشار</value></data>
+<data name="EmitSpeedVariance" xml:space="preserve"><value>تفاوت السرعة</value></data>
+<data name="EmitLifetime" xml:space="preserve"><value>العمر الافتراضي</value></data>
+<data name="Trail" xml:space="preserve"><value>مسار</value></data>
+<data name="TrailDescription" xml:space="preserve"><value>يرسم خطًا على طول مسار حركة الجسم</value></data>
+<data name="TrailLength" xml:space="preserve"><value>طول المسار</value></data>
+<data name="TrailWidth" xml:space="preserve"><value>سمك المسار</value></data>
+<data name="TrailColor" xml:space="preserve"><value>لون المسار</value></data>
+<data name="TrailFade" xml:space="preserve"><value>تلاشي الطرف</value></data>
+<data name="Support" xml:space="preserve"><value>أدوات وتثبيت</value></data>
+<data name="ShowDebugOverlay" xml:space="preserve"><value>عرض التصحيح</value></data>
+<data name="ShowDebugOverlayDescription" xml:space="preserve"><value>يرسم حدود التصادم ومراكز الكتلة ومتجهات السرعة ونقاط المفاصل</value></data>
+<data name="BakeMode" xml:space="preserve"><value>تخزين مؤقت / تثبيت</value></data>
+<data name="BakeModeDescription" xml:space="preserve"><value>يثبّت النتائج في الذاكرة المؤقتة أو يصدر/يستورد بيانات JSON</value></data>
+<data name="BakeOff" xml:space="preserve"><value>إيقاف (محاكاة حية)</value></data>
+<data name="BakeLockCache" xml:space="preserve"><value>تثبيت الذاكرة المؤقتة</value></data>
+<data name="BakeExportJson" xml:space="preserve"><value>تصدير إلى JSON</value></data>
+<data name="BakeImportJson" xml:space="preserve"><value>استيراد من JSON</value></data>
+<data name="BakeFilePath" xml:space="preserve"><value>ملف JSON المثبت</value></data>
 </root>

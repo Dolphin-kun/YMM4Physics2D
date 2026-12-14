@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.Numerics;
 using System.Windows.Media;
 using YMM4Physics2D.Core.World;
@@ -28,6 +28,24 @@ namespace YMM4Physics2D.Joints
 
         [Display(Name = nameof(Texts.Weld), Description = nameof(Texts.WeldDescription), ResourceType = typeof(Texts))]
         Weld = 16,
+
+        [Display(Name = nameof(Texts.Slider), Description = nameof(Texts.SliderDescription), ResourceType = typeof(Texts))]
+        Slider = 32,
+    }
+
+    internal enum JointLineStyle
+    {
+        [Display(Name = nameof(Texts.LineStyleSolid), ResourceType = typeof(Texts))]
+        Solid = 0,
+
+        [Display(Name = nameof(Texts.LineStyleSpring), ResourceType = typeof(Texts))]
+        Spring = 1,
+
+        [Display(Name = nameof(Texts.LineStyleChain), ResourceType = typeof(Texts))]
+        Chain = 2,
+
+        [Display(Name = nameof(Texts.LineStyleRope), ResourceType = typeof(Texts))]
+        Rope = 3,
     }
 
     internal enum JointTargetMode
@@ -76,9 +94,12 @@ namespace YMM4Physics2D.Joints
         public string TargetName { get => targetName; set => Set(ref targetName, value ?? string.Empty, nameof(TargetName), nameof(Label)); }
         string targetName = string.Empty;
 
+        public bool ShowMotorOptions => JointType is JointType.Hinge or JointType.Slider && EnableMotor;
+        public bool ShowLimitOptions => JointType is JointType.Hinge or JointType.Slider && EnableLimit;
+
         [Display(GroupName = nameof(Texts.Connection), Name = nameof(Texts.Kind), Description = nameof(Texts.Connection), ResourceType = typeof(Texts))]
         [EnumComboBox]
-        public JointType JointType { get => jointType; set => Set(ref jointType, value, nameof(JointType), nameof(Label)); }
+        public JointType JointType { get => jointType; set => Set(ref jointType, value, nameof(JointType), nameof(Label), nameof(ShowMotorOptions), nameof(ShowLimitOptions)); }
         JointType jointType = JointType.Rope;
 
         [ShowPropertyEditorWhen(nameof(JointType), JointType.Rope | JointType.Distance | JointType.Spring)]
@@ -101,6 +122,55 @@ namespace YMM4Physics2D.Joints
         [Range(0, 100)]
         public double DampingRatio { get => dampingRatio; set => Set(ref dampingRatio, value); }
         double dampingRatio = 0.3;
+
+        [ShowPropertyEditorWhen(nameof(JointType), JointType.Slider)]
+        [Display(GroupName = nameof(Texts.Connection), Name = nameof(Texts.SlideAngle), Description = nameof(Texts.DirectionDescription), ResourceType = typeof(Texts))]
+        [TextBoxSlider("F0", "°", -180, 180)]
+        public double SlideAngle { get => slideAngle; set => Set(ref slideAngle, value); }
+        double slideAngle;
+
+        [Display(GroupName = nameof(Texts.Connection), Name = nameof(Texts.BreakForce), Description = nameof(Texts.BreakForceDescription), ResourceType = typeof(Texts))]
+        [TextBoxSlider("F0", "", 0, 50000)]
+        [Range(0, 10000000)]
+        public double BreakForce { get => breakForce; set => Set(ref breakForce, value); }
+        double breakForce;
+
+        [ShowPropertyEditorWhen(nameof(JointType), JointType.Hinge | JointType.Slider)]
+        [Display(GroupName = nameof(Texts.JointMotor), Name = nameof(Texts.EnableMotor), ResourceType = typeof(Texts))]
+        [ToggleSlider]
+        public bool EnableMotor { get => enableMotor; set => Set(ref enableMotor, value, nameof(EnableMotor), nameof(ShowMotorOptions)); }
+        bool enableMotor;
+
+        [ShowPropertyEditorWhen(nameof(ShowMotorOptions), true)]
+        [Display(GroupName = nameof(Texts.JointMotor), Name = nameof(Texts.MotorSpeed), Description = nameof(Texts.MotorSpeedDescription), ResourceType = typeof(Texts))]
+        [TextBoxSlider("F0", "", -720, 720)]
+        public double MotorSpeed { get => motorSpeed; set => Set(ref motorSpeed, value); }
+        double motorSpeed = 180;
+
+        [ShowPropertyEditorWhen(nameof(ShowMotorOptions), true)]
+        [Display(GroupName = nameof(Texts.JointMotor), Name = nameof(Texts.MaxMotorForce), Description = nameof(Texts.MaxMotorForceDescription), ResourceType = typeof(Texts))]
+        [TextBoxSlider("F0", "", 0, 50000)]
+        [Range(0, 10000000)]
+        public double MaxMotorForce { get => maxMotorForce; set => Set(ref maxMotorForce, value); }
+        double maxMotorForce;
+
+        [ShowPropertyEditorWhen(nameof(JointType), JointType.Hinge | JointType.Slider)]
+        [Display(GroupName = nameof(Texts.JointLimit), Name = nameof(Texts.EnableLimit), ResourceType = typeof(Texts))]
+        [ToggleSlider]
+        public bool EnableLimit { get => enableLimit; set => Set(ref enableLimit, value, nameof(EnableLimit), nameof(ShowLimitOptions)); }
+        bool enableLimit;
+
+        [ShowPropertyEditorWhen(nameof(ShowLimitOptions), true)]
+        [Display(GroupName = nameof(Texts.JointLimit), Name = nameof(Texts.LowerLimit), Description = nameof(Texts.LimitRangeDescription), ResourceType = typeof(Texts))]
+        [TextBoxSlider("F0", "", -360, 360)]
+        public double LowerLimit { get => lowerLimit; set => Set(ref lowerLimit, value); }
+        double lowerLimit = -45;
+
+        [ShowPropertyEditorWhen(nameof(ShowLimitOptions), true)]
+        [Display(GroupName = nameof(Texts.JointLimit), Name = nameof(Texts.UpperLimit), Description = nameof(Texts.LimitRangeDescription), ResourceType = typeof(Texts))]
+        [TextBoxSlider("F0", "", -360, 360)]
+        public double UpperLimit { get => upperLimit; set => Set(ref upperLimit, value); }
+        double upperLimit = 45;
 
         [ShowPropertyEditorWhen(nameof(TargetMode), JointTargetMode.Layer | JointTargetMode.Name | JointTargetMode.Previous)]
         [Display(GroupName = nameof(Texts.Connection), Name = nameof(Texts.CollideConnected), Description = nameof(Texts.CollideConnectedDescription), ResourceType = typeof(Texts))]
@@ -139,6 +209,11 @@ namespace YMM4Physics2D.Joints
         public Color LineColor { get => lineColor; set => Set(ref lineColor, value); }
         Color lineColor = Colors.White;
 
+        [Display(GroupName = nameof(Texts.Display), Name = nameof(Texts.LineStyle), ResourceType = typeof(Texts))]
+        [EnumComboBox]
+        public JointLineStyle LineStyle { get => lineStyle; set => Set(ref lineStyle, value); }
+        JointLineStyle lineStyle = JointLineStyle.Solid;
+
         internal Guid? SceneId { get; set; }
 
         Guid? ISceneAware.SceneId => SceneId;
@@ -157,7 +232,16 @@ namespace YMM4Physics2D.Joints
                 (float)DampingRatio,
                 CollideConnected,
                 (float)LineWidth,
-                (uint)(LineColor.A << 24 | LineColor.R << 16 | LineColor.G << 8 | LineColor.B));
+                (uint)(LineColor.A << 24 | LineColor.R << 16 | LineColor.G << 8 | LineColor.B),
+                (Core.World.JointLineStyle)LineStyle,
+                EnableMotor,
+                (float)MotorSpeed,
+                (float)MaxMotorForce,
+                EnableLimit,
+                (float)LowerLimit,
+                (float)UpperLimit,
+                (float)BreakForce,
+                (float)SlideAngle);
         }
 
         private static string GetDisplayName(JointType value) => value switch
@@ -167,6 +251,7 @@ namespace YMM4Physics2D.Joints
             JointType.Spring => Texts.Spring,
             JointType.Hinge => Texts.Hinge,
             JointType.Weld => Texts.Weld,
+            JointType.Slider => Texts.Slider,
             _ => value.ToString(),
         };
 

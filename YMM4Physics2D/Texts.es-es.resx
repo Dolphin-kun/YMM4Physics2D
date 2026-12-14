@@ -275,4 +275,114 @@
 <data name="CorrectionSlop" xml:space="preserve"><value>Solapamiento permitido</value></data>
 <data name="CorrectionSlopDescription" xml:space="preserve"><value>No se corrige un solapamiento menor que este</value></data>
 <data name="ConfirmResetWorld" xml:space="preserve"><value>¿Restablecer los ajustes de este mundo?</value></data>
+<data name="MaterialPreset" xml:space="preserve"><value>Preajuste de material</value></data>
+<data name="MaterialPresetDescription" xml:space="preserve"><value>Configura masa restitución fricción y amortiguación a la vez</value></data>
+<data name="MaterialCustom" xml:space="preserve"><value>Personalizado</value></data>
+<data name="MaterialRubber" xml:space="preserve"><value>Goma</value></data>
+<data name="MaterialIce" xml:space="preserve"><value>Hielo</value></data>
+<data name="MaterialIron" xml:space="preserve"><value>Hierro</value></data>
+<data name="MaterialWood" xml:space="preserve"><value>Madera</value></data>
+<data name="MaterialSuperBall" xml:space="preserve"><value>Superbola</value></data>
+<data name="MaterialFeather" xml:space="preserve"><value>Pluma</value></data>
+<data name="InitialVelocity" xml:space="preserve"><value>Velocidad inicial</value></data>
+<data name="InitialSpeed" xml:space="preserve"><value>Rapidez inicial</value></data>
+<data name="InitialSpeedDescription" xml:space="preserve"><value>Velocidad de movimiento al aparecer</value></data>
+<data name="InitialAngle" xml:space="preserve"><value>Ángulo de lanzamiento</value></data>
+<data name="InitialAngularVelocity" xml:space="preserve"><value>Giro inicial</value></data>
+<data name="InitialAngularVelocityDescription" xml:space="preserve"><value>Velocidad de rotación al aparecer (grad/s)</value></data>
+<data name="CollisionGroup" xml:space="preserve"><value>Grupo de colisión</value></data>
+<data name="CollisionGroupDescription" xml:space="preserve"><value>0 es predeterminado. Usa 1-8 para filtrar colisiones por grupo</value></data>
+<data name="CollideSameGroup" xml:space="preserve"><value>Colisionar mismo grupo</value></data>
+<data name="CollideSameGroupDescription" xml:space="preserve"><value>Al desactivarlo los objetos del mismo grupo se atraviesan</value></data>
+<data name="CollideOtherGroups" xml:space="preserve"><value>Colisionar otros grupos</value></data>
+<data name="CollideOtherGroupsDescription" xml:space="preserve"><value>Al desactivarlo los objetos de otros grupos se atraviesan</value></data>
+<data name="PhysicsImpulse" xml:space="preserve"><value>Impulso físico</value></data>
+<data name="ImpulseMode" xml:space="preserve"><value>Modo de impulso</value></data>
+<data name="ImpulseExplode" xml:space="preserve"><value>Explosión (radial)</value></data>
+<data name="ImpulseImplode" xml:space="preserve"><value>Implosión</value></data>
+<data name="ImpulseDirectional" xml:space="preserve"><value>Direccional</value></data>
+<data name="ImpulseRadius" xml:space="preserve"><value>Radio</value></data>
+<data name="ImpulseRadiusDescription" xml:space="preserve"><value>Usa los límites del elemento cuando es 0</value></data>
+<data name="ImpulseFalloff" xml:space="preserve"><value>Atenuación por distancia</value></data>
+<data name="ImpulseFalloffDescription" xml:space="preserve"><value>0 es uniforme 1 es lineal valores mayores concentran en el centro</value></data>
+<data name="ImpulseSpin" xml:space="preserve"><value>Impulso de giro</value></data>
+<data name="ImpulseDelayFrames" xml:space="preserve"><value>Fotograma de disparo</value></data>
+<data name="ImpulseIntervalFrames" xml:space="preserve"><value>Intervalo de repetición</value></data>
+<data name="ImpulseIntervalDescription" xml:space="preserve"><value>0 dispara una vez. 1 o más repite cada N fotogramas</value></data>
+<data name="Slider" xml:space="preserve"><value>Deslizador</value></data>
+<data name="SliderDescription" xml:space="preserve"><value>Permite deslizar solo a lo largo de un eje en el ángulo indicado</value></data>
+<data name="SlideAngle" xml:space="preserve"><value>Ángulo de deslizamiento</value></data>
+<data name="JointMotor" xml:space="preserve"><value>Motor</value></data>
+<data name="EnableMotor" xml:space="preserve"><value>Activar motor</value></data>
+<data name="MotorSpeed" xml:space="preserve"><value>Velocidad del motor</value></data>
+<data name="MotorSpeedDescription" xml:space="preserve"><value>Velocidad objetivo en grad/s para bisagra o px/s para deslizador</value></data>
+<data name="MaxMotorForce" xml:space="preserve"><value>Fuerza máxima del motor</value></data>
+<data name="MaxMotorForceDescription" xml:space="preserve"><value>0 es ilimitado. Valores altos impulsan objetos pesados con más fuerza</value></data>
+<data name="JointLimit" xml:space="preserve"><value>Límite de rango</value></data>
+<data name="EnableLimit" xml:space="preserve"><value>Activar límite</value></data>
+<data name="LowerLimit" xml:space="preserve"><value>Límite inferior</value></data>
+<data name="UpperLimit" xml:space="preserve"><value>Límite superior</value></data>
+<data name="LimitRangeDescription" xml:space="preserve"><value>Rango en grados para bisagra o px para deslizador</value></data>
+<data name="BreakForce" xml:space="preserve"><value>Fuerza de ruptura</value></data>
+<data name="BreakForceDescription" xml:space="preserve"><value>0 nunca se rompe. La articulación se rompe al superar esta fuerza</value></data>
+<data name="LineStyle" xml:space="preserve"><value>Estilo de línea</value></data>
+<data name="LineStyleSolid" xml:space="preserve"><value>Sólida</value></data>
+<data name="LineStyleSpring" xml:space="preserve"><value>Resorte (zigzag)</value></data>
+<data name="LineStyleChain" xml:space="preserve"><value>Cadena (discontinua)</value></data>
+<data name="LineStyleRope" xml:space="preserve"><value>Cuerda floja</value></data>
+<data name="Vortex" xml:space="preserve"><value>Vórtice / Agujero negro</value></data>
+<data name="VortexDescription" xml:space="preserve"><value>Atrae los objetos hacia el centro mientras los hace girar</value></data>
+<data name="GravityZone" xml:space="preserve"><value>Zona de gravedad</value></data>
+<data name="GravityZoneDescription" xml:space="preserve"><value>Cambia la gravedad dentro del área (0 para gravedad cero)</value></data>
+<data name="Conveyor" xml:space="preserve"><value>Cinta transportadora</value></data>
+<data name="ConveyorDescription" xml:space="preserve"><value>Mueve los objetos en la dirección y velocidad indicadas</value></data>
+<data name="SurfaceZone" xml:space="preserve"><value>Zona rebote / pegajosa</value></data>
+<data name="SurfaceZoneDescription" xml:space="preserve"><value>Sobrescribe restitución fricción y amortiguación pegajosa en el área</value></data>
+<data name="VortexPull" xml:space="preserve"><value>Fuerza de atracción</value></data>
+<data name="VortexSpin" xml:space="preserve"><value>Velocidad de giro</value></data>
+<data name="ZoneRestitution" xml:space="preserve"><value>Restitución (anular)</value></data>
+<data name="ZoneFriction" xml:space="preserve"><value>Fricción (anular)</value></data>
+<data name="StickyDamping" xml:space="preserve"><value>Amortiguación pegajosa</value></data>
+<data name="CollisionTriggerName" xml:space="preserve"><value>Nombre del disparador de colisión</value></data>
+<data name="CollisionTriggerNameDescription" xml:space="preserve"><value>Nombre del disparador activado al ocurrir un impacto fuerte</value></data>
+<data name="CollisionThreshold" xml:space="preserve"><value>Umbral de impacto</value></data>
+<data name="CollisionThresholdDescription" xml:space="preserve"><value>Se activa cuando la velocidad de impacto (px/s) supera este umbral</value></data>
+<data name="SoftBody" xml:space="preserve"><value>Cuerpo blando</value></data>
+<data name="SoftBodyDescription" xml:space="preserve"><value>Se deforma suavemente como gelatina manteniendo su forma</value></data>
+<data name="SoftStiffness" xml:space="preserve"><value>Rigidez</value></data>
+<data name="SoftDamping" xml:space="preserve"><value>Amortiguación blanda</value></data>
+<data name="SoftGridSize" xml:space="preserve"><value>Resolución de malla</value></data>
+<data name="Shatter" xml:space="preserve"><value>Destrucción</value></data>
+<data name="ShatterDescription" xml:space="preserve"><value>Rompe la imagen en fragmentos al impactar o en un fotograma fijo</value></data>
+<data name="ShatterMode" xml:space="preserve"><value>Patrón de fractura</value></data>
+<data name="ShatterVoronoi" xml:space="preserve"><value>Voronoi (irregular)</value></data>
+<data name="ShatterGrid" xml:space="preserve"><value>Cuadrícula (bloques)</value></data>
+<data name="ShatterPieces" xml:space="preserve"><value>Cantidad de fragmentos</value></data>
+<data name="ShatterSeed" xml:space="preserve"><value>Semilla aleatoria</value></data>
+<data name="ShatterThreshold" xml:space="preserve"><value>Umbral de impacto para romper</value></data>
+<data name="ShatterForceFrame" xml:space="preserve"><value>Fotograma de ruptura forzada</value></data>
+<data name="ShatterSpread" xml:space="preserve"><value>Velocidad de dispersión</value></data>
+<data name="Emitter" xml:space="preserve"><value>Emisor</value></data>
+<data name="EmitterDescription" xml:space="preserve"><value>Genera y lanza copias del elemento continuamente</value></data>
+<data name="EmitRate" xml:space="preserve"><value>Tasa de emisión</value></data>
+<data name="MaxEmitCount" xml:space="preserve"><value>Cantidad máxima</value></data>
+<data name="EmitSpreadAngle" xml:space="preserve"><value>Ángulo de dispersión</value></data>
+<data name="EmitSpeedVariance" xml:space="preserve"><value>Variación de velocidad</value></data>
+<data name="EmitLifetime" xml:space="preserve"><value>Duración</value></data>
+<data name="Trail" xml:space="preserve"><value>Estela</value></data>
+<data name="TrailDescription" xml:space="preserve"><value>Dibuja una línea a lo largo de la trayectoria del objeto</value></data>
+<data name="TrailLength" xml:space="preserve"><value>Longitud de estela</value></data>
+<data name="TrailWidth" xml:space="preserve"><value>Grosor de estela</value></data>
+<data name="TrailColor" xml:space="preserve"><value>Color de estela</value></data>
+<data name="TrailFade" xml:space="preserve"><value>Desvanecer cola</value></data>
+<data name="Support" xml:space="preserve"><value>Herramientas y horneado</value></data>
+<data name="ShowDebugOverlay" xml:space="preserve"><value>Superposición de depuración</value></data>
+<data name="ShowDebugOverlayDescription" xml:space="preserve"><value>Dibuja contornos de colisión centros vectores de velocidad y anclajes</value></data>
+<data name="BakeMode" xml:space="preserve"><value>Caché / Hornear</value></data>
+<data name="BakeModeDescription" xml:space="preserve"><value>Bloquea resultados en caché o exporta/importa datos JSON</value></data>
+<data name="BakeOff" xml:space="preserve"><value>Desactivado (en vivo)</value></data>
+<data name="BakeLockCache" xml:space="preserve"><value>Bloquear caché</value></data>
+<data name="BakeExportJson" xml:space="preserve"><value>Exportar a JSON</value></data>
+<data name="BakeImportJson" xml:space="preserve"><value>Importar desde JSON</value></data>
+<data name="BakeFilePath" xml:space="preserve"><value>Archivo JSON horneado</value></data>
 </root>

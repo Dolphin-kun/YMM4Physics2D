@@ -1,5 +1,6 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using YMM4Physics2D.Core.Bodies;
 using YMM4Physics2D.Core.Geometry;
 
@@ -22,6 +23,9 @@ namespace YMM4Physics2D.Core.World
             public Vector2 WorldPoint;
             public float RestLength;
             public float ReferenceAngle;
+            public Vector2 LocalAxis;
+            public float AccumulatedImpulse;
+            public bool IsBroken;
         }
 
         private readonly List<ActiveJoint> activeJoints = [];
@@ -32,6 +36,26 @@ namespace YMM4Physics2D.Core.World
         public void CollectBodyNames(ISet<string> names)
         {
             foreach (var name in Volatile.Read(ref bodyNames)) names.Add(name);
+        }
+
+        public bool HasOtherBodyName(string name, object excludeOwner)
+        {
+            if (string.IsNullOrEmpty(name)) return false;
+            if (!Monitor.TryEnter(syncRoot)) return false;
+            try
+            {
+                foreach (var track in tracks)
+                {
+                    if (track.IsRemoved || track.IsArea) continue;
+                    if (ReferenceEquals(track.Key.Owner, excludeOwner)) continue;
+                    if (track.Name == name) return true;
+                }
+                return false;
+            }
+            finally
+            {
+                Monitor.Exit(syncRoot);
+            }
         }
 
         public void CollectTriggerNames(ISet<string> names)
@@ -45,9 +69,16 @@ namespace YMM4Physics2D.Core.World
             var triggers = new List<string>();
             foreach (var track in tracks)
             {
-                if (track.IsRemoved || string.IsNullOrEmpty(track.Name)) continue;
-                if (!track.IsArea) bodies.Add(track.Name);
-                else if (track.Area is { Kind: AreaKind.Trigger }) triggers.Add(track.Name);
+                if (track.IsRemoved) continue;
+                if (!track.IsArea)
+                {
+                    if (!string.IsNullOrEmpty(track.Name)) bodies.Add(track.Name);
+                    if (!string.IsNullOrEmpty(track.CollisionTriggerName)) triggers.Add(track.CollisionTriggerName);
+                }
+                else if (track.Area is { Kind: AreaKind.Trigger } && !string.IsNullOrEmpty(track.Name))
+                {
+                    triggers.Add(track.Name);
+                }
             }
             Volatile.Write(ref bodyNames, [.. bodies]);
             Volatile.Write(ref triggerNames, [.. triggers]);
@@ -103,6 +134,7 @@ namespace YMM4Physics2D.Core.World
 
                 foreach (var entry in track.Joints)
                 {
+                    if (track.BrokenJoints.Contains(entry.Key)) continue;
                     var definition = entry.Definition;
 
                     BodyTrack? target = null;
@@ -142,6 +174,11 @@ namespace YMM4Physics2D.Core.World
                     }
 
                     if (!TryGetInitialPlacement(track, target, definition, out joint.RestLength, out joint.ReferenceAngle)) continue;
+
+                    float slideRad = definition.SlideAngle * (MathF.PI / 180f);
+                    joint.LocalAxis = new Vector2(MathF.Cos(slideRad), MathF.Sin(slideRad));
+                    joint.AccumulatedImpulse = 0f;
+                    joint.IsBroken = false;
 
                     activeJoints.Add(joint);
                 }
@@ -282,16 +319,38 @@ namespace YMM4Physics2D.Core.World
 
         private bool IsCollisionDisabled(RigidBody bodyA, RigidBody bodyB)
         {
-            if (nonCollidingPairs.Count == 0) return false;
-            if (bodyA.Owner is not BodyTrack trackA || bodyB.Owner is not BodyTrack trackB || trackA == trackB) return false;
-            return nonCollidingPairs.Contains(PairKey(trackA, trackB));
+            if (bodyA.Owner is BodyTrack trackA && bodyB.Owner is BodyTrack trackB)
+            {
+                if (trackA == trackB && trackA.IsSoftBody) return true;
+
+                if (trackA != trackB && nonCollidingPairs.Count > 0 && nonCollidingPairs.Contains(PairKey(trackA, trackB)))
+                {
+                    return true;
+                }
+
+                if (bodyA.CollisionGroup != 0 || bodyB.CollisionGroup != 0)
+                {
+                    bool sameGroup = bodyA.CollisionGroup == bodyB.CollisionGroup;
+                    if (sameGroup)
+                    {
+                        if (!bodyA.CollideSameGroup || !bodyB.CollideSameGroup) return true;
+                    }
+                    else
+                    {
+                        if (!bodyA.CollideOtherGroups || !bodyB.CollideOtherGroups) return true;
+                    }
+                }
+            }
+            return false;
         }
 
         private void ApplySprings(float deltaTime)
         {
-            foreach (var joint in activeJoints)
+            var span = CollectionsMarshal.AsSpan(activeJoints);
+            for (int i = 0; i < span.Length; i++)
             {
-                if (joint.Definition.Type != JointType.Spring || IsSpawning(joint)) continue;
+                ref var joint = ref span[i];
+                if (joint.IsBroken || joint.Definition.Type != JointType.Spring || IsSpawning(joint)) continue;
 
                 var anchors = GetAnchors(joint);
                 Vector2 delta = anchors.PointB - anchors.PointA;
@@ -311,6 +370,7 @@ namespace YMM4Physics2D.Core.World
                 float speed = Vector2.Dot(anchors.VelocityB - anchors.VelocityA, axis);
                 float impulse = -(stiffness * stretch + damping * speed) * deltaTime;
 
+                joint.AccumulatedImpulse += MathF.Abs(impulse);
                 ApplyJointImpulse(joint, anchors, axis * impulse);
             }
         }
@@ -318,20 +378,30 @@ namespace YMM4Physics2D.Core.World
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         private void SolveJoints()
         {
-            foreach (var joint in activeJoints)
+            var span = CollectionsMarshal.AsSpan(activeJoints);
+            for (int i = 0; i < span.Length; i++)
             {
-                if (IsSpawning(joint)) continue;
+                ref var joint = ref span[i];
+                if (joint.IsBroken || IsSpawning(joint)) continue;
 
                 switch (joint.Definition.Type)
                 {
                     case JointType.Hinge:
+                        SolvePointConstraint(ref joint);
+                        if (joint.Definition.EnableMotor) SolveHingeMotor(ref joint, substepDelta);
+                        if (joint.Definition.EnableLimit) SolveHingeLimit(ref joint);
+                        break;
                     case JointType.Weld:
-                        SolvePointConstraint(joint);
-                        if (joint.Definition.Type == JointType.Weld) SolveAngleConstraint(joint);
+                        SolvePointConstraint(ref joint);
+                        SolveAngleConstraint(ref joint);
                         break;
                     case JointType.Distance:
                     case JointType.Rope:
-                        SolveDistanceConstraint(joint, joint.Definition.Type == JointType.Rope);
+                        SolveDistanceConstraint(ref joint, joint.Definition.Type == JointType.Rope);
+                        break;
+                    case JointType.Slider:
+                        SolveSliderConstraint(ref joint, substepDelta);
+                        SolveAngleConstraint(ref joint);
                         break;
                 }
             }
@@ -342,22 +412,31 @@ namespace YMM4Physics2D.Core.World
         {
             if (activeJoints.Count == 0) return;
 
+            var span = CollectionsMarshal.AsSpan(activeJoints);
             for (int iteration = 0; iteration < JointPositionIterations; iteration++)
             {
-                foreach (var joint in activeJoints)
+                for (int i = 0; i < span.Length; i++)
                 {
-                    if (IsSpawning(joint)) continue;
+                    ref var joint = ref span[i];
+                    if (joint.IsBroken || IsSpawning(joint)) continue;
 
                     switch (joint.Definition.Type)
                     {
                         case JointType.Hinge:
+                            CorrectPoint(joint);
+                            if (joint.Definition.EnableLimit) CorrectHingeLimit(joint);
+                            break;
                         case JointType.Weld:
                             CorrectPoint(joint);
-                            if (joint.Definition.Type == JointType.Weld) CorrectAngle(joint);
+                            CorrectAngle(joint);
                             break;
                         case JointType.Distance:
                         case JointType.Rope:
                             CorrectDistance(joint, joint.Definition.Type == JointType.Rope);
+                            break;
+                        case JointType.Slider:
+                            CorrectSlider(joint);
+                            CorrectAngle(joint);
                             break;
                     }
                 }
@@ -365,8 +444,35 @@ namespace YMM4Physics2D.Core.World
 
             foreach (var joint in activeJoints)
             {
+                if (joint.IsBroken) continue;
                 joint.BodyA.UpdateWorldAABB();
                 joint.BodyB?.UpdateWorldAABB();
+            }
+        }
+
+        private void CheckJointBreakage(float deltaTime)
+        {
+            if (activeJoints.Count == 0 || deltaTime <= 0f) return;
+
+            var span = CollectionsMarshal.AsSpan(activeJoints);
+            for (int i = 0; i < span.Length; i++)
+            {
+                ref var joint = ref span[i];
+                if (joint.IsBroken || joint.Definition.BreakForce <= 0f)
+                {
+                    joint.AccumulatedImpulse = 0f;
+                    continue;
+                }
+
+                float maxImpulse = joint.Definition.BreakForce * deltaTime;
+                if (joint.AccumulatedImpulse > maxImpulse)
+                {
+                    joint.IsBroken = true;
+                    joint.TrackA.BrokenJoints.Add(joint.Key);
+                    joint.BodyA.Wake();
+                    joint.BodyB?.Wake();
+                }
+                joint.AccumulatedImpulse = 0f;
             }
         }
 
@@ -447,16 +553,17 @@ namespace YMM4Physics2D.Core.World
             return true;
         }
 
-        private static void SolvePointConstraint(in ActiveJoint joint)
+        private static void SolvePointConstraint(ref ActiveJoint joint)
         {
             var anchors = GetAnchors(joint);
             Vector2 target = anchors.VelocityA - anchors.VelocityB;
             if (!TrySolvePointMatrix(joint, anchors, target, out var impulse)) return;
 
+            joint.AccumulatedImpulse += impulse.Length();
             ApplyJointImpulse(joint, anchors, impulse);
         }
 
-        private static void SolveAngleConstraint(in ActiveJoint joint)
+        private static void SolveAngleConstraint(ref ActiveJoint joint)
         {
             var bodyA = joint.BodyA;
             var bodyB = joint.BodyB;
@@ -471,7 +578,157 @@ namespace YMM4Physics2D.Core.World
             if (bodyB != null) bodyB.AngularVelocity += bodyB.InvInertia * impulse;
         }
 
-        private static void SolveDistanceConstraint(in ActiveJoint joint, bool isRope)
+        private static void SolveHingeMotor(ref ActiveJoint joint, float deltaTime)
+        {
+            var bodyA = joint.BodyA;
+            var bodyB = joint.BodyB;
+            float inertiaSum = bodyA.InvInertia + (bodyB?.InvInertia ?? 0f);
+            if (inertiaSum <= 0f) return;
+
+            float targetSpeed = joint.Definition.MotorSpeed * MathF.PI / 180f;
+            float relSpeed = bodyA.AngularVelocity - (bodyB?.AngularVelocity ?? 0f);
+            float impulse = (targetSpeed - relSpeed) / inertiaSum;
+
+            float maxImpulse = joint.Definition.MaxMotorForce > 0f
+                ? joint.Definition.MaxMotorForce * 1000f * deltaTime
+                : float.MaxValue;
+            impulse = Math.Clamp(impulse, -maxImpulse, maxImpulse);
+
+            bodyA.AngularVelocity += bodyA.InvInertia * impulse;
+            if (bodyB != null) bodyB.AngularVelocity -= bodyB.InvInertia * impulse;
+        }
+
+        private static void SolveHingeLimit(ref ActiveJoint joint)
+        {
+            var bodyA = joint.BodyA;
+            var bodyB = joint.BodyB;
+            float inertiaSum = bodyA.InvInertia + (bodyB?.InvInertia ?? 0f);
+            if (inertiaSum <= 0f) return;
+
+            float lower = MathF.Min(joint.Definition.LowerLimit, joint.Definition.UpperLimit) * MathF.PI / 180f;
+            float upper = MathF.Max(joint.Definition.LowerLimit, joint.Definition.UpperLimit) * MathF.PI / 180f;
+            float angle = bodyA.Rotation - (bodyB?.Rotation ?? 0f) + joint.ReferenceAngle;
+            float relSpeed = bodyA.AngularVelocity - (bodyB?.AngularVelocity ?? 0f);
+
+            if (angle < lower && relSpeed < 0f)
+            {
+                float impulse = -relSpeed / inertiaSum;
+                bodyA.AngularVelocity += bodyA.InvInertia * impulse;
+                if (bodyB != null) bodyB.AngularVelocity -= bodyB.InvInertia * impulse;
+            }
+            else if (angle > upper && relSpeed > 0f)
+            {
+                float impulse = -relSpeed / inertiaSum;
+                bodyA.AngularVelocity += bodyA.InvInertia * impulse;
+                if (bodyB != null) bodyB.AngularVelocity -= bodyB.InvInertia * impulse;
+            }
+        }
+
+        private static void CorrectHingeLimit(in ActiveJoint joint)
+        {
+            var bodyA = joint.BodyA;
+            var bodyB = joint.BodyB;
+            float inertiaSum = bodyA.InvInertia + (bodyB?.InvInertia ?? 0f);
+            if (inertiaSum <= 0f) return;
+
+            float lower = MathF.Min(joint.Definition.LowerLimit, joint.Definition.UpperLimit) * MathF.PI / 180f;
+            float upper = MathF.Max(joint.Definition.LowerLimit, joint.Definition.UpperLimit) * MathF.PI / 180f;
+            float angle = bodyA.Rotation - (bodyB?.Rotation ?? 0f) + joint.ReferenceAngle;
+
+            float error = angle < lower ? angle - lower : angle > upper ? angle - upper : 0f;
+            if (error == 0f) return;
+
+            float impulse = -error * JointPositionCorrection / inertiaSum;
+            bodyA.Rotation += bodyA.InvInertia * impulse;
+            if (bodyB != null) bodyB.Rotation -= bodyB.InvInertia * impulse;
+        }
+
+        private static void SolveSliderConstraint(ref ActiveJoint joint, float deltaTime)
+        {
+            var anchors = GetAnchors(joint);
+            Vector2 axis = joint.LocalAxis;
+            Vector2 perp = new(-axis.Y, axis.X);
+
+            float perpInvMass = EffectiveInvMass(joint, anchors, perp);
+            if (perpInvMass > 0f)
+            {
+                float perpSpeed = Vector2.Dot(anchors.VelocityB - anchors.VelocityA, perp);
+                float perpImpulse = -perpSpeed / perpInvMass;
+                joint.AccumulatedImpulse += MathF.Abs(perpImpulse);
+                ApplyJointImpulse(joint, anchors, perp * perpImpulse);
+            }
+
+            float axisInvMass = EffectiveInvMass(joint, anchors, axis);
+            if (axisInvMass <= 0f) return;
+
+            anchors = GetAnchors(joint);
+            Vector2 delta = anchors.PointA - anchors.PointB;
+            float translation = Vector2.Dot(delta, axis);
+            float relSpeed = Vector2.Dot(anchors.VelocityA - anchors.VelocityB, axis);
+
+            if (joint.Definition.EnableMotor)
+            {
+                float impulse = (joint.Definition.MotorSpeed - relSpeed) / axisInvMass;
+                float maxImpulse = joint.Definition.MaxMotorForce > 0f
+                    ? joint.Definition.MaxMotorForce * 100f * deltaTime
+                    : float.MaxValue;
+                impulse = Math.Clamp(impulse, -maxImpulse, maxImpulse);
+                ApplyJointImpulse(joint, anchors, -axis * impulse);
+            }
+
+            if (joint.Definition.EnableLimit)
+            {
+                float lower = MathF.Min(joint.Definition.LowerLimit, joint.Definition.UpperLimit);
+                float upper = MathF.Max(joint.Definition.LowerLimit, joint.Definition.UpperLimit);
+                anchors = GetAnchors(joint);
+                relSpeed = Vector2.Dot(anchors.VelocityA - anchors.VelocityB, axis);
+
+                if (translation < lower && relSpeed < 0f)
+                {
+                    float impulse = -relSpeed / axisInvMass;
+                    joint.AccumulatedImpulse += MathF.Abs(impulse);
+                    ApplyJointImpulse(joint, anchors, -axis * impulse);
+                }
+                else if (translation > upper && relSpeed > 0f)
+                {
+                    float impulse = -relSpeed / axisInvMass;
+                    joint.AccumulatedImpulse += MathF.Abs(impulse);
+                    ApplyJointImpulse(joint, anchors, -axis * impulse);
+                }
+            }
+        }
+
+        private static void CorrectSlider(in ActiveJoint joint)
+        {
+            var anchors = GetAnchors(joint);
+            Vector2 axis = joint.LocalAxis;
+            Vector2 perp = new(-axis.Y, axis.X);
+            Vector2 delta = anchors.PointA - anchors.PointB;
+
+            float perpError = Vector2.Dot(delta, perp);
+            float perpInvMass = EffectiveInvMass(joint, anchors, perp);
+            if (perpInvMass > 0f && MathF.Abs(perpError) > 1e-4f)
+            {
+                ApplyPositionImpulse(joint, anchors, perp * (perpError * JointPositionCorrection / perpInvMass));
+            }
+
+            if (joint.Definition.EnableLimit)
+            {
+                anchors = GetAnchors(joint);
+                delta = anchors.PointA - anchors.PointB;
+                float translation = Vector2.Dot(delta, axis);
+                float lower = MathF.Min(joint.Definition.LowerLimit, joint.Definition.UpperLimit);
+                float upper = MathF.Max(joint.Definition.LowerLimit, joint.Definition.UpperLimit);
+                float error = translation < lower ? translation - lower : translation > upper ? translation - upper : 0f;
+                float axisInvMass = EffectiveInvMass(joint, anchors, axis);
+                if (error != 0f && axisInvMass > 0f)
+                {
+                    ApplyPositionImpulse(joint, anchors, axis * (error * JointPositionCorrection / axisInvMass));
+                }
+            }
+        }
+
+        private static void SolveDistanceConstraint(ref ActiveJoint joint, bool isRope)
         {
             var anchors = GetAnchors(joint);
             Vector2 delta = anchors.PointB - anchors.PointA;
@@ -490,6 +747,7 @@ namespace YMM4Physics2D.Core.World
 
             if (isRope) impulse = MathF.Min(impulse, 0f);
 
+            joint.AccumulatedImpulse += MathF.Abs(impulse);
             ApplyJointImpulse(joint, anchors, axis * impulse);
         }
 
@@ -542,7 +800,7 @@ namespace YMM4Physics2D.Core.World
             int count = 0;
             foreach (var joint in activeJoints)
             {
-                if (joint.TrackA == track) count++;
+                if (!joint.IsBroken && joint.TrackA == track) count++;
             }
             if (count == 0) return [];
 
@@ -550,7 +808,7 @@ namespace YMM4Physics2D.Core.World
             int index = 0;
             foreach (var joint in activeJoints)
             {
-                if (joint.TrackA != track) continue;
+                if (joint.IsBroken || joint.TrackA != track) continue;
 
                 var anchors = GetAnchors(joint);
                 var toAnchorA = InverseLinear(track.SpawnedTransform * Matrix3x2.CreateRotation(joint.BodyA.Rotation));
@@ -558,7 +816,7 @@ namespace YMM4Physics2D.Core.World
                     ? InverseLinear(target.SpawnedTransform * Matrix3x2.CreateRotation(bodyB.Rotation))
                     : Matrix3x2.Identity;
 
-                frames[index++] = new JointFrame(joint.Key, anchors.PointA, anchors.PointB, true, toAnchorA, toAnchorB, joint.Definition.LineWidth, joint.Definition.LineColor);
+                frames[index++] = new JointFrame(joint.Key, anchors.PointA, anchors.PointB, true, toAnchorA, toAnchorB, joint.Definition.LineWidth, joint.Definition.LineColor, joint.Definition.LineStyle, joint.RestLength);
             }
             return frames;
         }
