@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.Numerics;
 using YMM4Physics2D.Core.World;
 using YMM4Physics2D.Shared;
@@ -31,7 +31,15 @@ namespace YMM4Physics2D
 
         [Display(GroupName = nameof(Texts.WorldEffect), Name = nameof(Texts.World), Description = nameof(Texts.WorldEffectWorldDescription), ResourceType = typeof(Texts))]
         [WorldNameEditor]
-        public string World { get => world; set => Set(ref world, value ?? string.Empty); }
+        public string World
+        {
+            get => world;
+            set
+            {
+                if (!Set(ref world, value ?? string.Empty)) return;
+                Core.PhysicsManager.RegisterWorldName(world);
+            }
+        }
         string world = string.Empty;
 
         [Display(GroupName = nameof(Texts.Gravity), Name = nameof(Texts.Strength), Description = nameof(Texts.GravityStrengthDescription), ResourceType = typeof(Texts))]

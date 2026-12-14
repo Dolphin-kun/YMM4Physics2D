@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 
 namespace YMM4Physics2D.Core.World
 {
@@ -8,6 +8,18 @@ namespace YMM4Physics2D.Core.World
         Water = 2,
         Trigger = 4,
         World = 8,
+        Impulse = 16,
+        Vortex = 32,
+        GravityZone = 64,
+        Conveyor = 128,
+        SurfaceZone = 256,
+    }
+
+    public enum ImpulseMode
+    {
+        Explode = 1,
+        Implode = 2,
+        Directional = 4,
     }
 
     public enum TriggerAction
@@ -32,7 +44,13 @@ namespace YMM4Physics2D.Core.World
         Vector2 WarpOffset,
         float FadeSeconds,
         Vector2 Gravity = default,
-        WallSides Walls = WallSides.None);
+        WallSides Walls = WallSides.None,
+        ImpulseMode ImpulseMode = ImpulseMode.Explode,
+        float ImpulseRadius = 0f,
+        float ImpulseFalloff = 1f,
+        float ImpulseSpin = 0f,
+        int ImpulseDelayFrames = 0,
+        int ImpulseIntervalFrames = 0);
 
     public delegate AreaParameters AreaParameterProvider(int localFrame, int length, int fps);
 

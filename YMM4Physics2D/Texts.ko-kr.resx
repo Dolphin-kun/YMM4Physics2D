@@ -275,4 +275,114 @@
 <data name="CorrectionSlop" xml:space="preserve"><value>허용하는 파고듦</value></data>
 <data name="CorrectionSlopDescription" xml:space="preserve"><value>이 이하의 작은 파고듦은 보정하지 않습니다</value></data>
 <data name="ConfirmResetWorld" xml:space="preserve"><value>이 월드의 설정을 기본값으로 되돌리시겠습니까?</value></data>
+<data name="MaterialPreset" xml:space="preserve"><value>재질 프리셋</value></data>
+<data name="MaterialPresetDescription" xml:space="preserve"><value>선택하면 질량·반발 계수·마찰·저항을 한 번에 설정합니다</value></data>
+<data name="MaterialCustom" xml:space="preserve"><value>사용자 지정</value></data>
+<data name="MaterialRubber" xml:space="preserve"><value>고무</value></data>
+<data name="MaterialIce" xml:space="preserve"><value>얼음</value></data>
+<data name="MaterialIron" xml:space="preserve"><value>철</value></data>
+<data name="MaterialWood" xml:space="preserve"><value>나무</value></data>
+<data name="MaterialSuperBall" xml:space="preserve"><value>슈퍼볼</value></data>
+<data name="MaterialFeather" xml:space="preserve"><value>깃털</value></data>
+<data name="InitialVelocity" xml:space="preserve"><value>초기 속도</value></data>
+<data name="InitialSpeed" xml:space="preserve"><value>초기 속력</value></data>
+<data name="InitialSpeedDescription" xml:space="preserve"><value>출현 시 이동 속도</value></data>
+<data name="InitialAngle" xml:space="preserve"><value>발사 방향</value></data>
+<data name="InitialAngularVelocity" xml:space="preserve"><value>초기 회전 속도</value></data>
+<data name="InitialAngularVelocityDescription" xml:space="preserve"><value>출현 시 회전 속도(도/초)</value></data>
+<data name="CollisionGroup" xml:space="preserve"><value>충돌 그룹</value></data>
+<data name="CollisionGroupDescription" xml:space="preserve"><value>0은 기본값입니다. 1~8을 설정하면 그룹별 충돌을 제어할 수 있습니다</value></data>
+<data name="CollideSameGroup" xml:space="preserve"><value>같은 그룹과 충돌</value></data>
+<data name="CollideSameGroupDescription" xml:space="preserve"><value>끄면 같은 충돌 그룹의 물체끼리 통과합니다</value></data>
+<data name="CollideOtherGroups" xml:space="preserve"><value>다른 그룹과 충돌</value></data>
+<data name="CollideOtherGroupsDescription" xml:space="preserve"><value>끄면 다른 충돌 그룹의 물체와 통과합니다</value></data>
+<data name="PhysicsImpulse" xml:space="preserve"><value>물리 충격파</value></data>
+<data name="ImpulseMode" xml:space="preserve"><value>충격 종류</value></data>
+<data name="ImpulseExplode" xml:space="preserve"><value>폭발(방사형)</value></data>
+<data name="ImpulseImplode" xml:space="preserve"><value>흡입</value></data>
+<data name="ImpulseDirectional" xml:space="preserve"><value>단방향</value></data>
+<data name="ImpulseRadius" xml:space="preserve"><value>범위 반경</value></data>
+<data name="ImpulseRadiusDescription" xml:space="preserve"><value>0일 때는 아이템의 사각형 범위를 사용합니다</value></data>
+<data name="ImpulseFalloff" xml:space="preserve"><value>거리 감쇠</value></data>
+<data name="ImpulseFalloffDescription" xml:space="preserve"><value>0이면 균일 1이면 선형 감쇠 클수록 중심 부근에 집중됩니다</value></data>
+<data name="ImpulseSpin" xml:space="preserve"><value>회전력</value></data>
+<data name="ImpulseDelayFrames" xml:space="preserve"><value>발화 프레임</value></data>
+<data name="ImpulseIntervalFrames" xml:space="preserve"><value>반복 간격</value></data>
+<data name="ImpulseIntervalDescription" xml:space="preserve"><value>0이면 1회만 실행. 1 이상이면 지정 프레임마다 반복합니다</value></data>
+<data name="Slider" xml:space="preserve"><value>슬라이더</value></data>
+<data name="SliderDescription" xml:space="preserve"><value>지정한 각도의 한 축 방향으로만 슬라이드하도록 합니다</value></data>
+<data name="SlideAngle" xml:space="preserve"><value>슬라이드 방향</value></data>
+<data name="JointMotor" xml:space="preserve"><value>모터</value></data>
+<data name="EnableMotor" xml:space="preserve"><value>모터 사용</value></data>
+<data name="MotorSpeed" xml:space="preserve"><value>모터 속도</value></data>
+<data name="MotorSpeedDescription" xml:space="preserve"><value>힌지는 도/초 슬라이더는 px/초 목표 속도입니다</value></data>
+<data name="MaxMotorForce" xml:space="preserve"><value>최대 모터 힘</value></data>
+<data name="MaxMotorForceDescription" xml:space="preserve"><value>0이면 무제한. 클수록 무거운 물체를 강하게 구동합니다</value></data>
+<data name="JointLimit" xml:space="preserve"><value>가동 범위 제한</value></data>
+<data name="EnableLimit" xml:space="preserve"><value>범위 제한</value></data>
+<data name="LowerLimit" xml:space="preserve"><value>하한</value></data>
+<data name="UpperLimit" xml:space="preserve"><value>상한</value></data>
+<data name="LimitRangeDescription" xml:space="preserve"><value>힌지는 각도(°) 슬라이더는 거리(px) 범위입니다</value></data>
+<data name="BreakForce" xml:space="preserve"><value>파단 강도</value></data>
+<data name="BreakForceDescription" xml:space="preserve"><value>0이면 끊어지지 않습니다. 이 힘을 넘으면 조인트가 끊어집니다</value></data>
+<data name="LineStyle" xml:space="preserve"><value>선 스타일</value></data>
+<data name="LineStyleSolid" xml:space="preserve"><value>직선</value></data>
+<data name="LineStyleSpring" xml:space="preserve"><value>스프링(지그재그)</value></data>
+<data name="LineStyleChain" xml:space="preserve"><value>체인(점선)</value></data>
+<data name="LineStyleRope" xml:space="preserve"><value>처진 로프</value></data>
+<data name="Vortex" xml:space="preserve"><value>소용돌이/블랙홀</value></data>
+<data name="VortexDescription" xml:space="preserve"><value>범위 안의 물체를 중심으로 끌어당기며 회전시킵니다</value></data>
+<data name="GravityZone" xml:space="preserve"><value>중력 변경/무중력</value></data>
+<data name="GravityZoneDescription" xml:space="preserve"><value>범위 안에서만 중력의 세기와 방향을 바꿉니다(0이면 무중력)</value></data>
+<data name="Conveyor" xml:space="preserve"><value>컨베이어 벨트</value></data>
+<data name="ConveyorDescription" xml:space="preserve"><value>닿은 물체를 지정한 방향과 속도로 옮깁니다</value></data>
+<data name="SurfaceZone" xml:space="preserve"><value>트램펄린/점착</value></data>
+<data name="SurfaceZoneDescription" xml:space="preserve"><value>범위 안의 물체의 반발·마찰·감쇠를 덮어씁니다</value></data>
+<data name="VortexPull" xml:space="preserve"><value>흡입력</value></data>
+<data name="VortexSpin" xml:space="preserve"><value>회전 속도</value></data>
+<data name="ZoneRestitution" xml:space="preserve"><value>반발 계수(덮어쓰기)</value></data>
+<data name="ZoneFriction" xml:space="preserve"><value>마찰(덮어쓰기)</value></data>
+<data name="StickyDamping" xml:space="preserve"><value>점착 감쇠</value></data>
+<data name="CollisionTriggerName" xml:space="preserve"><value>충돌 트리거 이름</value></data>
+<data name="CollisionTriggerNameDescription" xml:space="preserve"><value>강한 충돌이 발생했을 때 트리거 연동을 발화시키는 이름</value></data>
+<data name="CollisionThreshold" xml:space="preserve"><value>충돌 임계값</value></data>
+<data name="CollisionThresholdDescription" xml:space="preserve"><value>이 속도(px/s) 이상의 충돌에서 트리거가 반응합니다</value></data>
+<data name="SoftBody" xml:space="preserve"><value>연체(소프트바디)</value></data>
+<data name="SoftBodyDescription" xml:space="preserve"><value>젤리처럼 모양을 유지하며 말랑하게 변형됩니다</value></data>
+<data name="SoftStiffness" xml:space="preserve"><value>단단함</value></data>
+<data name="SoftDamping" xml:space="preserve"><value>흔들림 감쇠</value></data>
+<data name="SoftGridSize" xml:space="preserve"><value>변형 메시 세밀도</value></data>
+<data name="Shatter" xml:space="preserve"><value>파괴/분쇄</value></data>
+<data name="ShatterDescription" xml:space="preserve"><value>충격이나 지정 프레임에 이미지를 파편으로 깨뜨려 흩뿌립니다</value></data>
+<data name="ShatterMode" xml:space="preserve"><value>분할 패턴</value></data>
+<data name="ShatterVoronoi" xml:space="preserve"><value>보로노이(불규칙)</value></data>
+<data name="ShatterGrid" xml:space="preserve"><value>격자(타일)</value></data>
+<data name="ShatterPieces" xml:space="preserve"><value>파편 수</value></data>
+<data name="ShatterSeed" xml:space="preserve"><value>랜덤 시드</value></data>
+<data name="ShatterThreshold" xml:space="preserve"><value>파괴 충격 임계값</value></data>
+<data name="ShatterForceFrame" xml:space="preserve"><value>강제 파괴 프레임</value></data>
+<data name="ShatterSpread" xml:space="preserve"><value>비산 속도</value></data>
+<data name="Emitter" xml:space="preserve"><value>이미터(연속 생성)</value></data>
+<data name="EmitterDescription" xml:space="preserve"><value>아이템을 연속 생성해 발사·낙하시킵니다</value></data>
+<data name="EmitRate" xml:space="preserve"><value>생성 속도</value></data>
+<data name="MaxEmitCount" xml:space="preserve"><value>최대 개수</value></data>
+<data name="EmitSpreadAngle" xml:space="preserve"><value>확산 각도</value></data>
+<data name="EmitSpeedVariance" xml:space="preserve"><value>속도 편차</value></data>
+<data name="EmitLifetime" xml:space="preserve"><value>수명</value></data>
+<data name="Trail" xml:space="preserve"><value>궤적(트레일)</value></data>
+<data name="TrailDescription" xml:space="preserve"><value>물체가 이동한 궤적을 선으로 그립니다</value></data>
+<data name="TrailLength" xml:space="preserve"><value>궤적 길이</value></data>
+<data name="TrailWidth" xml:space="preserve"><value>궤적 굵기</value></data>
+<data name="TrailColor" xml:space="preserve"><value>궤적 색</value></data>
+<data name="TrailFade" xml:space="preserve"><value>끝부분 페이드</value></data>
+<data name="Support" xml:space="preserve"><value>제작 지원/베이크</value></data>
+<data name="ShowDebugOverlay" xml:space="preserve"><value>디버그 표시</value></data>
+<data name="ShowDebugOverlayDescription" xml:space="preserve"><value>콜라이더 윤곽·무게중심·속도 벡터·조인트 앵커를 화면에 그립니다</value></data>
+<data name="BakeMode" xml:space="preserve"><value>캐시/베이크</value></data>
+<data name="BakeModeDescription" xml:space="preserve"><value>계산 결과를 캐시에 고정하거나 JSON 파일로 저장·재생합니다</value></data>
+<data name="BakeOff" xml:space="preserve"><value>끄기(실시간 계산)</value></data>
+<data name="BakeLockCache" xml:space="preserve"><value>캐시 고정</value></data>
+<data name="BakeExportJson" xml:space="preserve"><value>JSON으로 내보내기</value></data>
+<data name="BakeImportJson" xml:space="preserve"><value>JSON에서 불러오기</value></data>
+<data name="BakeFilePath" xml:space="preserve"><value>베이크 JSON 파일</value></data>
 </root>

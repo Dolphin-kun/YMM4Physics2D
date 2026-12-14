@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using Vortice;
 using Vortice.Direct2D1;
 using YMM4Physics2D.Core.Bodies;
@@ -23,7 +23,20 @@ namespace YMM4Physics2D.Core.Controllers
         public BodyType BodyType { get; init; }
         public bool IsSeparate { get; init; }
         public float CollisionMargin { get; init; }
+        public int CollisionGroup { get; init; }
+        public bool CollideSameGroup { get; init; } = true;
+        public bool CollideOtherGroups { get; init; } = true;
+        public string CollisionTriggerName { get; init; } = string.Empty;
+        public float CollisionThreshold { get; init; } = 200f;
         public int FluidResolution { get; init; }
+        public int SoftGridSize { get; init; } = 4;
+        public ShatterConfig Shatter { get; init; }
+        public EmitterConfig Emitter { get; init; }
+        public bool IsTrailEnabled { get; init; }
+        public int TrailLength { get; init; } = 15;
+        public float TrailWidth { get; init; } = 6f;
+        public uint TrailColor { get; init; } = 0xFFFFFFFF;
+        public bool TrailFade { get; init; } = true;
         public ShapeUpdateMode ShapeUpdateMode { get; init; }
         public float SimplifyTolerance { get; init; }
         public TrackObservation Observation { get; init; }
@@ -37,6 +50,9 @@ namespace YMM4Physics2D.Core.Controllers
         public IPartEffectChain? PartEffects { get; init; }
         public float MotionBlurDuration { get; init; }
         public int MotionBlurSamples { get; init; } = 1;
+        public bool ShowDebugOverlay { get; init; }
+        public BakeMode BakeMode { get; init; }
+        public string BakeFilePath { get; init; } = string.Empty;
     }
 
     public sealed partial class RigidBodyController(object owner) : IDisposable
@@ -92,7 +108,15 @@ namespace YMM4Physics2D.Core.Controllers
         private InterpolationMode brushInterpolationMode;
 
         private ID2D1StrokeStyle? lineStrokeStyle;
+        private ID2D1StrokeStyle? chainStrokeStyle;
         private readonly Dictionary<uint, ID2D1SolidColorBrush> lineBrushes = [];
+        private ID2D1SolidColorBrush? trailBrush;
+        private bool trailEnabled;
+        private int trailLength = 15;
+        private float trailWidth = 6f;
+        private uint trailColor = 0xFFFFFFFF;
+        private bool trailFade = true;
+        private PartPose[]?[] trailHistory = [];
 
         private ID2D1Image? cacheCheckedInput;
         private bool isInputCacheable;
@@ -144,6 +168,14 @@ namespace YMM4Physics2D.Core.Controllers
             blurDuration = data.MotionBlurDuration;
             blurSamples = data.MotionBlurSamples;
             blurFps = Math.Max(1, data.WorldParameters.Fps);
+            trailEnabled = data.IsTrailEnabled;
+            trailLength = Math.Clamp(data.TrailLength, 2, 120);
+            trailWidth = MathF.Max(0.5f, data.TrailWidth);
+            trailColor = data.TrailColor;
+            trailFade = data.TrailFade;
+            showDebugOverlay = data.ShowDebugOverlay;
+
+            if (TryRenderFromBake(context, input, data)) return true;
 
             if (world == null && PhysicsManager.IsUiThread) isObserver = true;
             if (isObserver) return UpdateObserver(context, input, data);
@@ -175,7 +207,15 @@ namespace YMM4Physics2D.Core.Controllers
                 BodyType = data.BodyType,
                 IsSeparate = data.IsSeparate,
                 CollisionMargin = data.CollisionMargin,
+                CollisionGroup = data.CollisionGroup,
+                CollideSameGroup = data.CollideSameGroup,
+                CollideOtherGroups = data.CollideOtherGroups,
+                CollisionTriggerName = data.CollisionTriggerName,
+                CollisionThreshold = data.CollisionThreshold,
                 FluidResolution = data.FluidResolution,
+                SoftGridSize = data.SoftGridSize,
+                Shatter = data.Shatter,
+                Emitter = data.Emitter,
                 ShapeUpdateMode = data.ShapeUpdateMode,
                 Observation = data.Observation,
                 Parameters = data.Parameters,
@@ -194,6 +234,7 @@ namespace YMM4Physics2D.Core.Controllers
             }
 
             bool rendered = Render(context, input, data.TimelineFrame, data.InterpolationMode);
+            if (rendered) RecordBakeIfNeeded(data);
             if (isLast) FlushDeferred(currentWorld, data.GroupIndex, data.TimelineFrame);
             return rendered;
         }
@@ -209,7 +250,15 @@ namespace YMM4Physics2D.Core.Controllers
                 BodyType = data.BodyType,
                 IsSeparate = data.IsSeparate,
                 CollisionMargin = data.CollisionMargin,
+                CollisionGroup = data.CollisionGroup,
+                CollideSameGroup = data.CollideSameGroup,
+                CollideOtherGroups = data.CollideOtherGroups,
+                CollisionTriggerName = data.CollisionTriggerName,
+                CollisionThreshold = data.CollisionThreshold,
                 FluidResolution = data.FluidResolution,
+                SoftGridSize = data.SoftGridSize,
+                Shatter = data.Shatter,
+                Emitter = data.Emitter,
                 ShapeUpdateMode = data.ShapeUpdateMode,
                 Observation = data.Observation,
                 Parameters = data.Parameters,
@@ -501,13 +550,19 @@ namespace YMM4Physics2D.Core.Controllers
                 return commandList!;
             }
 
+            if (result.SoftBodyGrid != null)
+            {
+                DrawSoftBody(context, input, interpolationMode);
+                return commandList!;
+            }
+
             if (UsesPartRendering)
             {
                 DrawParts(context, input, interpolationMode);
                 return commandList!;
             }
 
-            if (result.IsSeparate || result.Poses.Count != 1 || result.JointLines.Count > 0 || result.Poses[0].Opacity < 1f)
+            if (result.IsSeparate || result.Poses.Count != 1 || result.JointLines.Count > 0 || result.Poses[0].Opacity < 1f || trailEnabled || showDebugOverlay)
             {
                 Draw(context, input, interpolationMode);
                 return commandList!;
@@ -561,6 +616,7 @@ namespace YMM4Physics2D.Core.Controllers
                     context.BeginDraw();
                     try
                     {
+                        DrawTrails(context);
                         DrawJointLines(context);
 
                         for (int i = 0; i < result.Poses.Count; i++)
@@ -617,6 +673,8 @@ namespace YMM4Physics2D.Core.Controllers
 
                             if (faded) context.PopLayer();
                         }
+
+                        DrawDebugOverlay(context);
                     }
                     finally
                     {
@@ -633,9 +691,13 @@ namespace YMM4Physics2D.Core.Controllers
             commandList.Close();
         }
 
-        private void DrawJointLines(ID2D1DeviceContext context)
+        private void DrawTrails(ID2D1DeviceContext context)
         {
-            if (result.JointLines.Count == 0) return;
+            if (!trailEnabled || trailLength < 2 || world is not { } currentWorld || track is not { } currentTrack) return;
+
+            if (trailHistory.Length < trailLength) trailHistory = new PartPose[]?[trailLength];
+            int available = currentWorld.GetPoseHistory(currentTrack, resultFrame, trailLength, trailHistory);
+            if (available < 1 || result.Poses.Count == 0) return;
 
             context.Transform = Matrix3x2.Identity;
 
@@ -650,21 +712,163 @@ namespace YMM4Physics2D.Core.Controllers
                 });
             }
 
-            foreach (var line in result.JointLines)
-            {
-                if (!lineBrushes.TryGetValue(line.Color, out var brush))
-                {
-                    var color = new Vortice.Mathematics.Color4(
-                        ((line.Color >> 16) & 0xFF) / 255f,
-                        ((line.Color >> 8) & 0xFF) / 255f,
-                        (line.Color & 0xFF) / 255f,
-                        ((line.Color >> 24) & 0xFF) / 255f);
-                    brush = context.CreateSolidColorBrush(color);
-                    lineBrushes[line.Color] = brush;
-                }
+            float baseR = ((trailColor >> 16) & 0xFF) / 255f;
+            float baseG = ((trailColor >> 8) & 0xFF) / 255f;
+            float baseB = (trailColor & 0xFF) / 255f;
+            float baseA = ((trailColor >> 24) & 0xFF) / 255f;
 
-                context.DrawLine(line.Start, line.End, brush, line.Width, lineStrokeStyle);
+            trailBrush ??= context.CreateSolidColorBrush(new Vortice.Mathematics.Color4(baseR, baseG, baseB, baseA));
+
+            int poseCount = result.Poses.Count;
+            float invDenom = 1f / (available + 1);
+            for (int p = 0; p < poseCount; p++)
+            {
+                if (result.Poses[p].Opacity <= 0f) continue;
+                Vector2 prev = result.Poses[p].Position;
+                for (int h = 0; h < available; h++)
+                {
+                    var histPoses = trailHistory[h];
+                    if (histPoses == null || p >= histPoses.Length || histPoses[p].Opacity <= 0f) break;
+
+                    Vector2 curr = histPoses[p].Position;
+                    if (Vector2.DistanceSquared(prev, curr) > 400000f) break;
+
+                    float t = 1f - (h + 1) * invDenom;
+                    float alpha = trailFade ? baseA * t : baseA;
+                    float width = trailFade ? MathF.Max(0.5f, trailWidth * t) : trailWidth;
+                    trailBrush.Color = new Vortice.Mathematics.Color4(baseR, baseG, baseB, alpha);
+                    context.DrawLine(prev, curr, trailBrush, width, lineStrokeStyle);
+                    prev = curr;
+                }
             }
+        }
+
+        private void DrawJointLines(ID2D1DeviceContext context)
+        {
+            if (result.JointLines.Count == 0) return;
+
+            context.Transform = Matrix3x2.Identity;
+
+            if (lineStrokeStyle == null || chainStrokeStyle == null)
+            {
+                using var factory = context.Factory;
+                lineStrokeStyle ??= factory.CreateStrokeStyle(new StrokeStyleProperties
+                {
+                    StartCap = CapStyle.Round,
+                    EndCap = CapStyle.Round,
+                    LineJoin = LineJoin.Round,
+                });
+                chainStrokeStyle ??= factory.CreateStrokeStyle(new StrokeStyleProperties
+                {
+                    StartCap = CapStyle.Round,
+                    EndCap = CapStyle.Round,
+                    DashCap = CapStyle.Round,
+                    DashStyle = DashStyle.Custom,
+                }, [2.2f, 1.4f]);
+            }
+
+            ID2D1Factory? sharedFactory = null;
+            try
+            {
+                for (int i = 0; i < result.JointLines.Count; i++)
+                {
+                    var line = result.JointLines[i];
+                    if (!lineBrushes.TryGetValue(line.Color, out var brush))
+                    {
+                        var color = new Vortice.Mathematics.Color4(
+                            ((line.Color >> 16) & 0xFF) / 255f,
+                            ((line.Color >> 8) & 0xFF) / 255f,
+                            (line.Color & 0xFF) / 255f,
+                            ((line.Color >> 24) & 0xFF) / 255f);
+                        brush = context.CreateSolidColorBrush(color);
+                        lineBrushes[line.Color] = brush;
+                    }
+
+                    switch (line.Style)
+                    {
+                        case JointLineStyle.Chain:
+                            context.DrawLine(line.Start, line.End, brush, line.Width, chainStrokeStyle);
+                            break;
+                        case JointLineStyle.Spring:
+                            sharedFactory ??= context.Factory;
+                            DrawSpringLine(context, sharedFactory, line, brush, lineStrokeStyle);
+                            break;
+                        case JointLineStyle.Rope:
+                            sharedFactory ??= context.Factory;
+                            DrawSlackRopeLine(context, sharedFactory, line, brush, lineStrokeStyle);
+                            break;
+                        default:
+                            context.DrawLine(line.Start, line.End, brush, line.Width, lineStrokeStyle);
+                            break;
+                    }
+                }
+            }
+            finally
+            {
+                sharedFactory?.Dispose();
+            }
+        }
+
+        private static void DrawSpringLine(ID2D1DeviceContext context, ID2D1Factory factory, in JointLine line, ID2D1Brush brush, ID2D1StrokeStyle strokeStyle)
+        {
+            Vector2 delta = line.End - line.Start;
+            float dist = delta.Length();
+            if (dist < 4f)
+            {
+                context.DrawLine(line.Start, line.End, brush, line.Width, strokeStyle);
+                return;
+            }
+
+            Vector2 dir = delta / dist;
+            Vector2 perp = new(-dir.Y, dir.X);
+            float baseLen = line.RestLength > 10f ? line.RestLength : dist;
+            int coils = Math.Clamp((int)(baseLen / 18f), 4, 24);
+            float amplitude = MathF.Max(line.Width * 2.5f, 8f);
+            float lead = MathF.Min(dist * 0.12f, 16f);
+            float bodyLen = MathF.Max(dist - lead * 2f, 1f);
+            float invCoils = 1f / coils;
+
+            using var path = factory.CreatePathGeometry();
+            using (var sink = path.Open())
+            {
+                sink.BeginFigure(line.Start, FigureBegin.Hollow);
+                Vector2 p0 = line.Start + dir * lead;
+                sink.AddLine(p0);
+                for (int i = 0; i < coils; i++)
+                {
+                    sink.AddLine(p0 + dir * (bodyLen * (i + 0.25f) * invCoils) + perp * amplitude);
+                    sink.AddLine(p0 + dir * (bodyLen * (i + 0.75f) * invCoils) - perp * amplitude);
+                }
+                sink.AddLine(line.End - dir * lead);
+                sink.AddLine(line.End);
+                sink.EndFigure(FigureEnd.Open);
+                sink.Close();
+            }
+            context.DrawGeometry(path, brush, line.Width, strokeStyle);
+        }
+
+        private static void DrawSlackRopeLine(ID2D1DeviceContext context, ID2D1Factory factory, in JointLine line, ID2D1Brush brush, ID2D1StrokeStyle strokeStyle)
+        {
+            Vector2 delta = line.End - line.Start;
+            float dist = delta.Length();
+            if (line.RestLength - dist < 2f)
+            {
+                context.DrawLine(line.Start, line.End, brush, line.Width, strokeStyle);
+                return;
+            }
+
+            float sag = MathF.Sqrt(MathF.Max(0f, line.RestLength * line.RestLength - dist * dist)) * 0.35f;
+            Vector2 mid = (line.Start + line.End) * 0.5f + new Vector2(0f, sag);
+
+            using var path = factory.CreatePathGeometry();
+            using (var sink = path.Open())
+            {
+                sink.BeginFigure(line.Start, FigureBegin.Hollow);
+                sink.AddQuadraticBezier(new QuadraticBezierSegment { Point1 = mid, Point2 = line.End });
+                sink.EndFigure(FigureEnd.Open);
+                sink.Close();
+            }
+            context.DrawGeometry(path, brush, line.Width, strokeStyle);
         }
 
         private void EnsureMasks(ID2D1DeviceContext context, ShapeVersion shape)
@@ -913,6 +1117,7 @@ namespace YMM4Physics2D.Core.Controllers
             DisposeMasks();
             DisposeFluid();
             DisposeParts();
+            DisposeDebugAndBake();
 
             atlas?.Dispose();
             atlas = null;
@@ -920,6 +1125,11 @@ namespace YMM4Physics2D.Core.Controllers
             brush = null;
             lineStrokeStyle?.Dispose();
             lineStrokeStyle = null;
+            chainStrokeStyle?.Dispose();
+            chainStrokeStyle = null;
+            trailBrush?.Dispose();
+            trailBrush = null;
+            trailHistory = [];
             foreach (var lineBrush in lineBrushes.Values) lineBrush.Dispose();
             lineBrushes.Clear();
             reader.Dispose();

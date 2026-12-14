@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+using System.Numerics;
 using YMM4Physics2D.Core.Bodies;
 using YMM4Physics2D.Core.Shapes;
 
@@ -18,6 +18,8 @@ namespace YMM4Physics2D.Core.World
             public int TriggerCount;
             public FluidShape? FluidShape;
             public FluidFrame? Fluid;
+            public SoftBodyGrid? SoftBodyGrid;
+            public SoftBodyFrame? SoftBody;
         }
 
         private List<RigidBody>? centroidSource;
@@ -56,9 +58,23 @@ namespace YMM4Physics2D.Core.World
         internal BodyType BodyType { get; set; }
         internal bool IsSeparate { get; set; }
         internal float CollisionMargin { get; set; }
+        internal int CollisionGroup { get; set; }
+        internal bool CollideSameGroup { get; set; } = true;
+        internal bool CollideOtherGroups { get; set; } = true;
+        internal string CollisionTriggerName { get; set; } = string.Empty;
+        internal float CollisionThreshold { get; set; } = 200f;
         internal int FluidResolution { get; set; }
+        internal int SoftGridSize { get; set; } = 4;
+        internal ShatterConfig Shatter { get; set; }
+        internal EmitterConfig Emitter { get; set; }
         internal bool IsFluid => BodyType == BodyType.Fluid;
+        internal bool IsSoftBody => BodyType == BodyType.SoftBody;
         internal FluidShape? FluidShape { get; set; }
+        internal SoftBodyGrid? SoftBodyGrid { get; set; }
+        internal bool IsShattered { get; set; }
+        internal ShapeVersion? ShatteredShape { get; set; }
+        internal float EmitAccumulator { get; set; }
+        internal int EmittedCount { get; set; }
         internal Dictionary<(ShapeVersion Shape, Matrix3x2 Transform, int Resolution), FluidShape?> FluidShapeCache { get; } = [];
         internal ShapeUpdateMode ShapeUpdateMode { get; set; }
         internal BodyParameterProvider? ParameterProvider { get; set; }
@@ -77,6 +93,7 @@ namespace YMM4Physics2D.Core.World
         internal long UpdateSerial { get; set; }
 
         internal IReadOnlyList<JointEntry> Joints => orderedJoints;
+        internal HashSet<object> BrokenJoints { get; } = new(ReferenceEqualityComparer.Instance);
 
         internal List<object> Writers { get; } = [];
         internal List<object> Observers { get; } = [];
